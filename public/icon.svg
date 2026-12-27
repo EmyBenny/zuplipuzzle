@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#2b82ec"/>
+      <stop offset="48%" stop-color="#1a4ea8"/>
+      <stop offset="100%" stop-color="#211552"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1a4ea8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="liqYellow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="liqPink" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </linearGradient>
+    <linearGradient id="liqCyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.65"/>
+    </linearGradient>
+    <clipPath id="bottleClip">
+      <path d="M188 128 H324 V178 Q382 216 382 308 Q382 414 256 414 Q130 414 130 308 Q130 216 188 178 Z"/>
+    </clipPath>
+    <clipPath id="dropClip">
+      <path d="M256 106 C256 106 376 238 376 318 C376 386 322 426 256 426 C190 426 136 386 136 318 C136 238 256 106 256 106 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Full-bleed background (opaque for iOS & Android) -->
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+
+  <!-- Subtle decorative halo ring -->
+  <circle cx="256" cy="274" r="184" fill="none" stroke="#93c5fd" stroke-opacity="0.22" stroke-width="6"/>
+
+  <!-- Drop shadow under emblem -->
+  <ellipse cx="256" cy="434" rx="96" ry="18" fill="#090d2d" fill-opacity="0.45"/>
+
+  <!-- Outer colorful water droplet silhouette -->
+  <path d="M256 96 C256 96 384 234 384 318 C384 392 327 434 256 434 C185 434 128 392 128 318 C128 234 256 96 256 96 Z" fill="#0f2f78" fill-opacity="0.45"/>
+
+  <!-- Layered puzzle liquids inside the droplet -->
+  <g clip-path="url(#dropClip)">
+    <rect x="120" y="100" width="272" height="334" fill="#e0f2fe" fill-opacity="0.16"/>
+    <!-- Top layer: Golden Yellow -->
+    <rect x="120" y="198" width="272" height="78" fill="url(#liqYellow)"/>
+    <!-- Middle wave highlight -->
+    <path d="M120 272 Q188 256 256 272 T392 272 V350 H120 Z" fill="url(#liqPink)"/>
+    <!-- Bottom wave layer: Electric Cyan -->
+    <path d="M120 342 Q188 326 256 342 T392 342 V440 H120 Z" fill="url(#liqCyan)"/>
+    <!-- Glossy internal bubbles -->
+    <circle cx="212" cy="368" r="13" fill="#ffffff" fill-opacity="0.38"/>
+    <circle cx="300" cy="306" r="10" fill="#ffffff" fill-opacity="0.32"/>
+    <circle cx="288" cy="242" r="8" fill="#ffffff" fill-opacity="0.42"/>
+    <!-- Left glossy glass highlight -->
+    <path d="M180 296 Q178 242 224 180 Q210 236 210 296 Q210 344 232 374 Q182 356 180 296 Z" fill="#ffffff" fill-opacity="0.46"/>
+    <!-- Top meniscus sheen -->
+    <ellipse cx="256" cy="200" rx="108" ry="12" fill="#fef9c3" fill-opacity="0.58"/>
+  </g>
+
+  <!-- Crisp droplet glass outline -->
+  <path d="M256 106 C256 106 376 238 376 318 C376 386 322 426 256 426 C190 426 136 386 136 318 C136 238 256 106 256 106 Z" fill="none" stroke="url(#rim)" stroke-width="14" stroke-linejoin="round"/>
+
+  <!-- Playful golden sparkle stars -->
+  <path d="M368 112 L378 140 L406 150 L378 160 L368 188 L358 160 L330 150 L358 140 Z" fill="#fde047"/>
+  <path d="M144 134 L150 150 L166 156 L150 162 L144 178 L138 162 L122 156 L138 150 Z" fill="#bae6fd"/>
+  <circle cx="394" cy="202" r="8" fill="#ffffff" fill-opacity="0.88"/>
+</svg>

@@ -8,6 +8,13 @@
   <meta property="og:title" content="Zupli Colour Puzzle" />
   <meta property="og:description" content="Pour. Play. Repeat. A colourful, relaxing, playful, and addictive casual puzzle game by BDA GAMES." />
   <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#1a4ea8" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Zupli" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
   <style>
 /* 1. DESIGN TOKENS & BASE RESET */
 :root { --bg-primary: #1a4ea8; --bg-body: radial-gradient(ellipse 92% 58% at 50% -8%, rgba(125, 211, 252, 0.56) 0%, rgba(56, 152, 255, 0.24) 44%, transparent 72%), radial-gradient(ellipse 68% 42% at 86% 26%, rgba(244, 174, 240, 0.26) 0%, transparent 62%), radial-gradient(ellipse 62% 38% at 14% 28%, rgba(254, 240, 138, 0.16) 0%, transparent 60%), linear-gradient(180deg, #2b82ec 0%, #1d5bc4 42%, #362778 78%, #211552 100%); --bg-surface: rgba(16, 48, 122, 0.80); --bg-surface-solid: #133b96; --bg-elevated: rgba(24, 66, 152, 0.88); --bg-glass-card: linear-gradient(180deg, rgba(165, 224, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 36%, rgba(8, 22, 68, 0.20) 100%); --card-highlight-top: inset 0 2px 0 rgba(208, 238, 255, 0.44), inset 0 -2px 0 rgba(8, 20, 62, 0.34); --card-shadow: 0 18px 42px -12px rgba(8, 16, 48, 0.58), 0 6px 16px -4px rgba(8, 16, 48, 0.36); --card-shadow-hover: 0 24px 48px -12px rgba(8, 16, 48, 0.68), 0 8px 22px -4px rgba(14, 34, 92, 0.46); --border-subtle: rgba(147, 212, 255, 0.30); --border-strong: rgba(253, 224, 71, 0.58); --text-primary: #f8fbff; --text-secondary: #dbeafe; --text-muted: #b6d3fc; --accent: #fde047; --accent-hover: #fef08a; --accent-ink: #3b1e00; --accent-soft-bg: rgba(253, 224, 71, 0.16); --accent-soft-border: rgba(253, 224, 71, 0.68); --accent-card-bg: rgba(92, 184, 255, 0.16); --accent-glow: rgba(250, 204, 21, 0.38); --accent-ring: rgba(253, 224, 71, 0.52); --success: #22c55e; --success-soft: #86efac; --danger: #fb7185; --modal-backdrop: rgba(12, 20, 56, 0.68); --tube-glass-bg: linear-gradient(90deg, rgba(224, 242, 255, 0.28) 0%, rgba(255, 255, 255, 0.09) 24%, rgba(255, 255, 255, 0.03) 56%, rgba(196, 232, 255, 0.10) 84%, rgba(224, 242, 255, 0.24) 100%); --tube-glass-border: rgba(235, 248, 255, 0.56); --tube-glass-border-hover: rgba(254, 240, 138, 0.86); --tube-rim-border: rgba(255, 255, 255, 0.72); --tube-rim-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(186, 230, 253, 0.18) 100%); --tube-glare-left: linear-gradient(180deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.20) 45%, rgba(255, 255, 255, 0.06) 76%, rgba(255, 255, 255, 0.36) 100%); --tube-glare-right: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 70%, rgba(255, 255, 255, 0.28) 100%); --tube-shadow: inset 0 -10px 18px rgba(10, 18, 56, 0.36), inset 4px 0 12px rgba(255, 255, 255, 0.20), inset -4px 0 10px rgba(165, 224, 255, 0.14), 0 18px 34px -8px rgba(12, 16, 52, 0.54); --tube-width: 60px; --tube-height: 196px; --tube-radius: 30px; --layer-height: 40px; --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1); --ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1); --font-sans: "Plus Jakarta Sans", "Outfit", "Avenir Next", "SF Pro Display", "Segoe UI", system-ui, -apple-system, sans-serif; }
@@ -1163,11 +1170,12 @@ body.is-home .app-shell { padding: 0; gap: 0; }
 .home-secondary-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .home-card-btn { min-height: 66px; padding: 10px 12px; }
 .home-top-hud { left: 10px; right: 10px; gap: 6px; }
+.home-hud-pills { gap: 6px; }
 .home-avatar-btn { width: 44px; height: 44px; border-radius: 13px; }
-.home-gear-btn { width: 42px; height: 42px; }
-.hud-cream-pill { min-height: 34px; font-size: 0.86rem; padding: 0 10px 0 28px; }
+.home-gear-btn, .home-install-btn { width: 44px; height: 44px; }
+.hud-cream-pill { min-height: 34px; font-size: 0.84rem; padding: 0 9px 0 26px; }
 .hud-cream-pill--stars { padding-right: 22px; }
-.hud-pill-icon { width: 31px; height: 31px; left: -7px; }
+.hud-pill-icon { width: 30px; height: 30px; left: -6px; }
 .home-cta-zone { bottom: calc(82px + env(safe-area-inset-bottom)); }
 .home-play-btn { min-width: 214px; min-height: 62px; padding: 10px 28px; border-radius: 20px; }
 .home-play-title { font-size: 1.56rem; }
@@ -1687,6 +1695,43 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
 .ad-choice-sub { font-size: 0.72rem; font-weight: 700; opacity: 0.94; line-height: 1.1; }
 .ad-stage-box.is-hidden { display: none; }
 #rewarded-ad-claim-btn.is-hidden { display: none; }
+
+/* PWA Install Button, Install Guide Modal & Offline Banner */
+.home-top-actions { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.home-install-btn { position: relative; width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; border: 2.5px solid #fef08a; background: linear-gradient(180deg, #facc15 0%, #f59e0b 58%, #d97706 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.58), 0 4px 0 #92400e, 0 10px 20px rgba(4, 18, 48, 0.48); color: #3b1e00; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; transition: transform 160ms var(--ease-out-expo), filter 160ms ease; }
+.home-install-btn svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45)); }
+@media (hover: hover) {
+  .home-install-btn:hover { filter: brightness(1.07); transform: translate3d(0, -1.5px, 0); }
+}
+.home-install-btn:active { transform: translate3d(0, 2px, 0) scale(0.93); }
+.home-install-btn:focus-visible { outline: 2px solid #fef08a; outline-offset: 3px; }
+.pwa-hero-row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 16px; background: rgba(10, 28, 82, 0.68); border: 1.5px solid rgba(147, 212, 255, 0.28); margin-bottom: 12px; }
+.pwa-hero-icon { width: 54px; height: 54px; border-radius: 14px; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, 0.68); box-shadow: 0 6px 14px rgba(4, 10, 32, 0.45); display: block; }
+.pwa-hero-meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.pwa-hero-name { font-size: 1.02rem; font-weight: 900; color: #f8fbff; line-height: 1.15; }
+.pwa-hero-desc { font-size: 0.78rem; font-weight: 600; color: #bfdbfe; line-height: 1.3; }
+.pwa-tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 4px; border-radius: 14px; background: rgba(7, 20, 62, 0.72); border: 1px solid rgba(147, 212, 255, 0.24); margin-bottom: 12px; }
+.pwa-tab-btn { min-height: 44px; border: 1.5px solid transparent; border-radius: 10px; background: transparent; color: #dbeafe; font-family: inherit; font-size: 0.86rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease; }
+.pwa-tab-btn.is-active { background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%); border-color: #fffbeb; color: #3b1e00; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.6), 0 3px 0 #92400e; }
+.pwa-tab-btn:focus-visible { outline: 2px solid #fef08a; outline-offset: 2px; }
+.pwa-panel.is-hidden { display: none; }
+.pwa-steps { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 0 0 14px; padding: 0; }
+.pwa-step { display: flex; align-items: flex-start; gap: 10px; padding: 10px 11px; border-radius: 14px; background: rgba(15, 42, 108, 0.62); border: 1px solid rgba(147, 212, 255, 0.22); font-size: 0.84rem; font-weight: 600; line-height: 1.35; color: #eff6ff; }
+.pwa-step-num { width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); border: 1.5px solid #e0f2fe; color: #ffffff; font-size: 0.78rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+.pwa-step strong { color: #fef08a; font-weight: 800; }
+.pwa-inline-icon { display: inline-flex; vertical-align: -3px; width: 17px; height: 17px; color: #7dd3fc; margin: 0 2px; }
+.pwa-primary-install-btn { width: 100%; min-height: 50px; border-radius: 16px; border: 3px solid #facc15; background: linear-gradient(180deg, #43ec18 0%, #1ea812 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 4px 0 #14532d; color: #ffffff; font-family: inherit; font-size: 0.98rem; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 12px; text-shadow: 0 2px 0 #0b5a0d; }
+.pwa-primary-install-btn.is-hidden { display: none; }
+.pwa-primary-install-btn:active { transform: translate3d(0, 2px, 0) scale(0.98); }
+.pwa-primary-install-btn:focus-visible { outline: 2px solid #fef08a; outline-offset: 3px; }
+.pwa-status-note { font-size: 0.78rem; font-weight: 700; color: #86efac; text-align: center; margin: 0 0 10px; min-height: 1em; }
+.pwa-status-note.is-hidden { display: none; }
+.offline-banner { position: fixed; top: max(12px, calc(env(safe-area-inset-top) + 8px)); left: 50%; transform: translateX(-50%); z-index: 950; display: inline-flex; align-items: center; gap: 8px; max-width: calc(100vw - 24px); padding: 7px 14px; border-radius: 999px; background: rgba(120, 53, 15, 0.94); border: 1.5px solid #fde047; color: #fef9c3; font-size: 0.78rem; font-weight: 800; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.44); pointer-events: none; }
+.offline-banner-dot { width: 8px; height: 8px; border-radius: 50%; background: #fde047; flex-shrink: 0; animation: offlineDotPulse 1.6s ease-in-out infinite; }
+@keyframes offlineDotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+@media (prefers-reduced-motion: reduce) {
+  .offline-banner-dot { animation: none; }
+}
 
 /* Excitement upgrades on Daily Login Rewards */
 .reward-day-card.is-today { position: relative; overflow: hidden; border-color: #fde047 !important; box-shadow: 0 0 22px rgba(253, 224, 71, 0.55), inset 0 2px 0 rgba(255,255,255,0.55) !important; animation: todayRewardPulse 2.1s ease-in-out infinite; }
@@ -2214,12 +2259,21 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
                 </button>
               </div>
 
-              <button id="home-settings-btn" class="home-gear-btn" type="button" aria-label="Settings and Menu" title="Settings &amp; Menu">
-                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2.2" />
-                  <path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.9a.5.5 0 0 0 .1.6l2 1.5a7.9 7.9 0 0 0 0 2l-2 1.5a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.5Z" />
-                </svg>
-              </button>
+              <div class="home-top-actions">
+                <button id="home-install-btn" class="home-install-btn" type="button" aria-label="Download and install app" title="Install App">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="M7 10l5 5 5-5" />
+                    <path d="M5 19h14" />
+                  </svg>
+                </button>
+                <button id="home-settings-btn" class="home-gear-btn" type="button" aria-label="Settings and Menu" title="Settings &amp; Menu">
+                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2.2" />
+                    <path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.9a.5.5 0 0 0 .1.6l2 1.5a7.9 7.9 0 0 0 0 2l-2 1.5a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.5Z" />
+                  </svg>
+                </button>
+              </div>
             </header>
 
             <!-- Interactive Animated Avatar Character Showcase -->
@@ -3509,6 +3563,71 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
         <button id="shop-confirm-buy-btn" class="zp-price-btn" type="button" style="width:100%;">Confirm</button>
       </div>
     </div>
+  </div>
+
+  <!-- Install App Modal (Android & iOS) -->
+  <div id="install-guide-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="install-guide-title">
+    <div class="modal-card game-modal-card">
+      <div class="game-modal-header">
+        <button id="install-guide-close-btn" class="settings-back-btn" type="button" aria-label="Close" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <div class="game-modal-badge">
+          <h2 id="install-guide-title" class="modal-title">Install App</h2>
+        </div>
+        <span class="settings-header-spacer" aria-hidden="true"></span>
+      </div>
+      <div class="pwa-hero-row">
+        <img class="pwa-hero-icon" src="/pwa-192x192.png" alt="Zupli Colour Puzzle app icon" width="54" height="54" />
+        <div class="pwa-hero-meta">
+          <span class="pwa-hero-name">Zupli Colour Puzzle</span>
+          <span class="pwa-hero-desc">Play full-screen, offline, and launch right from your home screen.</span>
+        </div>
+      </div>
+      <div class="pwa-tabs" role="tablist" aria-label="Choose your device">
+        <button id="pwa-tab-android" class="pwa-tab-btn is-active" type="button" role="tab" aria-selected="true" aria-controls="pwa-panel-android">Android</button>
+        <button id="pwa-tab-ios" class="pwa-tab-btn" type="button" role="tab" aria-selected="false" aria-controls="pwa-panel-ios">iPhone / iPad</button>
+      </div>
+      <div id="pwa-panel-android" class="pwa-panel" role="tabpanel" aria-labelledby="pwa-tab-android">
+        <button id="pwa-native-install-btn" class="pwa-primary-install-btn is-hidden" type="button">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="M7 10l5 5 5-5" />
+            <path d="M5 19h14" />
+          </svg>
+          Install Now
+        </button>
+        <p id="pwa-install-status" class="pwa-status-note is-hidden"></p>
+        <ol class="pwa-steps">
+          <li class="pwa-step"><span class="pwa-step-num">1</span><span>Open this page in <strong>Chrome</strong> or <strong>Edge</strong> on Android.</span></li>
+          <li class="pwa-step"><span class="pwa-step-num">2</span><span>Tap the browser menu <strong>(&#8942;)</strong> in the top-right corner.</span></li>
+          <li class="pwa-step"><span class="pwa-step-num">3</span><span>Tap <strong>Install app</strong> or <strong>Add to Home screen</strong>, then confirm.</span></li>
+        </ol>
+      </div>
+      <div id="pwa-panel-ios" class="pwa-panel is-hidden" role="tabpanel" aria-labelledby="pwa-tab-ios">
+        <ol class="pwa-steps">
+          <li class="pwa-step"><span class="pwa-step-num">1</span><span>Open this page in <strong>Safari</strong> on your iPhone or iPad.</span></li>
+          <li class="pwa-step"><span class="pwa-step-num">2</span><span>Tap the <strong>Share</strong> button
+            <svg class="pwa-inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12" />
+              <path d="M8 7l4-4 4 4" />
+              <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+            </svg>
+            in the Safari toolbar.</span></li>
+          <li class="pwa-step"><span class="pwa-step-num">3</span><span>Scroll down and tap <strong>Add to Home Screen</strong>.</span></li>
+          <li class="pwa-step"><span class="pwa-step-num">4</span><span>Tap <strong>Add</strong> in the top-right corner to finish installing.</span></li>
+        </ol>
+      </div>
+      <button id="install-guide-done-btn" class="action-btn" type="button" style="width:100%;justify-content:center;min-height:46px;">Done</button>
+    </div>
+  </div>
+
+  <!-- Non-intrusive Offline Mode Banner -->
+  <div id="offline-banner" class="offline-banner is-hidden" role="status" aria-live="polite">
+    <span class="offline-banner-dot" aria-hidden="true"></span>
+    <span>Offline Mode — Playing with saved progress</span>
   </div>
 
   <script>
@@ -7061,6 +7180,7 @@ function isAnyModalOpen() {
   const acct = document.getElementById("account-modal");
   const ad = document.getElementById("rewarded-ad-modal");
   const shopConfirm = document.getElementById("shop-confirm-modal");
+  const installGuide = document.getElementById("install-guide-modal");
   return (
     dom.winModal.classList.contains("is-open") ||
     dom.failModal.classList.contains("is-open") ||
@@ -7068,7 +7188,8 @@ function isAnyModalOpen() {
     dom.dailyRewardsModal.classList.contains("is-open") ||
     Boolean(acct && acct.classList.contains("is-open")) ||
     Boolean(ad && ad.classList.contains("is-open")) ||
-    Boolean(shopConfirm && shopConfirm.classList.contains("is-open"))
+    Boolean(shopConfirm && shopConfirm.classList.contains("is-open")) ||
+    Boolean(installGuide && installGuide.classList.contains("is-open"))
   );
 }
 function syncModalBodyClass() {
@@ -10766,7 +10887,13 @@ window.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     const adModal = document.getElementById("rewarded-ad-modal");
     const shopConfirmModal = document.getElementById("shop-confirm-modal");
+    const installGuideModal = document.getElementById("install-guide-modal");
     const acctModal = document.getElementById("account-modal");
+    if (installGuideModal && installGuideModal.classList.contains("is-open")) {
+      installGuideModal.classList.remove("is-open");
+      syncModalBodyClass();
+      return;
+    }
     if (shopConfirmModal && shopConfirmModal.classList.contains("is-open")) {
       closeShopConfirmModal();
       return;
@@ -12953,10 +13080,143 @@ if (_wm2Btn) {
 ensureWeeklyState();
 applyCosmetics();
 updateAccountSummaryUI();
+(function initPWAInstallAndOffline() {
+  const installBtn = document.getElementById("home-install-btn");
+  const modal = document.getElementById("install-guide-modal");
+  const closeBtn = document.getElementById("install-guide-close-btn");
+  const doneBtn = document.getElementById("install-guide-done-btn");
+  const tabAndroid = document.getElementById("pwa-tab-android");
+  const tabIos = document.getElementById("pwa-tab-ios");
+  const panelAndroid = document.getElementById("pwa-panel-android");
+  const panelIos = document.getElementById("pwa-panel-ios");
+  const nativeBtn = document.getElementById("pwa-native-install-btn");
+  const statusNote = document.getElementById("pwa-install-status");
+  const offlineBanner = document.getElementById("offline-banner");
+
+  let deferredPrompt = null;
+  const ua = (navigator.userAgent || "").toLowerCase();
+  const isIOS = /iphone|ipad|ipod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const checkStandalone = () =>
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+    navigator.standalone === true;
+
+  let isInstalled = checkStandalone();
+
+  function syncInstallVisibility() {
+    if (installBtn) {
+      installBtn.classList.toggle("is-hidden", isInstalled);
+    }
+    if (nativeBtn) {
+      nativeBtn.classList.toggle("is-hidden", !deferredPrompt || isInstalled);
+    }
+  }
+
+  function setPlatformTab(platform) {
+    const pickIos = platform === "ios";
+    if (tabAndroid) {
+      tabAndroid.classList.toggle("is-active", !pickIos);
+      tabAndroid.setAttribute("aria-selected", String(!pickIos));
+    }
+    if (tabIos) {
+      tabIos.classList.toggle("is-active", pickIos);
+      tabIos.setAttribute("aria-selected", String(pickIos));
+    }
+    if (panelAndroid) panelAndroid.classList.toggle("is-hidden", pickIos);
+    if (panelIos) panelIos.classList.toggle("is-hidden", !pickIos);
+  }
+
+  function openInstallModal() {
+    if (!modal) return;
+    if (statusNote) {
+      statusNote.textContent = "";
+      statusNote.classList.add("is-hidden");
+    }
+    setPlatformTab(isIOS ? "ios" : "android");
+    syncInstallVisibility();
+    modal.classList.add("is-open");
+    syncModalBodyClass();
+  }
+
+  function closeInstallModal() {
+    if (!modal) return;
+    modal.classList.remove("is-open");
+    syncModalBodyClass();
+  }
+
+  async function triggerNativeInstall() {
+    if (!deferredPrompt) return;
+    try {
+      await deferredPrompt.prompt();
+      const choice = await deferredPrompt.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        isInstalled = true;
+        deferredPrompt = null;
+        if (statusNote) {
+          statusNote.textContent = "Zupli Colour Puzzle is installed on your device.";
+          statusNote.classList.remove("is-hidden");
+        }
+      } else {
+        deferredPrompt = null;
+      }
+      syncInstallVisibility();
+    } catch (_err) {
+      deferredPrompt = null;
+      syncInstallVisibility();
+    }
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    syncInstallVisibility();
+  });
+
+  window.addEventListener("appinstalled", () => {
+    isInstalled = true;
+    deferredPrompt = null;
+    syncInstallVisibility();
+    if (statusNote) {
+      statusNote.textContent = "Installed! You can now launch Zupli from your home screen.";
+      statusNote.classList.remove("is-hidden");
+    }
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", () => {
+      if (deferredPrompt && !isIOS) {
+        triggerNativeInstall();
+      } else {
+        openInstallModal();
+      }
+    });
+  }
+  if (nativeBtn) nativeBtn.addEventListener("click", triggerNativeInstall);
+  if (closeBtn) closeBtn.addEventListener("click", closeInstallModal);
+  if (doneBtn) doneBtn.addEventListener("click", closeInstallModal);
+  if (tabAndroid) tabAndroid.addEventListener("click", () => setPlatformTab("android"));
+  if (tabIos) tabIos.addEventListener("click", () => setPlatformTab("ios"));
+  if (modal) {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeInstallModal();
+    });
+  }
+
+  function syncOnlineBanner() {
+    if (offlineBanner) {
+      offlineBanner.classList.toggle("is-hidden", navigator.onLine !== false);
+    }
+  }
+  window.addEventListener("online", syncOnlineBanner);
+  window.addEventListener("offline", syncOnlineBanner);
+
+  syncInstallVisibility();
+  syncOnlineBanner();
+})();
 startSplashSequence();
 })();
 </script>
 <script type="module" src="/src/firebase-cloud.ts"></script>
+<script type="module" src="/src/pwa.ts"></script>
 </body>
 </html>
 
