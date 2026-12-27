@@ -25,9 +25,9 @@ body { font-family: var(--font-sans); background: var(--bg-body); background-col
 html[data-theme="classic"] body:not(.is-home):not(.is-play)::before { content: ""; position: fixed; inset: -24px; z-index: 0; pointer-events: none; background-image: url('/src/assets/images/home_alchemist_hero_1797868481143.jpg'); background-size: cover; background-position: center 36%; filter: blur(18px) saturate(1.12) brightness(0.68); opacity: 0.36; transform: scale(1.06); }
 html[data-theme="classic"] body:not(.is-home):not(.is-play)::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(16, 62, 168, 0.56) 0%, rgba(12, 38, 120, 0.64) 48%, rgba(8, 22, 82, 0.80) 100%); }
 /* Playful colorful alchemy stage for active gameplay (GPU-only transform/opacity, zero blur filters) */
-html[data-theme="classic"] body.is-play { background: radial-gradient(ellipse 90% 56% at 50% 34%, #2563eb 0%, #1d3fa8 34%, #31207c 68%, #1e1654 100%) !important; background-color: #1e1654 !important; background-attachment: scroll !important; }
-html[data-theme="classic"] body.is-play::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.09; transform: translateZ(0); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160' viewBox='0 0 120 160' fill='none' stroke='%23bae6fd' stroke-width='2.2'%3E%3Cg transform='translate(18 18) rotate(-14 22 48)'%3E%3Crect x='14' y='0' width='16' height='7' rx='3'/%3E%3Cpath d='M16 7 L16 18 Q4 24 4 38 L4 80 Q4 94 22 94 Q40 94 40 80 L40 38 Q40 24 28 18 L28 7'/%3E%3C/g%3E%3Cg transform='translate(72 82) rotate(18 18 36)'%3E%3Crect x='11' y='0' width='14' height='6' rx='2.5'/%3E%3Cpath d='M13 6 L13 15 Q3 20 3 32 L3 60 Q3 72 18 72 Q33 72 33 60 L33 32 Q33 20 23 15 L23 6'/%3E%3C/g%3E%3C/svg%3E"); background-size: 150px 200px; }
-html[data-theme="classic"] body.is-play::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 50% 48%, rgba(12, 24, 78, 0.24) 0%, transparent 56%), radial-gradient(ellipse 100% 34% at 50% 100%, rgba(14, 10, 48, 0.48) 0%, transparent 100%); }
+html[data-theme="classic"] body.is-play { background: radial-gradient(ellipse 90% 56% at 50% 34%, #1d4ed8 0%, #172f86 38%, #211863 72%, #130e3d 100%) !important; background-color: #130e3d !important; background-attachment: scroll !important; }
+html[data-theme="classic"] body.is-play::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.42; transform: translateZ(0); background-image: url("/src/assets/images/zupli_play_backdrop_1798403058751.jpg"); background-size: cover; background-position: center center; filter: saturate(1.06) brightness(0.76); }
+html[data-theme="classic"] body.is-play::after { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(circle at 50% 48%, rgba(12, 24, 78, 0.30) 0%, rgba(10, 18, 56, 0.62) 72%), radial-gradient(ellipse 100% 32% at 50% 100%, rgba(10, 8, 38, 0.68) 0%, transparent 100%); }
 /* Dedicated playful animated background layer shown only during gameplay */
 .play-bg-stage { display: none; position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
 body.is-play .play-bg-stage { display: block; }
@@ -337,16 +337,16 @@ body.is-away .ambient-orb { animation-play-state: paused; }
 100% { opacity: 0; transform: translate3d(-50%, -88%, 0) scale(0.94); }
 }
 .combo-toast.is-showing { animation: comboPopDrift 1150ms var(--ease-out-expo) forwards; }
-.tubes-grid { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 42px 16px; max-width: 820px; width: 100%; padding-top: 22px; }
-.tubes-grid.is-dense { gap: 38px 13px; }
-.tubes-grid.is-ultra-dense { --tube-width: 52px; --tube-height: 174px; --tube-radius: 24px; --layer-height: 35px; gap: 34px 10px; }
+.tubes-grid { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 50px 18px; max-width: 820px; width: 100%; padding-top: 34px; }
+.tubes-grid.is-dense { gap: 46px 14px; }
+.tubes-grid.is-ultra-dense { --tube-width: 52px; --tube-height: 174px; --tube-radius: 24px; --layer-height: 35px; gap: 42px 10px; }
 @keyframes tubeSlotEnter {
 0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.92); }
 100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 .tubes-grid.is-board-entering .tube-slot { animation: tubeSlotEnter 380ms var(--ease-out-expo) var(--slot-enter-delay, 0ms) both; }
 .tube-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; position: relative; contain: layout style; }
-.tube-slot.is-complete::before { content: ""; position: absolute; top: -38px; left: 50%; width: 78px; height: calc(100% + 44px); transform: translateX(-50%); background: radial-gradient(ellipse at 50% 42%, var(--completed-glow, rgba(165, 225, 255, 0.42)) 0%, transparent 68%); opacity: 0.72; pointer-events: none; z-index: 0; animation: completeTubeAura 2.8s ease-in-out infinite; }
+.tube-slot.is-complete::before { content: ""; position: absolute; top: -48px; left: 50%; width: 86px; height: calc(100% + 54px); transform: translateX(-50%); background: radial-gradient(ellipse at 50% 42%, var(--completed-glow, rgba(165, 225, 255, 0.44)) 0%, transparent 68%); opacity: 0.78; pointer-events: none; z-index: 0; animation: completeTubeAura 2.8s ease-in-out infinite; }
 @keyframes completeTubeAura {
   0%, 100% { opacity: 0.56; transform: translateX(-50%) scale(0.96); }
   50% { opacity: 0.96; transform: translateX(-50%) scale(1.08); }
@@ -356,36 +356,47 @@ body.is-away .ambient-orb { animation-play-state: paused; }
 .tube-complete-mark { height: 15px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.03em; color: var(--success-soft); opacity: 0; transform: translate3d(0, 5px, 0); transition: opacity 180ms ease, transform 180ms var(--ease-out-expo); pointer-events: none; position: relative; z-index: 2; }
 .tube-slot.is-hint-from .tube-complete-mark { opacity: 1; transform: translate3d(0, 0, 0); color: #fde047; letter-spacing: 0.04em; animation: hintBadgePulse 1.3s ease-in-out infinite; }
 .tube-slot.is-hint-to .tube-complete-mark { opacity: 1; transform: translate3d(0, 0, 0); color: #5eead4; letter-spacing: 0.04em; animation: hintBadgePulse 1.3s ease-in-out infinite; }
-.tube-btn { position: relative; width: var(--tube-width); height: var(--tube-height); background: linear-gradient(90deg, rgba(84, 152, 255, 0.16) 0%, rgba(16, 46, 128, 0.28) 22%, rgba(4, 14, 52, 0.34) 55%, rgba(12, 36, 108, 0.24) 84%, rgba(130, 198, 255, 0.24) 100%); border: 2px solid rgba(128, 196, 255, 0.50); border-top: 1.5px solid rgba(186, 230, 253, 0.38); border-bottom-width: 3px; border-radius: 22px 22px 24px 24px; padding: 0; display: block; overflow: visible; cursor: pointer; touch-action: manipulation; transform-origin: center center; backface-visibility: hidden; box-shadow: inset 0 -10px 14px rgba(1, 6, 30, 0.58), inset 3px 0 8px rgba(147, 212, 255, 0.16), inset -3px 0 8px rgba(208, 238, 255, 0.18), 0 12px 20px -6px rgba(0, 4, 24, 0.66); transition: transform 190ms cubic-bezier(0.22, 1.38, 0.36, 1), border-color 160ms ease, box-shadow 200ms ease; }
+/* Photorealistic optical crystal glass bottle body */
+.tube-btn { position: relative; width: var(--tube-width); height: var(--tube-height); background: linear-gradient(90deg, rgba(224, 244, 255, 0.34) 0%, rgba(120, 186, 255, 0.14) 8%, rgba(12, 34, 98, 0.30) 20%, rgba(4, 12, 42, 0.24) 52%, rgba(14, 42, 118, 0.24) 82%, rgba(165, 224, 255, 0.28) 93%, rgba(240, 249, 255, 0.40) 100%); border: 2px solid rgba(205, 236, 255, 0.66); border-top: 1.5px solid rgba(240, 249, 255, 0.56); border-bottom: 4px solid rgba(214, 240, 255, 0.74); border-radius: 18px 18px 28px 28px / 24px 24px 30px 30px; padding: 0; display: block; overflow: visible; cursor: pointer; touch-action: manipulation; transform-origin: center center; backface-visibility: hidden; box-shadow: inset 0 -18px 20px -4px rgba(1, 8, 34, 0.64), inset 0 -5px 6px rgba(255, 255, 255, 0.34), inset 4px 0 8px rgba(224, 242, 254, 0.24), inset -4px 0 9px rgba(240, 249, 255, 0.28), inset 0 6px 10px -4px rgba(255, 255, 255, 0.34), 0 14px 24px -6px rgba(0, 4, 24, 0.72), 0 0 0 1px rgba(12, 36, 98, 0.52); transition: transform 190ms cubic-bezier(0.22, 1.38, 0.36, 1), border-color 160ms ease, box-shadow 200ms ease; }
 .tube-slot:not(.is-selected):not(.is-pouring-source):not(.is-complete) .tube-btn:active:not(:disabled) { transform: translate3d(0, 1.5px, 0) scale(0.955); transition-duration: 55ms; }
-/* Sculpted flared glass bottle neck & collar lip */
-.tube-btn::before { content: ""; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 46%; height: 15px; border-radius: 3px 3px 8px 8px; border: 2px solid rgba(147, 212, 255, 0.56); border-bottom: none; background: linear-gradient(90deg, rgba(16, 48, 128, 0.68) 0%, rgba(4, 14, 52, 0.72) 48%, rgba(165, 224, 255, 0.36) 86%, rgba(30, 74, 168, 0.64) 100%); box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.34), inset 0 -2px 3px rgba(1, 6, 30, 0.55); pointer-events: none; z-index: 4; transition: border-color 180ms ease, box-shadow 200ms ease; }
-.tube-btn::after { content: ""; position: absolute; top: -19px; left: 50%; transform: translateX(-50%); width: 58%; height: 7px; border-radius: 999px; border: 1.8px solid rgba(186, 230, 253, 0.76); background: linear-gradient(180deg, rgba(224, 242, 255, 0.42) 0%, rgba(28, 72, 168, 0.58) 55%, rgba(4, 16, 56, 0.72) 100%); box-shadow: inset 0 1px 1.5px rgba(255, 255, 255, 0.68), 0 3px 5px rgba(0, 4, 22, 0.56); pointer-events: none; z-index: 5; transition: border-color 180ms ease, box-shadow 200ms ease; }
-/* Subtle glass base reflection ellipse inside bottom */
-.tube-base-ring { position: absolute; left: 10%; right: 10%; bottom: 4px; height: 9px; border-radius: 50%; border: 1.5px solid rgba(186, 230, 253, 0.34); background: linear-gradient(180deg, transparent 0%, rgba(147, 212, 255, 0.14) 100%); pointer-events: none; z-index: 3; }
-/* Sorted Tube Cover: Tapered Warm Wooden Cork Stopper (matches reference screenshots) */
-.tube-lid { position: absolute; top: -27px; left: 50%; width: 48%; height: 15px; border-radius: 4px 4px 5px 5px; border: 1.5px solid #6b2908; background: linear-gradient(180deg, #f3a162 0%, #c85c23 36%, #943912 88%, #6d2609 100%); box-shadow: inset 0 2px 1.5px rgba(255, 230, 198, 0.58), inset -3px 0 4px rgba(82, 26, 6, 0.42), 0 4px 8px rgba(0, 4, 20, 0.62); display: flex; align-items: center; justify-content: center; color: #ffffff; pointer-events: none; z-index: 6; opacity: 0; transform: translate3d(-50%, -28px, 0) scale(0.84); transform-origin: center bottom; transition: opacity 160ms ease, transform 240ms var(--ease-out-expo); }
-.tube-lid::before { content: ""; position: absolute; top: -2px; left: -2px; right: -2px; height: 5px; border-radius: 50%; background: radial-gradient(ellipse at 42% 45%, #fbd0a5 0%, #d97736 62%, #9a3e16 100%); border: 1px solid #7c2d0b; box-shadow: inset 0 1px 1px rgba(255, 245, 224, 0.58); }
-.tube-lid::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: -4px; height: 4px; border-radius: 0 0 3px 3px; background: linear-gradient(90deg, #7c2d0b 0%, #a8481d 50%, #662308 100%); opacity: 0.72; pointer-events: none; }
+/* Sculpted crystal neck & beveled glass rim lip */
+.tube-btn::before { content: ""; position: absolute; top: -17px; left: 50%; transform: translateX(-50%); width: 52%; height: 18px; border-radius: 4px 4px 10px 10px; border: 2px solid rgba(205, 236, 255, 0.72); border-bottom: none; background: linear-gradient(90deg, rgba(224, 242, 254, 0.52) 0%, rgba(16, 48, 128, 0.56) 24%, rgba(4, 14, 52, 0.68) 54%, rgba(186, 230, 253, 0.52) 84%, rgba(255, 255, 255, 0.62) 100%); box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.44), inset 0 -3px 4px rgba(1, 6, 30, 0.52); pointer-events: none; z-index: 4; transition: border-color 180ms ease, box-shadow 200ms ease; }
+.tube-btn::after { content: ""; position: absolute; top: -21px; left: 50%; transform: translateX(-50%); width: 66%; height: 8px; border-radius: 999px; border: 1.8px solid rgba(248, 250, 252, 0.88); background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(186, 230, 253, 0.42) 38%, rgba(22, 62, 148, 0.64) 72%, rgba(6, 20, 62, 0.78) 100%); box-shadow: inset 0 1.5px 1.5px rgba(255, 255, 255, 0.88), inset 0 -1px 2px rgba(4, 16, 52, 0.54), 0 3px 6px rgba(0, 4, 22, 0.62); pointer-events: none; z-index: 5; transition: border-color 180ms ease, box-shadow 200ms ease; }
+/* Ornate metallic shoulder collar ring */
+.tube-collar { position: absolute; top: -7px; left: 50%; transform: translateX(-50%); width: 62%; height: 9px; border-radius: 4px 4px 7px 7px; border: 1.5px solid #fef08a; background: linear-gradient(90deg, #854d0e 0%, #fde047 22%, #fffbeb 38%, #d97706 60%, #78350f 80%, #facc15 100%); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.72), inset 0 -1.5px 0 rgba(69, 26, 3, 0.68), 0 2px 5px rgba(0, 4, 20, 0.58); pointer-events: none; z-index: 5; }
+.tube-collar::after { content: ""; position: absolute; top: 50%; left: 50%; width: 5px; height: 5px; transform: translate(-50%, -50%) rotate(45deg); border-radius: 1px; background: var(--completed-highlight, #e0f2fe); border: 1px solid #78350f; box-shadow: 0 0 4px var(--completed-glow, rgba(255, 255, 255, 0.75)); }
+/* Thick curved crystal glass base punt + colored caustic refraction */
+.tube-base-ring { position: absolute; left: 7%; right: 7%; bottom: 3px; height: 14px; border-radius: 45% 45% 52% 52% / 40% 40% 60% 60%; border: 1.5px solid rgba(224, 244, 255, 0.52); border-top-color: rgba(255, 255, 255, 0.66); background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, var(--bottom-glow, rgba(147, 212, 255, 0.20)) 52%, rgba(255, 255, 255, 0.42) 100%); box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.46), inset 0 -3px 6px rgba(2, 10, 40, 0.48), 0 3px 10px var(--bottom-glow, rgba(147, 212, 255, 0.22)); pointer-events: none; z-index: 3; }
+.tube-base-ring::before { content: ""; position: absolute; left: 16%; right: 16%; top: 2px; height: 3px; border-radius: 999px; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.88) 50%, transparent 100%); }
+/* Fancy Jeweled Royal Bottle Cover (multi-layer ornate SVG stopper) */
+.tube-lid { position: absolute; top: -43px; left: 50%; width: 74%; height: 31px; display: flex; align-items: flex-end; justify-content: center; pointer-events: none; z-index: 6; opacity: 0; transform: translate3d(-50%, -26px, 0) scale(0.78); transform-origin: center bottom; filter: drop-shadow(0 5px 8px rgba(0, 4, 22, 0.68)); transition: opacity 160ms ease, transform 240ms var(--ease-out-expo); }
+.tube-lid-svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.tube-lid-gem-main { fill: var(--completed-solid, #38bdf8); transition: fill 220ms ease; }
+.tube-lid-gem-hi { fill: var(--completed-highlight, #e0f2fe); transition: fill 220ms ease; }
+.tube-lid-glint { transform-box: fill-box; transform-origin: center; animation: lidGemTwinkle 2.6s ease-in-out infinite; }
+@keyframes lidGemTwinkle {
+  0%, 70%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+  85% { opacity: 1; transform: scale(1.18) rotate(22deg); }
+}
 .tube-lid-sheen { display: none; }
 .tube-lid-check { display: none; }
 @keyframes tubeCorkSeal {
-0% { opacity: 0; transform: translate3d(-50%, -44px, 0) scale(0.82); }
-58% { opacity: 1; transform: translate3d(-50%, 2px, 0) scale(1.06, 0.90); }
-80% { opacity: 1; transform: translate3d(-50%, -1.5px, 0) scale(0.98, 1.03); }
+0% { opacity: 0; transform: translate3d(-50%, -44px, 0) scale(0.76); }
+56% { opacity: 1; transform: translate3d(-50%, 3px, 0) scale(1.08, 0.90); }
+78% { opacity: 1; transform: translate3d(-50%, -2px, 0) scale(0.97, 1.04); }
 100% { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
 }
 @keyframes tubeSealHalo {
-0% { box-shadow: inset 0 -10px 16px rgba(1, 6, 30, 0.60), inset 3px 0 9px rgba(147, 212, 255, 0.16), 0 0 0 0 var(--completed-glow, rgba(74, 222, 128, 0.85)), 0 16px 28px -8px rgba(0, 4, 24, 0.72); }
-100% { box-shadow: inset 0 -10px 16px rgba(1, 6, 30, 0.60), inset 3px 0 9px rgba(147, 212, 255, 0.16), 0 0 0 18px rgba(255, 255, 255, 0), 0 16px 28px -8px rgba(0, 4, 24, 0.72), 0 0 24px var(--completed-glow, rgba(147, 212, 255, 0.34)); }
+0% { box-shadow: inset 0 -18px 20px -4px rgba(1, 8, 34, 0.64), inset 4px 0 10px rgba(224, 242, 254, 0.24), 0 0 0 0 var(--completed-glow, rgba(74, 222, 128, 0.85)), 0 16px 28px -8px rgba(0, 4, 24, 0.72); }
+100% { box-shadow: inset 0 -18px 20px -4px rgba(1, 8, 34, 0.64), inset 4px 0 10px rgba(224, 242, 254, 0.24), 0 0 0 18px rgba(255, 255, 255, 0), 0 16px 28px -8px rgba(0, 4, 24, 0.72), 0 0 26px var(--completed-glow, rgba(147, 212, 255, 0.36)); }
 }
-.tube-slot.is-complete .tube-lid { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); animation: tubeCorkSeal 480ms var(--ease-spring) both; }
+.tube-slot.is-complete .tube-lid { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); animation: tubeCorkSeal 520ms var(--ease-spring) both; }
 .tube-slot.is-just-sealed .tube-btn { animation: tubeSealHalo 580ms var(--ease-out-expo) both; }
-/* Sharp apothecary glass specular streaks matching screenshots */
-.tube-glass-glare { position: absolute; inset: 4px 3px 6px; border-radius: 19px 19px 21px 21px; pointer-events: none; z-index: 3; overflow: hidden; }
-.tube-glass-glare::before { content: ""; position: absolute; top: 8px; right: 5px; width: 4.5px; height: 22px; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.32) 100%); transform: rotate(-18deg); }
-.tube-glass-glare::after { content: ""; position: absolute; top: 38px; bottom: 26px; right: 4px; width: 2.5px; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.16) 65%, rgba(255, 255, 255, 0.44) 100%); }
-.tube-glass-left-streak { position: absolute; top: 14px; bottom: 24px; left: 4px; width: 2px; border-radius: 999px; background: linear-gradient(180deg, rgba(186, 230, 253, 0.42) 0%, rgba(186, 230, 253, 0.08) 65%, rgba(186, 230, 253, 0.30) 100%); pointer-events: none; z-index: 3; }
+/* Studio softbox glass specular reflections & cool rim refraction */
+.tube-glass-glare { position: absolute; inset: 3px 2px 6px; border-radius: 16px 16px 25px 25px / 22px 22px 27px 27px; pointer-events: none; z-index: 3; overflow: hidden; }
+.tube-glass-glare::before { content: ""; position: absolute; top: 8px; right: 6px; width: 6px; height: 28px; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.30) 100%); filter: blur(0.3px); transform: rotate(-10deg); }
+.tube-glass-glare::after { content: ""; position: absolute; top: 44px; bottom: 26px; right: 5px; width: 3.5px; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.16) 58%, rgba(255, 255, 255, 0.56) 100%); }
+.tube-glass-left-streak { position: absolute; top: 12px; bottom: 24px; left: 5px; width: 3px; border-radius: 999px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(186, 230, 253, 0.16) 46%, rgba(186, 230, 253, 0.44) 100%); pointer-events: none; z-index: 3; }
 @media (hover: hover) {
 .tube-slot:not(.is-selected):not(.is-pouring-source):not(.is-complete) .tube-btn:hover:not(:disabled) { border-color: rgba(254, 240, 138, 0.86); transform: translate3d(0, -3px, 0); }
 }
@@ -1157,9 +1168,9 @@ body.is-home .app-shell { padding: 0; gap: 0; }
 .challenge-mode-btn { min-height: 68px; padding: 12px 14px; }
 .board-dock { width: auto; padding: 6px 8px; gap: 6px; border-radius: 999px; }
 .board-dock .action-btn { flex: 0 1 auto; }
-.tubes-grid { gap: 38px 10px; }
-.tubes-grid.is-dense { --tube-width: 45px; --tube-height: 152px; --tube-radius: 22px; --layer-height: 31px; gap: 34px 8px; }
-.tubes-grid.is-ultra-dense { --tube-width: 41px; --tube-height: 140px; --tube-radius: 20px; --layer-height: 29px; gap: 30px 7px; }
+.tubes-grid { gap: 48px 12px; padding-top: 30px; }
+.tubes-grid.is-dense { --tube-width: 45px; --tube-height: 152px; --tube-radius: 22px; --layer-height: 31px; gap: 44px 9px; }
+.tubes-grid.is-ultra-dense { --tube-width: 41px; --tube-height: 140px; --tube-radius: 20px; --layer-height: 29px; gap: 40px 7px; }
 .level-select-pager { padding: 10px 12px; }
 .level-page-controls { width: 100%; justify-content: space-between; }
 .level-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -1197,9 +1208,9 @@ body.is-home .app-shell { padding: 0; gap: 0; }
 }
 @media (max-width: 380px) {
 :root { --tube-width: 45px; --tube-height: 152px; --tube-radius: 22.5px; --layer-height: 31px; }
-.tubes-grid { gap: 24px 10px; }
-.tubes-grid.is-dense { --tube-width: 42px; --tube-height: 142px; --tube-radius: 21px; --layer-height: 29px; gap: 22px 8px; }
-.tubes-grid.is-ultra-dense { --tube-width: 39px; --tube-height: 134px; --tube-radius: 19.5px; --layer-height: 27px; gap: 20px 7px; }
+.tubes-grid { gap: 40px 10px; padding-top: 28px; }
+.tubes-grid.is-dense { --tube-width: 42px; --tube-height: 142px; --tube-radius: 21px; --layer-height: 29px; gap: 38px 8px; }
+.tubes-grid.is-ultra-dense { --tube-width: 39px; --tube-height: 134px; --tube-radius: 19.5px; --layer-height: 27px; gap: 34px 7px; }
 }
 @media (prefers-reduced-motion: reduce) {
 .ambient-bg { display: none !important; }
@@ -1241,13 +1252,30 @@ body.is-home .app-shell { padding: 0; gap: 0; }
 .home-mascot-btn:active { transform: scale(0.95); }
 .home-mascot-shadow { position: absolute; bottom: 5%; left: 50%; width: 52%; height: 10%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(6, 14, 48, 0.56) 0%, rgba(6, 14, 48, 0.18) 54%, transparent 76%); transform: translate3d(-50%, 0, 0) scale(1); animation: avatarShadowSync 3.4s ease-in-out infinite; pointer-events: none; z-index: 2; }
 .home-mascot-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 18px 26px rgba(6, 12, 42, 0.44)); transform-origin: 50% 82%; animation: avatarFloatBody 3.4s ease-in-out infinite; }
-.home-mascot-btn.is-reacting .home-mascot-svg { animation: avatarReactJump 860ms cubic-bezier(0.22, 1.38, 0.36, 1) both; }
+.home-mascot-btn.is-reacting .home-mascot-svg,
+.home-mascot-btn.is-reacting .zp-mascot-portrait { animation: avatarReactJump 860ms cubic-bezier(0.22, 1.38, 0.36, 1) both; }
 .home-mascot-btn.is-reacting .av-mouth-idle { opacity: 0; }
 .home-mascot-btn.is-reacting .av-mouth-happy { opacity: 1; }
 .home-mascot-btn.is-reacting .av-blink-lid { transform: scaleY(0.12); }
 .home-mascot-btn.is-reacting .av-cheek { opacity: 0.92; transform: scale(1.18); }
 .home-mascot-character { display: none; width: 100%; height: 100%; }
 .home-mascot-character.is-active { display: block; }
+.zp-mascot-portrait { position: relative; width: 100%; height: 100%; border-radius: 50%; padding: 6px; background: linear-gradient(180deg, #fef08a 0%, #f59e0b 52%, #b45309 100%); box-shadow: 0 18px 38px rgba(4, 12, 42, 0.62), 0 0 36px rgba(56, 189, 248, 0.34), inset 0 2px 0 rgba(255, 255, 255, 0.72); animation: avatarFloatBody 3.4s ease-in-out infinite; overflow: hidden; }
+.zp-mascot-portrait img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 3px solid rgba(255, 255, 255, 0.65); animation: zpPortraitBreathe 5.2s ease-in-out infinite; }
+.zp-mascot-portrait::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: linear-gradient(125deg, rgba(255, 255, 255, 0.34) 0%, transparent 38%, transparent 66%, rgba(253, 224, 71, 0.16) 100%); pointer-events: none; animation: zpSheenDrift 4.6s ease-in-out infinite; }
+@keyframes zpPortraitBreathe {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.045); filter: brightness(1.06); }
+}
+@keyframes zpSheenDrift {
+  0%, 100% { opacity: 0.55; transform: rotate(0deg); }
+  50% { opacity: 0.92; transform: rotate(12deg); }
+}
+.home-avatar-choice img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.zp-lock-art-img { width: 268px; max-width: 82vw; height: 268px; object-fit: contain; border-radius: 26px; filter: drop-shadow(0 16px 28px rgba(4, 12, 34, 0.58)); animation: zpFloatGentle 3.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .zp-mascot-portrait, .zp-mascot-portrait img, .zp-mascot-portrait::after, .zp-lock-art-img { animation: none; }
+}
 /* Articulated video-style character animations (compositor-only transform/opacity) */
 .av-head-group { transform-origin: 120px 118px; animation: avHeadTilt 4.8s ease-in-out infinite; }
 .av-breathe-group { transform-origin: 120px 186px; animation: avTorsoBreathe 3.4s ease-in-out infinite; }
@@ -1368,33 +1396,36 @@ body.is-away .home-avatar-stage *, #home-screen.is-hidden .home-avatar-stage * {
   70% { opacity: 1; }
   100% { transform: translate3d(130%, 0, 0); opacity: 0; }
 }
-body.is-away .tube-micro-bubbles, body.is-away .tube-complete-shimmer, body.is-away .tube-slot.is-complete .tube-btn, body.is-away .tube-slot.is-complete::before { animation-play-state: paused !important; }
+body.is-away .tube-micro-bubbles, body.is-away .tube-complete-shimmer, body.is-away .tube-slot.is-complete .tube-btn, body.is-away .tube-slot.is-complete::before, body.is-away .tube-lid-glint { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .tube-lid-glint { animation: none !important; }
+}
 
-/* 10 Cosmetic Tube Designs applied live to gameplay bottles */
-body[data-tube-design="gold"] .tube-btn { border: 2.5px solid #fcd34d !important; box-shadow: inset 0 -10px 18px rgba(48, 26, 2, 0.38), inset 4px 0 12px rgba(254, 240, 138, 0.34), 0 0 0 1.5px rgba(180, 83, 9, 0.62), 0 18px 34px -8px rgba(12, 16, 52, 0.58); }
-body[data-tube-design="gold"] .tube-rim { border-color: #fef08a !important; background: linear-gradient(180deg, rgba(254, 240, 138, 0.85) 0%, rgba(217, 119, 6, 0.65) 100%) !important; }
-body[data-tube-design="crystal"] .tube-btn { border-radius: 10px 10px 18px 18px !important; border: 2px solid rgba(186, 230, 253, 0.88) !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.22), inset 8px 0 16px rgba(186, 230, 253, 0.28), inset -8px 0 14px rgba(56, 189, 248, 0.20), 0 18px 34px -8px rgba(8, 24, 62, 0.62); }
-body[data-tube-design="crystal"] .tube-rim { border-radius: 6px !important; }
-body[data-tube-design="neon"] .tube-btn { border: 2px solid #22d3ee !important; box-shadow: inset 0 0 14px rgba(34, 211, 238, 0.28), 0 0 14px rgba(34, 211, 238, 0.42), 0 0 24px rgba(232, 121, 249, 0.24), 0 18px 34px -8px rgba(0, 0, 0, 0.72); }
-body[data-tube-design="neon"] .tube-rim { border-color: #f0abfc !important; box-shadow: 0 0 12px rgba(232, 121, 249, 0.56); }
-body[data-tube-design="potion"] .tube-btn { border-radius: 16px 16px 42px 42px / 14px 14px 52px 52px !important; border: 2.5px solid rgba(253, 230, 138, 0.82) !important; box-shadow: inset 0 -14px 22px rgba(30, 12, 62, 0.36), inset 6px 0 14px rgba(255, 255, 255, 0.26), 0 18px 34px -8px rgba(10, 12, 48, 0.64); }
-body[data-tube-design="potion"] .tube-rim { width: 78% !important; left: 11% !important; border-color: #fde68a !important; background: linear-gradient(180deg, rgba(254, 249, 195, 0.76) 0%, rgba(217, 119, 6, 0.48) 100%) !important; }
-body[data-tube-design="potion"] .tube-liquid-svg { border-radius: 14px 14px 40px 40px / 12px 12px 48px 48px !important; }
-body[data-tube-design="bamboo"] .tube-btn { border-radius: 12px 12px 20px 20px !important; border: 2.5px solid #86efac !important; box-shadow: inset 0 0 0 2px rgba(20, 83, 45, 0.28), inset 0 -12px 18px rgba(6, 78, 59, 0.36), 0 0 0 1.5px rgba(21, 128, 61, 0.55), 0 18px 32px -8px rgba(4, 28, 22, 0.62); }
-body[data-tube-design="bamboo"] .tube-rim { border-color: #fde68a !important; background: linear-gradient(180deg, #86efac 0%, #15803d 100%) !important; }
-body[data-tube-design="obsidian"] .tube-btn { border-radius: 14px 14px 26px 26px !important; border: 2px solid #fda4af !important; box-shadow: inset 0 0 24px rgba(15, 23, 42, 0.64), inset 5px 0 14px rgba(253, 164, 175, 0.26), 0 0 0 1.5px rgba(15, 23, 42, 0.90), 0 20px 36px -8px rgba(0, 0, 0, 0.78); }
-body[data-tube-design="obsidian"] .tube-rim { border-color: #fecdd3 !important; background: linear-gradient(180deg, #334155 0%, #0f172a 100%) !important; }
-body[data-tube-design="prism"] .tube-btn { border: 2.5px solid rgba(255, 255, 255, 0.92) !important; box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.22), -2px 0 16px rgba(56, 189, 248, 0.42), 2px 0 16px rgba(232, 121, 249, 0.42), 0 0 22px rgba(253, 224, 71, 0.24), 0 18px 34px -8px rgba(8, 12, 46, 0.64); animation: prismBorderShift 4.2s linear infinite; }
-body[data-tube-design="prism"] .tube-rim { border-color: #ffffff !important; background: linear-gradient(90deg, #7dd3fc 0%, #f0abfc 50%, #fde047 100%) !important; }
+/* 10 Cosmetic Tube Designs applied live to gameplay bottles & ornate collars */
+body[data-tube-design="gold"] .tube-btn { border: 2.5px solid #fcd34d !important; border-bottom-width: 4px !important; box-shadow: inset 0 -18px 20px rgba(48, 26, 2, 0.44), inset 0 -4px 6px rgba(254, 240, 138, 0.36), inset 4px 0 12px rgba(254, 240, 138, 0.34), 0 0 0 1.5px rgba(180, 83, 9, 0.68), 0 18px 34px -8px rgba(12, 16, 52, 0.62); }
+body[data-tube-design="gold"] .tube-collar { border-color: #fef9c3; background: linear-gradient(90deg, #78350f 0%, #fef08a 30%, #ffffff 48%, #f59e0b 72%, #b45309 100%); }
+body[data-tube-design="crystal"] .tube-btn { border-radius: 10px 10px 22px 22px !important; border: 2px solid rgba(224, 242, 254, 0.92) !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.28), inset 8px 0 16px rgba(186, 230, 253, 0.32), inset -8px 0 14px rgba(56, 189, 248, 0.24), 0 18px 34px -8px rgba(8, 24, 62, 0.64); }
+body[data-tube-design="crystal"] .tube-collar { border-color: #e0f2fe; background: linear-gradient(90deg, #0284c7 0%, #e0f2fe 28%, #ffffff 50%, #38bdf8 74%, #0369a1 100%); }
+body[data-tube-design="neon"] .tube-btn { border: 2px solid #22d3ee !important; box-shadow: inset 0 0 14px rgba(34, 211, 238, 0.30), 0 0 14px rgba(34, 211, 238, 0.44), 0 0 24px rgba(232, 121, 249, 0.26), 0 18px 34px -8px rgba(0, 0, 0, 0.72); }
+body[data-tube-design="neon"] .tube-collar { border-color: #f0abfc; background: linear-gradient(90deg, #06b6d4 0%, #f0abfc 50%, #22d3ee 100%); box-shadow: 0 0 10px rgba(232, 121, 249, 0.62); }
+body[data-tube-design="potion"] .tube-btn { border-radius: 16px 16px 42px 42px / 18px 18px 52px 52px !important; border: 2.5px solid rgba(253, 230, 138, 0.86) !important; box-shadow: inset 0 -18px 22px rgba(30, 12, 62, 0.40), inset 6px 0 14px rgba(255, 255, 255, 0.28), 0 18px 34px -8px rgba(10, 12, 48, 0.66); }
+body[data-tube-design="potion"] .tube-collar { width: 58%; border-color: #fef08a; }
+body[data-tube-design="potion"] .tube-liquid-svg { border-radius: 14px 14px 40px 40px / 16px 16px 48px 48px !important; }
+body[data-tube-design="bamboo"] .tube-btn { border-radius: 12px 12px 22px 22px !important; border: 2.5px solid #86efac !important; box-shadow: inset 0 0 0 2px rgba(20, 83, 45, 0.28), inset 0 -14px 18px rgba(6, 78, 59, 0.40), 0 0 0 1.5px rgba(21, 128, 61, 0.55), 0 18px 32px -8px rgba(4, 28, 22, 0.64); }
+body[data-tube-design="bamboo"] .tube-collar { border-color: #fde68a; background: linear-gradient(90deg, #14532d 0%, #86efac 34%, #d9f99d 54%, #15803d 100%); }
+body[data-tube-design="obsidian"] .tube-btn { border-radius: 14px 14px 28px 28px !important; border: 2px solid #fda4af !important; box-shadow: inset 0 0 24px rgba(15, 23, 42, 0.66), inset 5px 0 14px rgba(253, 164, 175, 0.28), 0 0 0 1.5px rgba(15, 23, 42, 0.90), 0 20px 36px -8px rgba(0, 0, 0, 0.80); }
+body[data-tube-design="obsidian"] .tube-collar { border-color: #fecdd3; background: linear-gradient(90deg, #0f172a 0%, #475569 36%, #fda4af 56%, #1e293b 100%); }
+body[data-tube-design="prism"] .tube-btn { border: 2.5px solid rgba(255, 255, 255, 0.94) !important; box-shadow: inset 0 0 18px rgba(255, 255, 255, 0.24), -2px 0 16px rgba(56, 189, 248, 0.44), 2px 0 16px rgba(232, 121, 249, 0.44), 0 0 22px rgba(253, 224, 71, 0.26), 0 18px 34px -8px rgba(8, 12, 46, 0.66); animation: prismBorderShift 4.2s linear infinite; }
+body[data-tube-design="prism"] .tube-collar { border-color: #ffffff; background: linear-gradient(90deg, #7dd3fc 0%, #f0abfc 50%, #fde047 100%); }
 @keyframes prismBorderShift {
   0%, 100% { border-color: #7dd3fc; }
   33% { border-color: #f0abfc; }
   66% { border-color: #fde047; }
 }
-body[data-tube-design="starlight"] .tube-btn { border-radius: 18px 18px 34px 34px !important; border: 2.5px solid #e0f2fe !important; box-shadow: inset 0 0 18px rgba(186, 230, 253, 0.34), 0 0 18px rgba(125, 211, 252, 0.46), 0 0 32px rgba(167, 139, 250, 0.28), 0 18px 34px -8px rgba(8, 12, 48, 0.68); }
-body[data-tube-design="starlight"] .tube-rim { border-color: #fef9c3 !important; background: linear-gradient(180deg, rgba(224, 242, 254, 0.92) 0%, rgba(167, 139, 250, 0.62) 100%) !important; box-shadow: 0 0 12px rgba(254, 249, 195, 0.62); }
-body[data-tube-design="crown"] .tube-btn { border-radius: 16px 16px 30px 30px !important; border: 3px solid #facc15 !important; box-shadow: inset 0 0 16px rgba(254, 240, 138, 0.28), 0 0 0 1.5px #92400e, 0 0 22px rgba(250, 204, 21, 0.44), 0 20px 36px -8px rgba(12, 10, 32, 0.68); }
-body[data-tube-design="crown"] .tube-rim { border: 2.5px solid #fef08a !important; background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #b45309 100%) !important; box-shadow: 0 0 14px rgba(250, 204, 21, 0.65); }
+body[data-tube-design="starlight"] .tube-btn { border-radius: 18px 18px 34px 34px !important; border: 2.5px solid #e0f2fe !important; box-shadow: inset 0 0 18px rgba(186, 230, 253, 0.36), 0 0 18px rgba(125, 211, 252, 0.48), 0 0 32px rgba(167, 139, 250, 0.30), 0 18px 34px -8px rgba(8, 12, 48, 0.68); }
+body[data-tube-design="starlight"] .tube-collar { border-color: #fef9c3; background: linear-gradient(90deg, #a78bfa 0%, #e0f2fe 36%, #fef9c3 56%, #818cf8 100%); box-shadow: 0 0 12px rgba(254, 249, 195, 0.62); }
+body[data-tube-design="crown"] .tube-btn { border-radius: 16px 16px 30px 30px !important; border: 3px solid #facc15 !important; box-shadow: inset 0 0 16px rgba(254, 240, 138, 0.30), 0 0 0 1.5px #92400e, 0 0 22px rgba(250, 204, 21, 0.46), 0 20px 36px -8px rgba(12, 10, 32, 0.70); }
+body[data-tube-design="crown"] .tube-collar { border-color: #fef08a; background: linear-gradient(90deg, #b45309 0%, #fef08a 28%, #ffffff 50%, #f59e0b 74%, #92400e 100%); box-shadow: 0 0 14px rgba(250, 204, 21, 0.65); }
 
 /* 6 Live Liquid Styles & Effects applied globally */
 body[data-liquid-style="fizzy"] .tube-liquid-svg { filter: saturate(1.16) brightness(1.06); }
@@ -1873,6 +1904,28 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
 .zp-profile-edit-panel.is-hidden { display: none; }
 .zp-profile-edit-row { display: flex; gap: 8px; }
 .zp-profile-edit-row input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid #93c5fd; background: rgba(15, 34, 88, 0.9); color: #ffffff; font-family: inherit; font-size: 0.92rem; font-weight: 700; }
+.zp-auth-card { padding: 12px; border-radius: 18px; background: rgba(9, 28, 80, 0.78); border: 2px solid rgba(147, 212, 255, 0.42); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.16), 0 4px 12px rgba(4, 12, 34, 0.34); display: flex; flex-direction: column; gap: 8px; }
+.zp-auth-pane { display: flex; flex-direction: column; gap: 8px; }
+.zp-auth-pane.is-hidden { display: none; }
+.zp-auth-title { font-size: 0.94rem; font-weight: 900; color: #fef08a; line-height: 1.2; text-shadow: 0 1.5px 0 rgba(8, 28, 78, 0.8); }
+.zp-auth-sub { font-size: 0.78rem; font-weight: 700; color: #dbeafe; line-height: 1.35; }
+.zp-auth-row { display: flex; gap: 8px; align-items: stretch; }
+.zp-auth-input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid #93c5fd; background: rgba(15, 34, 88, 0.95); color: #ffffff; font-family: inherit; font-size: 0.90rem; font-weight: 700; }
+.zp-auth-input::placeholder { color: rgba(191, 219, 254, 0.65); }
+.zp-auth-input:focus-visible { outline: 2.5px solid #fef08a; outline-offset: 2px; }
+.zp-auth-feedback { font-size: 0.78rem; font-weight: 800; color: #86efac; line-height: 1.35; min-height: 0; }
+.zp-auth-feedback:empty { display: none; }
+.zp-auth-feedback.is-error { color: #fca5a5; }
+.zp-auth-divider { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; font-weight: 800; color: rgba(219, 234, 254, 0.72); text-transform: uppercase; letter-spacing: 0.06em; }
+.zp-auth-divider::before, .zp-auth-divider::after { content: ""; flex: 1; height: 1px; background: rgba(147, 212, 255, 0.28); }
+.zp-auth-signedin-bar { display: flex; flex-direction: column; gap: 3px; padding: 9px 11px; border-radius: 12px; background: rgba(22, 101, 52, 0.34); border: 1.5px solid rgba(134, 239, 172, 0.56); }
+.zp-auth-verified-badge { font-size: 0.72rem; font-weight: 900; color: #86efac; text-transform: uppercase; letter-spacing: 0.04em; }
+.zp-auth-email-text { font-size: 0.90rem; font-weight: 900; color: #ffffff; word-break: break-word; }
+.zp-auth-btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.zp-auth-btn-row .zp-cta-green, .zp-auth-btn-row .zp-cta-blue { min-height: 44px; padding: 6px 12px; font-size: 0.88rem; }
+.zp-auth-signout-btn { min-height: 44px; padding: 6px 12px; border-radius: 14px; border: 2px solid #fca5a5; background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.36), 0 3px 0 #7f1d1d; color: #ffffff; font-family: inherit; font-size: 0.88rem; font-weight: 900; cursor: pointer; touch-action: manipulation; }
+.zp-auth-signout-btn:active { transform: translate3d(0, 2px, 0) scale(0.97); }
+.zp-auth-signout-btn:focus-visible { outline: 2.5px solid #fef08a; outline-offset: 2px; }
 .zp-stats-frame { position: relative; padding: 28px 10px 12px; border-radius: 22px; background: linear-gradient(180deg, #1b78ef 0%, #0e52c2 100%); border: 3px solid #60a5fa; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.34), 0 6px 0 #0a3478, 0 12px 24px rgba(0, 0, 0, 0.36); }
 .zp-stats-tab { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); padding: 6px 26px; border-radius: 14px 14px 10px 10px; background: linear-gradient(180deg, #3299ff 0%, #1158cf 100%); border: 2.5px solid #facc15; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0, 0, 0, 0.36); font-size: 1.08rem; font-weight: 900; color: #fef08a; white-space: nowrap; text-shadow: 0 2px 0 #0a3478; }
 .zp-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -1904,6 +1957,43 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
 .zp-daily-card h3 { font-size: 1.32rem; font-weight: 900; color: #fef08a; }
 .zp-daily-card p { font-size: 0.88rem; font-weight: 700; color: #dbeafe; line-height: 1.4; }
 .zp-info-text { font-size: 0.88rem; font-weight: 600; color: #e2e8f0; line-height: 1.5; margin: 6px 0 14px; white-space: pre-line; }
+
+/* Cash Out / Wallet Modal & Unlocked Team Hub */
+.zp-shop-cashout-btn { min-height: 38px; padding: 5px 11px; border-radius: 999px; border: 2px solid #d9f99d; background: linear-gradient(180deg, #65ef22 0%, #16a34a 100%); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.45), 0 3px 0 #14532d; color: #ffffff; font-family: inherit; font-size: 0.72rem; font-weight: 900; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-text-stroke: 1px #0b4a09; paint-order: stroke fill; }
+.zp-shop-cashout-btn:active { transform: translate3d(0, 2px, 0) scale(0.95); }
+.zp-shop-cashout-btn:focus-visible { outline: 2px solid #fef08a; outline-offset: 2px; }
+.zp-team-hub { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 420px; margin: 0 auto; padding-bottom: 16px; }
+.zp-team-hub.is-hidden { display: none; }
+.zp-team-card { padding: 14px; border-radius: 20px; background: linear-gradient(180deg, #1d5ed8 0%, #103ea6 100%); border: 2.5px solid #facc15; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.30), 0 5px 0 #0a2a72; display: flex; flex-direction: column; gap: 8px; color: #ffffff; }
+.zp-team-card h3 { font-size: 1.08rem; font-weight: 900; color: #fef08a; }
+.zp-team-card p { font-size: 0.80rem; font-weight: 700; color: #dbeafe; line-height: 1.35; }
+.zp-team-list { display: flex; flex-direction: column; gap: 8px; }
+.zp-team-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(10, 26, 72, 0.56); border: 1.5px solid rgba(147, 212, 255, 0.32); }
+.zp-team-row-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.zp-team-row-name { font-size: 0.90rem; font-weight: 900; color: #ffffff; }
+.zp-team-row-meta { font-size: 0.72rem; font-weight: 700; color: #bae6fd; font-variant-numeric: tabular-nums; }
+.zp-team-row button { min-height: 44px; padding: 6px 14px; font-size: 0.80rem; flex-shrink: 0; }
+#wallet-modal .zp-wallet-card { width: 100%; max-width: 440px; max-height: calc(100dvh - 28px); overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0; border-radius: 26px; border: 3px solid #facc15; background: linear-gradient(180deg, #1d5ed8 0%, #0f3b9f 55%, #09256e 100%); box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72); }
+.zp-wallet-body { padding: 14px 12px 18px; display: flex; flex-direction: column; gap: 12px; }
+.zp-wallet-balance { padding: 14px; border-radius: 18px; background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%); border: 2.5px solid #fffbeb; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 5px 0 #92400e; color: #3b1e00; text-align: center; }
+.zp-wallet-coins { font-size: 1.56rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.zp-wallet-cash { font-size: 0.94rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.zp-wallet-rate { font-size: 0.74rem; font-weight: 700; opacity: 0.86; margin-top: 4px; }
+.zp-wallet-form { padding: 12px; border-radius: 18px; background: rgba(9, 28, 80, 0.78); border: 1.5px solid rgba(147, 212, 255, 0.36); display: flex; flex-direction: column; gap: 9px; }
+.zp-wallet-label { font-size: 0.76rem; font-weight: 800; color: #dbeafe; }
+.zp-wallet-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.zp-wallet-quick button { min-height: 44px; border-radius: 10px; border: 1.5px solid rgba(147, 212, 255, 0.45); background: rgba(15, 42, 108, 0.9); color: #fef08a; font-family: inherit; font-size: 0.76rem; font-weight: 900; cursor: pointer; font-variant-numeric: tabular-nums; }
+.zp-wallet-quick button:active { transform: scale(0.95); }
+.zp-wallet-select { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid #93c5fd; background: rgba(15, 34, 88, 0.95); color: #ffffff; font-family: inherit; font-size: 0.88rem; font-weight: 700; width: 100%; }
+.zp-wallet-note { font-size: 0.72rem; font-weight: 700; color: #cbd5e1; line-height: 1.4; text-align: center; }
+.zp-wallet-history { display: flex; flex-direction: column; gap: 6px; }
+.zp-wallet-hist-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 12px; background: rgba(9, 24, 68, 0.72); border: 1px solid rgba(147, 212, 255, 0.24); font-size: 0.76rem; color: #f1f5f9; }
+.zp-wallet-hist-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.zp-wallet-hist-title { font-weight: 900; color: #fef08a; font-variant-numeric: tabular-nums; }
+.zp-wallet-hist-meta { font-size: 0.70rem; font-weight: 700; color: #bae6fd; line-height: 1.3; overflow-wrap: anywhere; }
+.zp-wallet-hist-row strong { color: #fef08a; font-variant-numeric: tabular-nums; }
+.zp-wallet-status { font-size: 0.72rem; font-weight: 900; color: #fbbf24; white-space: nowrap; }
+.zp-unlock-chip { font-size: 0.76rem; font-weight: 800; color: #fef08a; text-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.5); }
 
 /* =======================================================================
    PLAYER RETENTION: XP / LEVELS, TROPHIES & WEEKLY MISSIONS
@@ -2438,331 +2528,32 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
                   <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
                 </div>
                 <button id="home-mascot-btn" class="home-mascot-btn" type="button" aria-label="Tap character to play animation">
-                  <!-- Character 1: Pip (Smart Colour-Drop Wizard Sprite) -->
-                  <svg class="home-mascot-svg home-mascot-character is-active" data-char="pip" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <defs>
-                      <radialGradient id="pip-body-grad" cx="38%" cy="32%" r="72%">
-                        <stop offset="0%" stop-color="#e0f2fe" />
-                        <stop offset="34%" stop-color="#38bdf8" />
-                        <stop offset="76%" stop-color="#2563eb" />
-                        <stop offset="100%" stop-color="#1e1b88" />
-                      </radialGradient>
-                      <linearGradient id="pip-hat-glass" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.88" />
-                        <stop offset="48%" stop-color="#7dd3fc" stop-opacity="0.48" />
-                        <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.64" />
-                      </linearGradient>
-                      <linearGradient id="pip-robe-grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#a855f7" />
-                        <stop offset="55%" stop-color="#7c3aed" />
-                        <stop offset="100%" stop-color="#4c1d95" />
-                      </linearGradient>
-                      <linearGradient id="pip-gold-grad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#fef08a" />
-                        <stop offset="55%" stop-color="#facc15" />
-                        <stop offset="100%" stop-color="#d97706" />
-                      </linearGradient>
-                      <clipPath id="pip-crown-clip">
-                        <path d="M92 78 Q94 34 120 18 Q146 34 148 78 Z" />
-                      </clipPath>
-                    </defs>
-                    <!-- Flowing cape / silhouette base -->
-                    <g class="av-breathe-group">
-                      <path d="M78 148 C64 176 66 204 88 212 L152 212 C174 204 176 176 162 148 Z" fill="url(#pip-robe-grad)" stroke="#f5d0fe" stroke-width="2.5" stroke-linejoin="round" />
-                      <path d="M92 152 Q120 172 148 152 L144 208 Q120 218 96 208 Z" fill="url(#pip-body-grad)" opacity="0.92" />
-                      <!-- Golden collar emblem -->
-                      <path d="M84 146 Q120 166 156 146 L152 156 Q120 176 88 156 Z" fill="url(#pip-gold-grad)" stroke="#92400e" stroke-width="1.4" />
-                      <circle cx="120" cy="162" r="9" fill="#fde047" stroke="#92400e" stroke-width="1.8" />
-                      <circle cx="120" cy="162" r="4.5" fill="#ec4899" />
-                      <!-- Left waving hand -->
-                      <g class="av-arm-left">
-                        <path d="M84 144 Q60 136 52 118" stroke="#60a5fa" stroke-width="13" stroke-linecap="round" fill="none" />
-                        <circle cx="51" cy="116" r="10.5" fill="#bae6fd" stroke="#1d4ed8" stroke-width="2.2" />
-                        <circle cx="48" cy="113" r="3" fill="#ffffff" opacity="0.85" />
-                      </g>
-                      <!-- Right pouring arm holding mini rainbow flask -->
-                      <g class="av-arm-pour">
-                        <path d="M156 144 Q174 134 180 116" stroke="#60a5fa" stroke-width="13" stroke-linecap="round" fill="none" />
-                        <g transform="translate(182 104) rotate(-32)">
-                          <rect x="-5" y="-16" width="10" height="8" rx="2.5" fill="#fef9c3" stroke="#92400e" stroke-width="1.5" />
-                          <path d="M-4 -8 L-4 0 C-14 4 -15 22 0 24 C15 22 14 4 4 0 L4 -8 Z" fill="rgba(224,242,254,0.82)" stroke="#ffffff" stroke-width="2" />
-                          <path d="M-10 10 Q0 6 10 10 C11 19 6 22 0 22 C-6 22 -11 19 -10 10 Z" fill="#facc15" />
-                          <path d="M-8 14 Q0 11 8 14 C8 20 4 22 0 22 C-4 22 -8 20 -8 14 Z" fill="#ec4899" />
-                          <ellipse cx="-4" cy="9" rx="2.2" ry="4" fill="#ffffff" opacity="0.72" />
-                        </g>
-                        <!-- Animated pouring droplet stream -->
-                        <path class="av-pour-stream" d="M180 120 Q176 142 170 162" stroke="#fde047" stroke-width="4" stroke-linecap="round" fill="none" />
-                        <circle class="av-stream-drop-1" cx="177" cy="126" r="3.4" fill="#38bdf8" />
-                        <circle class="av-stream-drop-2" cx="179" cy="126" r="3" fill="#f472b6" />
-                        <circle class="av-stream-drop-3" cx="176" cy="126" r="2.8" fill="#4ade80" />
-                        <circle cx="179" cy="116" r="10" fill="#bae6fd" stroke="#1d4ed8" stroke-width="2.2" />
-                      </g>
-                      <!-- Tiny floating beaker catching droplets -->
-                      <g transform="translate(168 186)">
-                        <path d="M-12 -14 L12 -14 L10 12 Q10 18 0 18 Q-10 18 -10 12 Z" fill="rgba(224,242,254,0.44)" stroke="#e0f2fe" stroke-width="2" />
-                        <path d="M-9 2 Q0 -1 9 2 L8 12 Q8 16 0 16 Q-8 16 -8 12 Z" fill="#38bdf8" />
-                        <path d="M-8 8 Q0 5 8 8 L8 12 Q8 16 0 16 Q-8 16 -8 12 Z" fill="#4ade80" />
-                      </g>
-                    </g>
-                    <!-- Articulated expressive head -->
-                    <g class="av-head-group">
-                      <!-- Luminous glass droplet wizard crown filled with sloshing layered colour potions -->
-                      <g class="av-hat-crown">
-                        <path d="M88 78 Q92 30 120 14 Q148 30 152 78 Z" fill="url(#pip-hat-glass)" stroke="#ffffff" stroke-width="3" />
-                        <g clip-path="url(#pip-crown-clip)">
-                          <g class="av-liquid-slosh">
-                            <rect x="76" y="54" width="88" height="30" fill="#ec4899" opacity="0.92" />
-                            <rect x="76" y="46" width="88" height="12" fill="#facc15" opacity="0.92" />
-                            <rect x="76" y="64" width="88" height="22" fill="#4ade80" opacity="0.88" />
-                          </g>
-                        </g>
-                        <path d="M104 34 Q99 50 100 66" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.72" />
-                        <ellipse cx="120" cy="78" rx="40" ry="10.5" fill="url(#pip-gold-grad)" stroke="#92400e" stroke-width="2" />
-                      </g>
-                      <!-- Cute side droplet ears -->
-                      <g class="av-ear-l">
-                        <ellipse cx="74" cy="108" rx="10" ry="15" transform="rotate(-22 74 108)" fill="#60a5fa" stroke="#e0f2fe" stroke-width="2.5" />
-                      </g>
-                      <g class="av-ear-r">
-                        <ellipse cx="166" cy="108" rx="10" ry="15" transform="rotate(22 166 108)" fill="#60a5fa" stroke="#e0f2fe" stroke-width="2.5" />
-                      </g>
-                      <!-- Head orb -->
-                      <ellipse cx="120" cy="112" rx="45" ry="41" fill="url(#pip-body-grad)" stroke="#e0f2fe" stroke-width="3" />
-                      <!-- Face inner glow plate -->
-                      <ellipse cx="120" cy="119" rx="34" ry="26" fill="#fef3e2" opacity="0.96" />
-                      <!-- Soft glossy highlight -->
-                      <path d="M88 94 Q102 79 124 80" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.56" fill="none" />
-                      <!-- Rosy cheeks -->
-                      <ellipse class="av-cheek" cx="93" cy="126" rx="7" ry="4.5" fill="#fb7185" opacity="0.55" />
-                      <ellipse class="av-cheek" cx="147" cy="126" rx="7" ry="4.5" fill="#fb7185" opacity="0.55" />
-                      <!-- Eyes with tracking pupils & blinking lids -->
-                      <g transform="translate(104 114)">
-                        <ellipse cx="0" cy="0" rx="10.5" ry="12" fill="#0f172a" />
-                        <g class="av-eye-pupil">
-                          <circle cx="0" cy="0.5" r="7.5" fill="#2563eb" />
-                          <circle cx="0" cy="0.5" r="4.8" fill="#020617" />
-                          <circle cx="-2.8" cy="-3.4" r="3" fill="#ffffff" />
-                          <circle cx="3" cy="3" r="1.4" fill="#bae6fd" />
-                        </g>
-                        <rect class="av-blink-lid" x="-11.5" y="-13" width="23" height="26" rx="10" fill="#fef3e2" />
-                      </g>
-                      <g transform="translate(136 114)">
-                        <ellipse cx="0" cy="0" rx="10.5" ry="12" fill="#0f172a" />
-                        <g class="av-eye-pupil">
-                          <circle cx="0" cy="0.5" r="7.5" fill="#2563eb" />
-                          <circle cx="0" cy="0.5" r="4.8" fill="#020617" />
-                          <circle cx="-2.8" cy="-3.4" r="3" fill="#ffffff" />
-                          <circle cx="3" cy="3" r="1.4" fill="#bae6fd" />
-                        </g>
-                        <rect class="av-blink-lid" x="-11.5" y="-13" width="23" height="26" rx="10" fill="#fef3e2" />
-                      </g>
-                      <!-- Expressive idle & tap-react mouths -->
-                      <path class="av-mouth-idle" d="M111 130 Q120 138 129 130" stroke="#7c2d12" stroke-width="3.2" stroke-linecap="round" fill="none" />
-                      <g class="av-mouth-happy">
-                        <path d="M108 128 Q120 144 132 128 Z" fill="#9f1239" stroke="#7c2d12" stroke-width="2" stroke-linejoin="round" />
-                        <path d="M113 135 Q120 131 127 135 Q120 142 113 135 Z" fill="#fb7185" />
-                      </g>
-                    </g>
-                  </svg>
-
-                  <!-- Character 2: Kiko (Clever Owl Scholar) -->
-                  <svg class="home-mascot-svg home-mascot-character" data-char="kiko" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="kiko-body-grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#6366f1" />
-                        <stop offset="55%" stop-color="#3730a3" />
-                        <stop offset="100%" stop-color="#1e1b4b" />
-                      </linearGradient>
-                      <linearGradient id="kiko-belly-grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#fef9c3" />
-                        <stop offset="100%" stop-color="#fde68a" />
-                      </linearGradient>
-                    </defs>
-                    <g class="av-breathe-group">
-                      <g class="av-wing-l">
-                        <path d="M78 122 C44 128 38 164 56 184 C70 192 84 172 86 146 Z" fill="#4f46e5" stroke="#c7d2fe" stroke-width="2.5" />
-                      </g>
-                      <g class="av-wing-r">
-                        <path d="M162 122 C196 128 202 164 184 184 C170 192 156 172 154 146 Z" fill="#4f46e5" stroke="#c7d2fe" stroke-width="2.5" />
-                      </g>
-                      <ellipse cx="120" cy="158" rx="46" ry="52" fill="url(#kiko-body-grad)" stroke="#c7d2fe" stroke-width="3" />
-                      <ellipse cx="120" cy="166" rx="31" ry="34" fill="url(#kiko-belly-grad)" />
-                      <path d="M104 158 Q112 164 120 158 Q128 164 136 158" stroke="#d97706" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.55" />
-                      <path d="M100 172 Q110 178 120 172 Q130 178 140 172" stroke="#d97706" stroke-width="2.2" fill="none" stroke-linecap="round" opacity="0.45" />
-                      <!-- Feet -->
-                      <ellipse cx="102" cy="208" rx="12" ry="6" fill="#f59e0b" stroke="#92400e" stroke-width="2" />
-                      <ellipse cx="138" cy="208" rx="12" ry="6" fill="#f59e0b" stroke="#92400e" stroke-width="2" />
-                      <!-- Levitating magic potion orb -->
-                      <g class="av-magic-orb">
-                        <circle cx="120" cy="176" r="15" fill="rgba(56,189,248,0.34)" />
-                        <circle cx="120" cy="176" r="11" fill="#22d3ee" stroke="#fef9c3" stroke-width="2.2" />
-                        <ellipse cx="116" cy="172" rx="3.2" ry="2" fill="#ffffff" opacity="0.86" />
-                      </g>
-                    </g>
-                    <g class="av-head-group">
-                      <g class="av-ear-l">
-                        <path d="M78 86 L64 48 L104 68 Z" fill="#4338ca" stroke="#c7d2fe" stroke-width="2.5" stroke-linejoin="round" />
-                      </g>
-                      <g class="av-ear-r">
-                        <path d="M162 86 L176 48 L136 68 Z" fill="#4338ca" stroke="#c7d2fe" stroke-width="2.5" stroke-linejoin="round" />
-                      </g>
-                      <!-- Scholar cap -->
-                      <g class="av-hat-crown">
-                        <polygon points="120,30 158,46 120,62 82,46" fill="#0f172a" stroke="#fde047" stroke-width="2.5" stroke-linejoin="round" />
-                        <line x1="154" y1="48" x2="162" y2="70" stroke="#fde047" stroke-width="3" stroke-linecap="round" />
-                        <circle cx="162" cy="72" r="4.5" fill="#f59e0b" />
-                      </g>
-                      <ellipse cx="120" cy="100" rx="46" ry="38" fill="url(#kiko-body-grad)" stroke="#c7d2fe" stroke-width="3" />
-                      <circle cx="101" cy="102" r="20" fill="#fef9c3" />
-                      <circle cx="139" cy="102" r="20" fill="#fef9c3" />
-                      <!-- Eyes -->
-                      <g transform="translate(101 102)">
-                        <circle cx="0" cy="0" r="12" fill="#0f172a" />
-                        <g class="av-eye-pupil">
-                          <circle cx="0" cy="0" r="9.5" fill="#f59e0b" />
-                          <circle cx="0" cy="0" r="5.5" fill="#020617" />
-                          <circle cx="-3" cy="-3.5" r="3" fill="#ffffff" />
-                        </g>
-                        <rect class="av-blink-lid" x="-13" y="-13" width="26" height="26" rx="12" fill="#fef9c3" />
-                      </g>
-                      <g transform="translate(139 102)">
-                        <circle cx="0" cy="0" r="12" fill="#0f172a" />
-                        <g class="av-eye-pupil">
-                          <circle cx="0" cy="0" r="9.5" fill="#f59e0b" />
-                          <circle cx="0" cy="0" r="5.5" fill="#020617" />
-                          <circle cx="-3" cy="-3.5" r="3" fill="#ffffff" />
-                        </g>
-                        <rect class="av-blink-lid" x="-13" y="-13" width="26" height="26" rx="12" fill="#fef9c3" />
-                      </g>
-                      <!-- Round brass glasses -->
-                      <circle cx="101" cy="102" r="18" fill="none" stroke="#facc15" stroke-width="3.6" />
-                      <circle cx="139" cy="102" r="18" fill="none" stroke="#facc15" stroke-width="3.6" />
-                      <line x1="119" y1="102" x2="121" y2="102" stroke="#facc15" stroke-width="3.8" />
-                      <line class="av-spec-glint" x1="92" y1="92" x2="102" y2="112" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0" />
-                      <line class="av-spec-glint" x1="130" y1="92" x2="140" y2="112" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0" />
-                      <!-- Beak -->
-                      <polygon class="av-mouth-idle" points="113,114 127,114 120,127" fill="#fb923c" stroke="#9a3412" stroke-width="2" stroke-linejoin="round" />
-                      <polygon class="av-mouth-happy" points="110,113 130,113 120,130" fill="#facc15" stroke="#9a3412" stroke-width="2" stroke-linejoin="round" />
-                    </g>
-                  </svg>
-
-                  <!-- Character 3: Lumi (Playful Aqua Fox) -->
-                  <svg class="home-mascot-svg home-mascot-character" data-char="lumi" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="lumi-fur-grad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#fb923c" />
-                        <stop offset="60%" stop-color="#f97316" />
-                        <stop offset="100%" stop-color="#c2410c" />
-                      </linearGradient>
-                      <linearGradient id="lumi-scarf-grad" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#22d3ee" />
-                        <stop offset="100%" stop-color="#0284c7" />
-                      </linearGradient>
-                    </defs>
-                    <g class="av-breathe-group">
-                      <!-- Wagging fluffy tail -->
-                      <g class="av-tail-sway">
-                        <path d="M84 182 C44 186 24 150 42 126 C56 142 74 148 88 164 Z" fill="url(#lumi-fur-grad)" stroke="#ffedd5" stroke-width="2.5" stroke-linejoin="round" />
-                        <path d="M42 126 C46 134 52 140 58 144 C50 148 44 152 38 150 C34 140 36 132 42 126 Z" fill="#fff7ed" />
-                      </g>
-                      <!-- Torso -->
-                      <path d="M86 144 C78 176 80 208 98 212 L142 212 C160 208 162 176 154 144 Z" fill="url(#lumi-fur-grad)" stroke="#ffedd5" stroke-width="2.8" />
-                      <ellipse cx="120" cy="182" rx="22" ry="26" fill="#fff7ed" />
-                      <!-- Fluttering aqua scarf -->
-                      <g class="av-scarf-wave">
-                        <path d="M144 146 Q178 142 192 162 Q174 168 154 160 Z" fill="url(#lumi-scarf-grad)" stroke="#e0f2fe" stroke-width="2" />
-                      </g>
-                      <path d="M82 142 Q120 162 158 142 L155 154 Q120 174 85 154 Z" fill="url(#lumi-scarf-grad)" stroke="#e0f2fe" stroke-width="2.2" />
-                      <!-- Waving paw -->
-                      <g class="av-arm-left">
-                        <path d="M86 150 Q62 142 54 126" stroke="#f97316" stroke-width="13" stroke-linecap="round" fill="none" />
-                        <circle cx="53" cy="124" r="9.5" fill="#fff7ed" stroke="#c2410c" stroke-width="2" />
-                      </g>
-                      <circle cx="152" cy="176" r="10" fill="#fff7ed" stroke="#c2410c" stroke-width="2" />
-                      <!-- Floating colour drop companion -->
-                      <g class="av-magic-orb">
-                        <path d="M178 122 C178 122 190 136 190 144 C190 151 184.6 156 178 156 C171.4 156 166 151 166 144 C166 136 178 122 178 122 Z" fill="#a855f7" stroke="#f3e8ff" stroke-width="2.2" />
-                        <ellipse cx="174" cy="141" rx="2.5" ry="4" fill="#ffffff" opacity="0.72" />
-                      </g>
-                    </g>
-                    <g class="av-head-group">
-                      <g class="av-ear-l">
-                        <path d="M82 94 L62 40 L108 72 Z" fill="url(#lumi-fur-grad)" stroke="#ffedd5" stroke-width="2.8" stroke-linejoin="round" />
-                        <path d="M84 82 L72 52 L98 72 Z" fill="#fff7ed" />
-                      </g>
-                      <g class="av-ear-r">
-                        <path d="M158 94 L178 40 L132 72 Z" fill="url(#lumi-fur-grad)" stroke="#ffedd5" stroke-width="2.8" stroke-linejoin="round" />
-                        <path d="M156 82 L168 52 L142 72 Z" fill="#fff7ed" />
-                      </g>
-                      <path d="M74 106 C74 72 96 62 120 62 C144 62 166 72 166 106 C166 132 146 146 120 146 C94 146 74 132 74 106 Z" fill="url(#lumi-fur-grad)" stroke="#ffedd5" stroke-width="3" />
-                      <!-- Cream cheeks/muzzle -->
-                      <path d="M76 112 Q96 104 120 124 Q144 104 164 112 C160 136 142 146 120 146 C98 146 80 136 76 112 Z" fill="#fff7ed" />
-                      <ellipse class="av-cheek" cx="92" cy="124" rx="7" ry="4" fill="#fb7185" opacity="0.52" />
-                      <ellipse class="av-cheek" cx="148" cy="124" rx="7" ry="4" fill="#fb7185" opacity="0.52" />
-                      <!-- Eyes -->
-                      <g transform="translate(102 106)">
-                        <ellipse cx="0" cy="0" rx="10" ry="11.5" fill="#0f172a" />
-                        <g class="av-eye-pupil">
-                          <circle cx="0" cy="0.5" r="7" fill="#06b6d4" />
-                          <circle cx="0" cy="0.5" r="4.4" fill="#020617" />
-                          <circle cx="-2.6" cy="-3.2" r="2.8" fill="#ffffff" />
-                        </g>
-                        <rect class="av-blink-lid" x="-11" y="-12.5" width="22" height="25" rx="9" fill="#f97316" />
-                      </g>
-                      <g transform="translate(138 106)">
-                        <ellipse cx="0" cy="0" rx="10" ry="11.5" fill="#0f172a" />
-                        <g class="av-eye-pupil">
-                          <circle cx="0" cy="0.5" r="7" fill="#06b6d4" />
-                          <circle cx="0" cy="0.5" r="4.4" fill="#020617" />
-                          <circle cx="-2.6" cy="-3.2" r="2.8" fill="#ffffff" />
-                        </g>
-                        <rect class="av-blink-lid" x="-11" y="-12.5" width="22" height="25" rx="9" fill="#f97316" />
-                      </g>
-                      <!-- Cute nose & smile -->
-                      <ellipse cx="120" cy="122" rx="6" ry="4.2" fill="#1e293b" />
-                      <path class="av-mouth-idle" d="M111 129 Q116 135 120 130 Q124 135 129 129" stroke="#7c2d12" stroke-width="2.8" stroke-linecap="round" fill="none" />
-                      <path class="av-mouth-happy" d="M110 128 Q120 143 130 128 Z" fill="#9f1239" stroke="#7c2d12" stroke-width="1.8" stroke-linejoin="round" />
-                    </g>
-                  </svg>
+                  <div class="home-mascot-character is-active" data-char="pip">
+                    <div class="zp-mascot-portrait">
+                      <img src="/src/assets/images/zupli_avatar_pip_1798403057956.jpg" alt="Pip, the sapphire colour-drop wizard" referrerpolicy="no-referrer" />
+                    </div>
+                  </div>
+                  <div class="home-mascot-character" data-char="kiko">
+                    <div class="zp-mascot-portrait">
+                      <img src="/src/assets/images/zupli_avatar_kiko_1798403057717.jpg" alt="Kiko, the owl scholar alchemist" referrerpolicy="no-referrer" />
+                    </div>
+                  </div>
+                  <div class="home-mascot-character" data-char="lumi">
+                    <div class="zp-mascot-portrait">
+                      <img src="/src/assets/images/zupli_avatar_lumi_1798403058464.jpg" alt="Lumi, the playful aqua fox" referrerpolicy="no-referrer" />
+                    </div>
+                  </div>
                 </button>
               </div>
               <div class="home-avatar-picker" role="group" aria-label="Choose home character">
                 <button class="home-avatar-choice is-selected" type="button" data-home-avatar="pip" aria-label="Pip character" aria-pressed="true" title="Pip">
-                  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect width="64" height="64" fill="#1d4ed8" />
-                    <path d="M22 20 Q24 8 32 4 Q40 8 42 20 Z" fill="#7dd3fc" stroke="#fff" stroke-width="1.8" />
-                    <path d="M23 14 H41 L42 20 H22 Z" fill="#ec4899" />
-                    <circle cx="32" cy="36" r="16" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2" />
-                    <ellipse cx="32" cy="39" rx="12" ry="9" fill="#fef3e2" />
-                    <circle cx="27" cy="37" r="3.4" fill="#0f172a" />
-                    <circle cx="37" cy="37" r="3.4" fill="#0f172a" />
-                    <path d="M28 43 Q32 47 36 43" stroke="#7c2d12" stroke-width="2" stroke-linecap="round" fill="none" />
-                  </svg>
+                  <img src="/src/assets/images/zupli_avatar_pip_1798403057956.jpg" alt="Pip" referrerpolicy="no-referrer" />
                 </button>
                 <button class="home-avatar-choice" type="button" data-home-avatar="kiko" aria-label="Kiko character" aria-pressed="false" title="Kiko">
-                  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect width="64" height="64" fill="#312e81" />
-                    <polygon points="18,24 12,10 26,18" fill="#4338ca" />
-                    <polygon points="46,24 52,10 38,18" fill="#4338ca" />
-                    <circle cx="32" cy="34" r="17" fill="#4f46e5" stroke="#c7d2fe" stroke-width="2" />
-                    <circle cx="25" cy="33" r="6.5" fill="#fef9c3" stroke="#facc15" stroke-width="2" />
-                    <circle cx="39" cy="33" r="6.5" fill="#fef9c3" stroke="#facc15" stroke-width="2" />
-                    <circle cx="25" cy="33" r="3.2" fill="#0f172a" />
-                    <circle cx="39" cy="33" r="3.2" fill="#0f172a" />
-                    <polygon points="29,39 35,39 32,45" fill="#fb923c" />
-                  </svg>
+                  <img src="/src/assets/images/zupli_avatar_kiko_1798403057717.jpg" alt="Kiko" referrerpolicy="no-referrer" />
                 </button>
                 <button class="home-avatar-choice" type="button" data-home-avatar="lumi" aria-label="Lumi character" aria-pressed="false" title="Lumi">
-                  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <rect width="64" height="64" fill="#0369a1" />
-                    <polygon points="16,28 10,8 28,20" fill="#f97316" stroke="#ffedd5" stroke-width="1.5" />
-                    <polygon points="48,28 54,8 36,20" fill="#f97316" stroke="#ffedd5" stroke-width="1.5" />
-                    <ellipse cx="32" cy="36" rx="17" ry="15" fill="#f97316" stroke="#ffedd5" stroke-width="2" />
-                    <path d="M16 37 Q24 34 32 41 Q40 34 48 37 Q44 50 32 50 Q20 50 16 37 Z" fill="#fff7ed" />
-                    <circle cx="25" cy="33" r="3.2" fill="#0f172a" />
-                    <circle cx="39" cy="33" r="3.2" fill="#0f172a" />
-                    <ellipse cx="32" cy="40" rx="2.6" ry="2" fill="#1e293b" />
-                  </svg>
+                  <img src="/src/assets/images/zupli_avatar_lumi_1798403058464.jpg" alt="Lumi" referrerpolicy="no-referrer" />
                 </button>
               </div>
             </div>
@@ -3082,55 +2873,44 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
             <button id="zp-tab-levels" class="zp-subtab-btn" type="button" role="tab" aria-selected="false">Levels</button>
           </div>
           <div id="zp-pane-team" class="zp-view-pane">
-            <div class="zp-lock-stage">
-              <p class="zp-lock-headline">Reach <strong>Level 21</strong> to join teams!</p>
-              <svg class="zp-lock-art" viewBox="0 0 260 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <!-- Stone steps -->
-                <rect x="28" y="216" width="204" height="22" rx="10" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
-                <rect x="44" y="198" width="172" height="22" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
-                <path d="M62 200 H198 L216 238 H44 Z" fill="#a855f7" opacity="0.88"/>
-                <path d="M62 200 H198 L190 218 H70 Z" fill="#9333ea"/>
-                <!-- Outer stone archway -->
-                <path d="M48 202 V118 C48 56 86 18 130 18 C174 18 212 56 212 118 V202 Z" fill="#cbd5e1" stroke="#475569" stroke-width="4"/>
-                <path d="M64 202 V120 C64 70 94 38 130 38 C166 38 196 70 196 120 V202 Z" fill="#64748b"/>
-                <!-- Purple & Gold double doors -->
-                <path d="M74 202 V120 C74 78 99 48 130 48 C161 48 186 78 186 120 V202 Z" fill="#7e22ce" stroke="#facc15" stroke-width="5"/>
-                <line x1="130" y1="48" x2="130" y2="202" stroke="#facc15" stroke-width="5"/>
-                <rect x="86" y="114" width="32" height="58" rx="6" fill="#9333ea" stroke="#fbbf24" stroke-width="3"/>
-                <rect x="142" y="114" width="32" height="58" rx="6" fill="#9333ea" stroke="#fbbf24" stroke-width="3"/>
-                <!-- Side pillars -->
-                <rect x="52" y="96" width="22" height="106" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
-                <rect x="186" y="96" width="22" height="106" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
-                <rect x="46" y="192" width="34" height="12" rx="4" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>
-                <rect x="180" y="192" width="34" height="12" rx="4" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>
-                <!-- Metallic chains -->
-                <path d="M36 96 Q130 144 224 96" stroke="#cbd5e1" stroke-width="11" stroke-linecap="round" stroke-dasharray="14 8"/>
-                <path d="M36 168 Q130 120 224 168" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round" stroke-dasharray="14 8"/>
-                <path d="M36 96 Q130 144 224 96" stroke="#475569" stroke-width="11" stroke-linecap="round" stroke-dasharray="14 8" opacity="0.22"/>
-                <!-- Giant Golden Padlock -->
-                <path d="M108 118 V96 C108 82 118 72 130 72 C142 72 152 82 152 96 V118" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round"/>
-                <path d="M108 118 V96 C108 82 118 72 130 72 C142 72 152 82 152 96 V118" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
-                <rect x="92" y="112" width="76" height="62" rx="16" fill="#facc15" stroke="#b45309" stroke-width="5"/>
-                <rect x="102" y="120" width="56" height="14" rx="7" fill="#fef9c3" opacity="0.65"/>
-                <circle cx="130" cy="141" r="9" fill="#451a03"/>
-                <path d="M126 146 L124 160 H136 L134 146 Z" fill="#451a03"/>
-              </svg>
+            <div id="zp-team-locked" class="zp-lock-stage">
+              <p class="zp-lock-headline">Reach <strong>Level 10</strong> to unlock teams &amp; all features!</p>
+              <img class="zp-lock-art-img" src="/src/assets/images/zupli_team_archway_1798403057526.jpg" alt="Locked purple and gold team doors wrapped in chains" referrerpolicy="no-referrer" />
               <div class="zp-lock-progress">
-                <div class="zp-lock-progress-track"><div id="zp-team-progress-fill" class="zp-lock-progress-fill" style="width:5%;"></div></div>
-                <span id="zp-team-progress-label" class="zp-lock-progress-label">Level 1 / 21</span>
+                <div class="zp-lock-progress-track"><div id="zp-team-progress-fill" class="zp-lock-progress-fill" style="width:10%;"></div></div>
+                <span id="zp-team-progress-label" class="zp-lock-progress-label">Level 1 / 10</span>
               </div>
               <div class="zp-team-perks">
                 <p class="zp-team-perks-title">When you join a team you will get:</p>
                 <div class="zp-team-perk-row">
                   <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 32 C18 32 4 23 4 12.5 C4 7.5 8 4 12.5 4 C15.4 4 17.4 5.6 18 7.5 C18.6 5.6 20.6 4 23.5 4 C28 4 32 7.5 32 12.5 C32 23 18 32 18 32 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><ellipse cx="12" cy="11" rx="4" ry="2.2" transform="rotate(-24 12 11)" fill="#fecaca" opacity="0.8"/></svg>
-                  <span>FREE lives</span>
+                  <span>FREE lives &amp; daily booster refills</span>
                 </div>
                 <div class="zp-team-perk-row">
                   <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#facc15" stroke="#b45309" stroke-width="2.5"/><circle cx="18" cy="18" r="10.8" fill="#fde047" stroke="#f59e0b" stroke-width="1.4"/><polygon points="18,9.5 20.6,14.8 26.5,15.6 22.2,19.7 23.2,25.5 18,22.6 12.8,25.5 13.8,19.7 9.5,15.6 15.4,14.8" fill="#fef9c3" stroke="#b45309" stroke-width="1"/></svg>
-                  <span>FREE Coins</span>
+                  <span>FREE Coins every day</span>
                 </div>
               </div>
               <button id="zp-team-play-levels-btn" class="zp-cta-green" type="button" style="margin-top:6px;">Browse Levels</button>
+            </div>
+
+            <div id="zp-team-unlocked" class="zp-team-hub is-hidden">
+              <div id="zp-team-active-card" class="zp-team-card is-hidden">
+                <h3 id="zp-my-team-name">Prism Masters</h3>
+                <p id="zp-my-team-meta">Team active &middot; Claim your free daily coins &amp; extra bottle bonus!</p>
+                <button id="zp-team-gift-btn" class="zp-cta-green" type="button" style="width:100%;">Claim Daily Team Gift (+150 Coins)</button>
+                <button id="zp-team-leave-btn" class="zp-cta-blue" type="button" style="width:100%;min-height:44px;font-size:0.86rem;">Switch Team</button>
+              </div>
+              <div id="zp-team-picker-card" class="zp-team-card">
+                <h3>Join a Zupli Team</h3>
+                <p>All features unlocked! Pick a squad below or create your own team.</p>
+                <div class="zp-team-list" id="zp-team-list"></div>
+                <div class="zp-auth-row" style="margin-top:4px;">
+                  <input id="zp-team-create-input" class="zp-auth-input" type="text" maxlength="24" placeholder="Create your team name" aria-label="Team name" />
+                  <button id="zp-team-create-btn" class="zp-cta-green" type="button" style="min-height:44px;padding:6px 14px;font-size:0.84rem;white-space:nowrap;">Create</button>
+                </div>
+              </div>
+              <button id="zp-team-browse-unlocked-btn" class="zp-cta-blue" type="button" style="width:100%;">Browse Levels</button>
             </div>
           </div>
           <div id="zp-pane-levels" class="zp-view-pane is-hidden">
@@ -3173,6 +2953,14 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2" fill="currentColor" fill-opacity="0.22"/><path d="M4 8l-1.5 2L4 12l-1.5 2L4 16M20 8l1.5 2L20 12l1.5 2L20 16"/></svg>
               </button>
             </div>
+            <button id="zp-set-account-btn" class="zp-cta-blue zp-settings-list-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+              <span>Account</span>
+            </button>
+            <button id="zp-set-wallet-btn" class="zp-cta-green zp-settings-list-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>
+              <span>Cash Out Coins</span>
+            </button>
             <button id="zp-set-orders-btn" class="zp-cta-green zp-settings-list-btn" type="button">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
               <span>Orders</span>
@@ -3217,11 +3005,11 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
                 <circle cx="22" cy="30" r="4" fill="#451a03"/>
                 <path d="M20 32 L19 39 H25 L24 32 Z" fill="#451a03"/>
               </svg>
-              <span>Unlocks at Level 30</span>
+              <span>Unlocks at Level 10</span>
             </div>
             <div class="zp-lock-progress">
-              <div class="zp-lock-progress-track"><div id="zp-daily-progress-fill" class="zp-lock-progress-fill" style="width:5%;"></div></div>
-              <span id="zp-daily-progress-label" class="zp-lock-progress-label">Level 1 / 30</span>
+              <div class="zp-lock-progress-track"><div id="zp-daily-progress-fill" class="zp-lock-progress-fill" style="width:10%;"></div></div>
+              <span id="zp-daily-progress-label" class="zp-lock-progress-label">Level 1 / 10</span>
             </div>
             <button id="zp-daily-play-current-btn" class="zp-cta-green" type="button" style="margin-top:8px;">Keep Playing</button>
           </div>
@@ -3334,7 +3122,7 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
             </div>
           </div>
           <h2 class="zp-shop-title">Shop</h2>
-          <span class="settings-header-spacer" aria-hidden="true"></span>
+          <button id="shop-cashout-btn" class="zp-shop-cashout-btn" type="button" title="Convert coins to cash">Cash Out</button>
         </header>
 
         <div class="zp-shop-body">
@@ -3418,61 +3206,7 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
         </header>
         <div class="zp-screen-body zp-screen-body--centered">
           <div id="zp-ranks-locked" class="zp-lock-stage">
-            <svg class="zp-lock-art" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <!-- Soft radial glow -->
-              <circle cx="132" cy="112" r="88" fill="#38bdf8" opacity="0.16"/>
-              <!-- Red victory ribbon -->
-              <path d="M36 168 Q94 128 148 164 T236 138" stroke="#ef4444" stroke-width="14" stroke-linecap="round" fill="none"/>
-              <path d="M36 168 Q94 128 148 164 T236 138" stroke="#fca5a5" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
-              <!-- Cute buddy mascot on left -->
-              <g transform="translate(22 76)">
-                <ellipse cx="42" cy="54" rx="26" ry="28" fill="#7c3aed"/>
-                <circle cx="20" cy="40" r="14" fill="#f9a8d4" stroke="#ec4899" stroke-width="2.5"/>
-                <circle cx="64" cy="40" r="14" fill="#f9a8d4" stroke="#ec4899" stroke-width="2.5"/>
-                <circle cx="42" cy="40" r="22" fill="#f9a8d4"/>
-                <path d="M22 28 C28 10 56 10 62 28 Z" fill="#9333ea" stroke="#facc15" stroke-width="2.5"/>
-                <circle cx="42" cy="18" r="5" fill="#fde047"/>
-                <circle cx="35" cy="39" r="3.4" fill="#0f172a"/>
-                <circle cx="49" cy="39" r="3.4" fill="#0f172a"/>
-                <path d="M36 47 Q42 53 48 47" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-              </g>
-              <!-- Cheerful emerald dragon champion raising trophy -->
-              <g transform="translate(88 26)">
-                <!-- Cape -->
-                <path d="M18 96 Q-6 112 2 146 Q46 136 68 118 Z" fill="#9333ea" stroke="#581c87" stroke-width="2.5"/>
-                <!-- Body -->
-                <ellipse cx="66" cy="126" rx="34" ry="42" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
-                <ellipse cx="68" cy="132" rx="20" ry="28" fill="#dcfce7"/>
-                <!-- Head -->
-                <ellipse cx="78" cy="68" rx="34" ry="27" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
-                <ellipse cx="102" cy="70" rx="24" ry="16" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
-                <!-- Joyful smile -->
-                <path d="M68 78 Q94 94 114 76" stroke="#14532d" stroke-width="4" stroke-linecap="round" fill="#7f1d1d"/>
-                <circle cx="76" cy="60" r="7" fill="#ffffff"/>
-                <circle cx="78" cy="60" r="4" fill="#0f172a"/>
-                <circle cx="94" cy="58" r="6" fill="#ffffff"/>
-                <circle cx="96" cy="58" r="3.5" fill="#0f172a"/>
-                <!-- Wizard hat -->
-                <path d="M30 48 Q74 34 118 46 Q92 22 72 8 Q54 22 30 48 Z" fill="#7e22ce" stroke="#4c1d95" stroke-width="3"/>
-                <ellipse cx="74" cy="46" rx="44" ry="10" fill="#9333ea" stroke="#4c1d95" stroke-width="2.5"/>
-                <!-- Bow tie -->
-                <polygon points="56,100 68,106 56,112" fill="#a855f7"/>
-                <polygon points="80,100 68,106 80,112" fill="#a855f7"/>
-                <circle cx="68" cy="106" r="4" fill="#fde047"/>
-                <!-- Raised golden trophy -->
-                <g transform="translate(-14 6)">
-                  <path d="M8 22 H-2 C-2 38 6 44 12 44" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-                  <path d="M46 22 H56 C56 38 48 44 42 44" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
-                  <path d="M8 12 H46 V34 C46 48 36 56 27 56 C18 56 8 48 8 34 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/>
-                  <rect x="22" y="54" width="10" height="14" fill="#d97706"/>
-                  <rect x="12" y="66" width="30" height="10" rx="4" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>
-                  <polygon points="27,22 30,29 37,30 32,35 33,42 27,38 21,42 22,35 17,30 24,29" fill="#fef08a" stroke="#b45309" stroke-width="1.2"/>
-                </g>
-              </g>
-              <!-- Sparkles -->
-              <path d="M220 34 L224 44 L234 48 L224 52 L220 62 L216 52 L206 48 L216 44 Z" fill="#fde047"/>
-              <path d="M56 30 L59 38 L67 41 L59 44 L56 52 L53 44 L45 41 L53 38 Z" fill="#bae6fd"/>
-            </svg>
+            <img class="zp-lock-art-img" src="/src/assets/images/zupli_ranks_dragon_1798403055999.jpg" alt="Zupli dragon champion lifting golden star trophy with elephant buddy" referrerpolicy="no-referrer" />
             <div class="zp-lock-badge-row">
               <svg class="zp-lock-padlock" viewBox="0 0 44 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M11 21 V13 C11 7 15.8 3 22 3 C28.2 3 33 7 33 13 V21" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
@@ -3480,17 +3214,19 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
                 <circle cx="22" cy="30" r="4" fill="#451a03"/>
                 <path d="M20 32 L19 39 H25 L24 32 Z" fill="#451a03"/>
               </svg>
-              <span>Unlocks at level 20</span>
+              <span>Unlocks at Level 10</span>
             </div>
             <div class="zp-lock-progress">
-              <div class="zp-lock-progress-track"><div id="zp-ranks-progress-fill" class="zp-lock-progress-fill" style="width:5%;"></div></div>
-              <span id="zp-ranks-progress-label" class="zp-lock-progress-label">Level 1 / 20</span>
+              <div class="zp-lock-progress-track"><div id="zp-ranks-progress-fill" class="zp-lock-progress-fill" style="width:10%;"></div></div>
+              <span id="zp-ranks-progress-label" class="zp-lock-progress-label">Level 1 / 10</span>
             </div>
+            <button id="zp-ranks-play-btn" class="zp-cta-green" type="button" style="margin-top:4px;">Keep Playing</button>
           </div>
           <div id="zp-ranks-unlocked" class="zp-ranks-unlocked is-hidden">
-            <div class="zp-subtabs" role="tablist" aria-label="Leaderboard categories">
+            <div class="zp-subtabs" style="grid-template-columns:repeat(3,1fr);" role="tablist" aria-label="Leaderboard categories">
               <button class="zp-subtab-btn lb-tab-btn is-active" type="button" data-lb-tab="levels">Levels</button>
-              <button class="zp-subtab-btn lb-tab-btn" type="button" data-lb-tab="stars">Stars</button>
+              <button class="zp-subtab-btn lb-tab-btn" type="button" data-lb-tab="time">Fastest</button>
+              <button class="zp-subtab-btn lb-tab-btn" type="button" data-lb-tab="daily">Daily</button>
             </div>
             <div id="lb-list" class="lb-list"></div>
           </div>
@@ -3805,7 +3541,7 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
             </button>
           </div>
           <div class="zp-profile-info">
-            <div id="account-status-name" class="zp-profile-name">Player175121</div>
+            <div id="account-status-name" class="zp-profile-name">Zupli Player</div>
             <svg class="zp-profile-shield" viewBox="0 0 28 32" aria-hidden="true">
               <path d="M3 3 H25 V18 C25 24 14 29 14 29 C14 29 3 24 3 18 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="2.2" stroke-linejoin="round"/>
               <path d="M7 7 H21 V17 C21 21 14 24.5 14 24.5 C14 24.5 7 21 7 17 Z" fill="#d97706"/>
@@ -3827,7 +3563,31 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
           </div>
           <div id="account-avatar-grid" class="account-avatar-grid" style="margin-bottom:0;"></div>
           <div id="account-feedback" style="font-size:0.78rem;font-weight:800;color:#86efac;min-height:1em;text-align:center;"></div>
-          <button id="account-google-btn" class="account-google-btn" type="button">Sign in with Google to Sync</button>
+        </div>
+
+        <div class="zp-auth-card" aria-label="Account and cloud sync">
+          <div id="zp-auth-signedout" class="zp-auth-pane">
+            <div class="zp-auth-title">Create Account or Sign In</div>
+            <p class="zp-auth-sub">Enter just your email — we&apos;ll send a one-tap link so you stay logged in on this device.</p>
+            <div class="zp-auth-row">
+              <input id="account-email-input" class="zp-auth-input" type="email" inputmode="email" autocomplete="email" maxlength="160" placeholder="you@example.com" aria-label="Email address" />
+              <button id="account-email-send-btn" class="zp-cta-green" type="button" style="min-height:44px;padding:6px 14px;font-size:0.86rem;white-space:nowrap;">Send Link</button>
+            </div>
+            <div id="account-email-feedback" class="zp-auth-feedback" role="status" aria-live="polite"></div>
+            <div class="zp-auth-divider">or</div>
+            <button id="account-google-btn" class="account-google-btn" type="button">Sign in with Google</button>
+          </div>
+          <div id="zp-auth-signedin" class="zp-auth-pane is-hidden">
+            <div class="zp-auth-signedin-bar">
+              <span class="zp-auth-verified-badge">&#10003; Signed in &middot; Staying logged in on this device</span>
+              <span id="account-signedin-email" class="zp-auth-email-text">player@example.com</span>
+            </div>
+            <div class="zp-auth-btn-row">
+              <button id="account-sync-btn" class="zp-cta-blue" type="button">Sync Now</button>
+              <button id="account-signout-btn" class="zp-auth-signout-btn" type="button">Sign Out</button>
+            </div>
+            <div id="account-signedin-feedback" class="zp-auth-feedback" role="status" aria-live="polite"></div>
+          </div>
         </div>
 
         <div class="zp-stats-frame">
@@ -3841,42 +3601,43 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
               </div>
             </div>
             <div class="zp-stat-tile">
-              <span class="zp-stat-label">Weekly Contest Wins</span>
+              <span class="zp-stat-label">Levels Solved</span>
               <div class="zp-stat-val-row">
-                <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="25" width="22" height="6" rx="2" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/><path d="M11 8 H25 V19 C25 23 22 25 18 25 C14 25 11 23 11 19 Z" fill="#facc15" stroke="#b45309" stroke-width="1.8"/><text x="18" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#7c2d12">1</text></svg>
-                <span id="zp-stat-weekly" class="zp-stat-val">-</span>
+                <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="25" width="22" height="6" rx="2" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/><path d="M11 8 H25 V19 C25 23 22 25 18 25 C14 25 11 23 11 19 Z" fill="#facc15" stroke="#b45309" stroke-width="1.8"/><text x="18" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#7c2d12">&#9733;</text></svg>
+                <span id="zp-stat-weekly" class="zp-stat-val">0</span>
               </div>
             </div>
             <div class="zp-stat-tile">
-              <span class="zp-stat-label">Treasure Hunt Wins</span>
+              <span class="zp-stat-label">Total Stars</span>
               <div class="zp-stat-val-row">
-                <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="13" y="5" width="10" height="6" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/><rect x="9" y="11" width="18" height="20" rx="6" fill="#e0f2fe" stroke="#64748b" stroke-width="1.8"/><rect x="11" y="17" width="14" height="12" rx="4" fill="#ef4444"/></svg>
-                <span id="zp-stat-treasure" class="zp-stat-val">-</span>
+                <svg viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,4 22.4,13 32,14.4 25,21.2 26.6,31 18,26.4 9.4,31 11,21.2 4,14.4 13.6,13" fill="#facc15" stroke="#b45309" stroke-width="2"/></svg>
+                <span id="zp-stat-treasure" class="zp-stat-val">0</span>
               </div>
             </div>
             <div class="zp-stat-tile">
-              <span class="zp-stat-label">World Tree Cure Wins</span>
+              <span class="zp-stat-label">Daily Challenges</span>
               <div class="zp-stat-val-row">
-                <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 6 L22 14 L30 14 L23.5 19.5 L26 28 L18 23 L10 28 L12.5 19.5 L6 14 L14 14 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.6"/><circle cx="18" cy="18" r="4.2" fill="#fde047"/></svg>
-                <span id="zp-stat-tree" class="zp-stat-val">-</span>
+                <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="6" y="8" width="24" height="22" rx="4" fill="#fffbeb" stroke="#7e22ce" stroke-width="2"/><rect x="6" y="8" width="24" height="8" rx="3" fill="#9333ea"/><circle cx="18" cy="22" r="4" fill="#f59e0b"/></svg>
+                <span id="zp-stat-tree" class="zp-stat-val">0</span>
               </div>
             </div>
             <div class="zp-stat-tile">
-              <span class="zp-stat-label">Kite Derby Wins</span>
+              <span class="zp-stat-label">Day Streak</span>
               <div class="zp-stat-val-row">
-                <svg viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,4 29,15 18,26 7,15" fill="#ec4899" stroke="#9d174d" stroke-width="1.6"/><polygon points="18,4 29,15 18,15" fill="#fde047"/><path d="M18 26 Q22 30 16 34" stroke="#64748b" stroke-width="2" fill="none"/></svg>
-                <span id="zp-stat-kite" class="zp-stat-val">-</span>
+                <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 4 C24 12 28 16 28 22 C28 28 23.5 32 18 32 C12.5 32 8 28 8 22 C8 16 14 10 18 4 Z" fill="#f97316" stroke="#9a3412" stroke-width="1.8"/><circle cx="18" cy="24" r="5" fill="#fde047"/></svg>
+                <span id="zp-stat-kite" class="zp-stat-val">0</span>
               </div>
             </div>
             <div class="zp-stat-tile">
-              <span class="zp-stat-label">Castle Adventure Wins</span>
+              <span class="zp-stat-label">Fastest Solve</span>
               <div class="zp-stat-val-row">
-                <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="12" r="7" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/><rect x="11" y="18" width="14" height="12" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="1.8"/><path d="M19 19 L28 20 V26 C28 29 23.5 31 23.5 31 C23.5 31 19 29 19 26 Z" fill="#facc15" stroke="#b45309" stroke-width="1.5"/></svg>
+                <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="19" r="11" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.2"/><path d="M18 19 V12 M18 19 L23 22" stroke="#0369a1" stroke-width="2.6" stroke-linecap="round"/><rect x="14" y="4" width="8" height="4" rx="2" fill="#f59e0b"/></svg>
                 <span id="zp-stat-castle" class="zp-stat-val">-</span>
               </div>
             </div>
           </div>
         </div>
+        <button id="zp-profile-wallet-btn" class="zp-cta-green" type="button" style="width:100%;">Convert Coins to Cash</button>
       </div>
     </div>
   </div>
@@ -3895,6 +3656,52 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
       </div>
       <div id="settings-info-body" class="zp-info-text"></div>
       <button id="settings-info-ok-btn" class="zp-cta-green" type="button" style="width:100%;">OK</button>
+    </div>
+  </div>
+
+  <!-- Coins to Cash Rewards Wallet Modal -->
+  <div id="wallet-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="wallet-modal-title">
+    <div class="zp-wallet-card">
+      <div class="zp-profile-hdr">
+        <span class="zp-hdr-spacer" aria-hidden="true"></span>
+        <h2 id="wallet-modal-title" class="zp-hdr-title-lg">Cash Wallet</h2>
+        <button id="wallet-close-btn" class="zp-hdr-close-btn" type="button" aria-label="Close Cash Wallet" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="zp-wallet-body">
+        <div class="zp-wallet-balance">
+          <div id="wallet-coins-total" class="zp-wallet-coins">0 Coins</div>
+          <div id="wallet-cash-value" class="zp-wallet-cash">&asymp; &#8358;0.00</div>
+          <div class="zp-wallet-rate">Rate: 1,000 Coins = &#8358;500.00 &middot; Min withdrawal: 5,000 Coins</div>
+        </div>
+        <div class="zp-wallet-form">
+          <label class="zp-wallet-label" for="wallet-amount-input">Coins to convert</label>
+          <input id="wallet-amount-input" class="zp-auth-input" type="number" min="5000" step="500" inputmode="numeric" placeholder="e.g. 5000" />
+          <div class="zp-wallet-quick">
+            <button type="button" data-wallet-preset="5000">5,000</button>
+            <button type="button" data-wallet-preset="10000">10,000</button>
+            <button type="button" data-wallet-preset="25000">25,000</button>
+            <button type="button" data-wallet-preset="MAX">Max</button>
+          </div>
+          <div id="wallet-preview-line" class="zp-auth-sub" style="color:#fef08a;">Estimated payout: &#8358;0.00</div>
+          <label class="zp-wallet-label" for="wallet-method-select">Payout method</label>
+          <select id="wallet-method-select" class="zp-wallet-select">
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="OPay / Mobile Money">OPay / Mobile Money</option>
+            <option value="Gift Card (Email)">Gift Card (Email)</option>
+          </select>
+          <label class="zp-wallet-label" for="wallet-dest-input">Account number / phone / email (never enter PIN)</label>
+          <input id="wallet-dest-input" class="zp-auth-input" type="text" maxlength="100" placeholder="Enter payout destination" />
+          <div id="wallet-feedback" class="zp-auth-feedback" role="status" aria-live="polite"></div>
+          <button id="wallet-submit-btn" class="zp-cta-green" type="button" style="width:100%;">Submit Payout Request</button>
+          <p class="zp-wallet-note">Payout requests are logged as <strong>Pending Review</strong> and processed manually outside the app by BDA GAMES after verification.</p>
+        </div>
+        <div class="zp-wallet-form">
+          <div class="zp-auth-title">Payout History</div>
+          <div id="wallet-history-list" class="zp-wallet-history"></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -7579,6 +7386,7 @@ function isAnyModalOpen() {
   const shopConfirm = document.getElementById("shop-confirm-modal");
   const installGuide = document.getElementById("install-guide-modal");
   const infoModal = document.getElementById("settings-info-modal");
+  const walletModal = document.getElementById("wallet-modal");
   return (
     dom.winModal.classList.contains("is-open") ||
     dom.failModal.classList.contains("is-open") ||
@@ -7588,7 +7396,8 @@ function isAnyModalOpen() {
     Boolean(ad && ad.classList.contains("is-open")) ||
     Boolean(shopConfirm && shopConfirm.classList.contains("is-open")) ||
     Boolean(installGuide && installGuide.classList.contains("is-open")) ||
-    Boolean(infoModal && infoModal.classList.contains("is-open"))
+    Boolean(infoModal && infoModal.classList.contains("is-open")) ||
+    Boolean(walletModal && walletModal.classList.contains("is-open"))
   );
 }
 function syncModalBodyClass() {
@@ -10283,6 +10092,11 @@ function createTubeSlotRecord(tubeIdx) {
   leftStreak.setAttribute("aria-hidden", "true");
   btn.appendChild(leftStreak);
 
+  const collar = document.createElement("span");
+  collar.className = "tube-collar";
+  collar.setAttribute("aria-hidden", "true");
+  btn.appendChild(collar);
+
   const baseRing = document.createElement("span");
   baseRing.className = "tube-base-ring";
   baseRing.setAttribute("aria-hidden", "true");
@@ -10291,22 +10105,76 @@ function createTubeSlotRecord(tubeIdx) {
   const lid = document.createElement("span");
   lid.className = "tube-lid";
   lid.setAttribute("aria-hidden", "true");
-  const lidSheen = document.createElement("span");
-  lidSheen.className = "tube-lid-sheen";
-  lidSheen.setAttribute("aria-hidden", "true");
-  lid.appendChild(lidSheen);
-  const checkSvg = document.createElementNS(SVG_NS_LID, "svg");
-  checkSvg.setAttribute("class", "tube-lid-check");
-  checkSvg.setAttribute("viewBox", "0 0 24 24");
-  checkSvg.setAttribute("fill", "none");
-  checkSvg.setAttribute("stroke", "currentColor");
-  checkSvg.setAttribute("stroke-width", "3.2");
-  checkSvg.setAttribute("stroke-linecap", "round");
-  checkSvg.setAttribute("stroke-linejoin", "round");
-  const checkPath = document.createElementNS(SVG_NS_LID, "path");
-  checkPath.setAttribute("d", "M20 6 9 17l-5-5");
-  checkSvg.appendChild(checkPath);
-  lid.appendChild(checkSvg);
+  const lidSvg = document.createElementNS(SVG_NS_LID, "svg");
+  lidSvg.setAttribute("class", "tube-lid-svg");
+  lidSvg.setAttribute("viewBox", "0 0 64 46");
+  const lidDefs = document.createElementNS(SVG_NS_LID, "defs");
+  const goldGradId = `lid-gold-${tubeIdx}`;
+  const corkGradId = `lid-cork-${tubeIdx}`;
+  const goldGrad = document.createElementNS(SVG_NS_LID, "linearGradient");
+  goldGrad.setAttribute("id", goldGradId);
+  goldGrad.setAttribute("x1", "0");
+  goldGrad.setAttribute("y1", "0");
+  goldGrad.setAttribute("x2", "1");
+  goldGrad.setAttribute("y2", "0");
+  [
+    ["0%", "#78350f"],
+    ["22%", "#fde047"],
+    ["40%", "#fffbeb"],
+    ["62%", "#f59e0b"],
+    ["84%", "#92400e"],
+    ["100%", "#facc15"]
+  ].forEach(([off, col]) => {
+    const st = document.createElementNS(SVG_NS_LID, "stop");
+    st.setAttribute("offset", off);
+    st.setAttribute("stop-color", col);
+    goldGrad.appendChild(st);
+  });
+  const corkGrad = document.createElementNS(SVG_NS_LID, "linearGradient");
+  corkGrad.setAttribute("id", corkGradId);
+  corkGrad.setAttribute("x1", "0");
+  corkGrad.setAttribute("y1", "0");
+  corkGrad.setAttribute("x2", "1");
+  corkGrad.setAttribute("y2", "0");
+  [
+    ["0%", "#6b2908"],
+    ["30%", "#d97736"],
+    ["55%", "#f3a162"],
+    ["100%", "#7c2d0b"]
+  ].forEach(([off, col]) => {
+    const st = document.createElementNS(SVG_NS_LID, "stop");
+    st.setAttribute("offset", off);
+    st.setAttribute("stop-color", col);
+    corkGrad.appendChild(st);
+  });
+  lidDefs.appendChild(goldGrad);
+  lidDefs.appendChild(corkGrad);
+  lidSvg.appendChild(lidDefs);
+
+  const mkEl = (tag, attrs) => {
+    const el = document.createElementNS(SVG_NS_LID, tag);
+    Object.keys(attrs).forEach((k) => el.setAttribute(k, attrs[k]));
+    return el;
+  };
+  // Tapered velvet/cork inner stopper plug
+  lidSvg.appendChild(mkEl("path", { d: "M17 33 L47 33 L43 44 Q32 46 21 44 Z", fill: `url(#${corkGradId})`, stroke: "#451a03", "stroke-width": "1.2" }));
+  // Ornate lower gold flange ring
+  lidSvg.appendChild(mkEl("rect", { x: "8", y: "28", width: "48", height: "7", rx: "3.5", fill: `url(#${goldGradId})`, stroke: "#78350f", "stroke-width": "1.3" }));
+  // Scalloped royal crown skirt
+  lidSvg.appendChild(mkEl("path", { d: "M13 28 Q16 17 24 19 L32 14 L40 19 Q48 17 51 28 Z", fill: `url(#${goldGradId})`, stroke: "#78350f", "stroke-width": "1.3", "stroke-linejoin": "round" }));
+  // Embossed pearl rivets along the flange
+  [16, 24, 32, 40, 48].forEach((cx) => {
+    lidSvg.appendChild(mkEl("circle", { cx: String(cx), cy: "31.5", r: "1.6", fill: "#fffbeb", stroke: "#92400e", "stroke-width": "0.6" }));
+  });
+  // Gold prong cradle neck
+  lidSvg.appendChild(mkEl("path", { d: "M24 19 L22 10 L32 16 L42 10 L40 19 Z", fill: `url(#${goldGradId})`, stroke: "#78350f", "stroke-width": "1", "stroke-linejoin": "round" }));
+  // Faceted jewel finial matching the completed liquid color
+  lidSvg.appendChild(mkEl("polygon", { class: "tube-lid-gem-main", points: "32,1 43,9 32,19 21,9", stroke: "#ffffff", "stroke-width": "1.2", "stroke-linejoin": "round" }));
+  lidSvg.appendChild(mkEl("polygon", { class: "tube-lid-gem-hi", points: "32,1 38,8.5 32,12 26,8.5", opacity: "0.78" }));
+  lidSvg.appendChild(mkEl("polygon", { points: "32,19 43,9 38,8.5 32,12", fill: "#0f172a", opacity: "0.24" }));
+  // Twinkling diamond star glint on the finial jewel
+  lidSvg.appendChild(mkEl("path", { class: "tube-lid-glint", d: "M37 2 L38 5.2 L41.2 6.2 L38 7.2 L37 10.4 L36 7.2 L32.8 6.2 L36 5.2 Z", fill: "#ffffff" }));
+  lid.appendChild(lidSvg);
   btn.appendChild(lid);
   slot.appendChild(btn);
 
@@ -10618,6 +10486,11 @@ function render() {
     rec.slot.classList.toggle("is-valid-target", validTarget);
     rec.slot.classList.toggle("is-hint-from", isHintFrom);
     rec.slot.classList.toggle("is-hint-to", isHintTo);
+    if (tube.length > 0 && palette[tube[0]]) {
+      rec.slot.style.setProperty("--bottom-glow", `${palette[tube[0]].solid}78`);
+    } else {
+      rec.slot.style.removeProperty("--bottom-glow");
+    }
     if (complete && palette[tube[0]]) {
       const doneColor = palette[tube[0]];
       rec.slot.style.setProperty("--completed-solid", doneColor.solid);
@@ -11337,7 +11210,12 @@ window.addEventListener("keydown", (event) => {
     const shopConfirmModal = document.getElementById("shop-confirm-modal");
     const installGuideModal = document.getElementById("install-guide-modal");
     const infoModal = document.getElementById("settings-info-modal");
+    const walletModal = document.getElementById("wallet-modal");
     const acctModal = document.getElementById("account-modal");
+    if (walletModal && walletModal.classList.contains("is-open")) {
+      if (typeof closeWalletModal === "function") closeWalletModal();
+      return;
+    }
     if (infoModal && infoModal.classList.contains("is-open")) {
       if (typeof closeSettingsInfoModal === "function") closeSettingsInfoModal();
       return;
@@ -12686,12 +12564,12 @@ async function renderLeaderboardScreen(tab = "levels") {
   const unlockedEl = document.getElementById("zp-ranks-unlocked");
   const progFill = document.getElementById("zp-ranks-progress-fill");
   const progLabel = document.getElementById("zp-ranks-progress-label");
-  if (curLvl < 20) {
+  if (curLvl < 10) {
     if (lockedEl) lockedEl.classList.remove("is-hidden");
     if (unlockedEl) unlockedEl.classList.add("is-hidden");
-    const pct = Math.min(100, Math.max(4, Math.round((curLvl / 20) * 100)));
+    const pct = Math.min(100, Math.max(4, Math.round((curLvl / 10) * 100)));
     if (progFill) progFill.style.width = `${pct}%`;
-    if (progLabel) progLabel.textContent = `Level ${curLvl} / 20`;
+    if (progLabel) progLabel.textContent = `Level ${curLvl} / 10`;
     return;
   }
   if (lockedEl) lockedEl.classList.add("is-hidden");
@@ -12719,7 +12597,7 @@ async function renderLeaderboardScreen(tab = "levels") {
       const msg = document.createElement("span");
       msg.textContent = tab === "daily"
         ? "No daily scores posted yet today. Beat today's Daily Challenge and sign in to claim #1!"
-        : "No players ranked here yet. Sign in with Google to post your score to the global board!";
+        : "No players ranked here yet. Sign in with your email to post your score to the global board!";
       box.appendChild(msg);
       if (!window.CloudGameAPI.getAuthState().signedIn) {
         const signBtn = document.createElement("button");
@@ -12795,13 +12673,27 @@ function updateAccountSummaryUI() {
   const googleBtn = document.getElementById("account-google-btn");
   const syncBtn = document.getElementById("account-sync-btn");
   const signoutBtn = document.getElementById("account-signout-btn");
-  if (statusName) statusName.textContent = retention.displayName || (authSt.displayName || "Player175121");
+  if (statusName) statusName.textContent = retention.displayName || (authSt.displayName || "Zupli Player");
   if (statusSub) statusSub.textContent = authSt.signedIn ? (authSt.email || "Cloud Sync Enabled") : "Local device only \u00b7 Sign in to sync globally";
   if (avatarLg) avatarLg.textContent = getAvatarEmoji(retention.avatarId);
   if (nameInput && document.activeElement !== nameInput) nameInput.value = retention.displayName || "";
   if (googleBtn) googleBtn.classList.toggle("is-hidden", authSt.signedIn);
   if (syncBtn) syncBtn.disabled = !authSt.signedIn;
   if (signoutBtn) signoutBtn.classList.toggle("is-hidden", !authSt.signedIn);
+  const signedOutPane = document.getElementById("zp-auth-signedout");
+  const signedInPane = document.getElementById("zp-auth-signedin");
+  const signedInEmail = document.getElementById("account-signedin-email");
+  const emailInput = document.getElementById("account-email-input");
+  const emailSendBtn = document.getElementById("account-email-send-btn");
+  if (signedOutPane) signedOutPane.classList.toggle("is-hidden", authSt.signedIn);
+  if (signedInPane) signedInPane.classList.toggle("is-hidden", !authSt.signedIn);
+  if (signedInEmail) signedInEmail.textContent = authSt.email || authSt.displayName || "Signed in player";
+  const pendingLink = Boolean(window.CloudGameAPI && window.CloudGameAPI.isPendingEmailLinkSignIn && window.CloudGameAPI.isPendingEmailLinkSignIn());
+  if (emailSendBtn) emailSendBtn.textContent = pendingLink ? "Finish Sign-In" : "Send Link";
+  if (emailInput && !authSt.signedIn && document.activeElement !== emailInput && !emailInput.value && window.CloudGameAPI && window.CloudGameAPI.getSavedSignInEmail) {
+    const saved = window.CloudGameAPI.getSavedSignInEmail();
+    if (saved) emailInput.value = saved;
+  }
   const curLvl = (progress.highestLevel || 0) + 1;
   const zpLevelBadge = document.getElementById("zp-profile-level-badge");
   if (zpLevelBadge) zpLevelBadge.textContent = `Level ${curLvl}`;
@@ -12821,6 +12713,9 @@ function updateAccountSummaryUI() {
     zpJoined.textContent = joined;
   }
   const stObj = retention.stats || {};
+  const completedCount = Object.keys(progress.completed || {}).length;
+  const totalStars = ProgressStore.getTotalStars(progress);
+  const dailyDoneCount = Object.keys(dailyProgress.completedDates || {}).length;
   const firstTryEl = document.getElementById("zp-stat-first-try");
   const weeklyEl = document.getElementById("zp-stat-weekly");
   const treasureEl = document.getElementById("zp-stat-treasure");
@@ -12829,13 +12724,13 @@ function updateAccountSummaryUI() {
   const castleEl = document.getElementById("zp-stat-castle");
   const firstTryCount = typeof stObj.noUndoWins === "number" && stObj.noUndoWins > 0
     ? stObj.noUndoWins
-    : Object.keys(progress.completed || {}).length;
+    : completedCount;
   if (firstTryEl) firstTryEl.textContent = String(firstTryCount);
-  if (weeklyEl) weeklyEl.textContent = stObj.weeklyWins > 0 ? String(stObj.weeklyWins) : "-";
-  if (treasureEl) treasureEl.textContent = stObj.treasureWins > 0 ? String(stObj.treasureWins) : "-";
-  if (treeEl) treeEl.textContent = stObj.treeWins > 0 ? String(stObj.treeWins) : "-";
-  if (kiteEl) kiteEl.textContent = stObj.kiteWins > 0 ? String(stObj.kiteWins) : "-";
-  if (castleEl) castleEl.textContent = stObj.castleWins > 0 ? String(stObj.castleWins) : "-";
+  if (weeklyEl) weeklyEl.textContent = String(completedCount);
+  if (treasureEl) treasureEl.textContent = String(totalStars);
+  if (treeEl) treeEl.textContent = String(dailyDoneCount);
+  if (kiteEl) kiteEl.textContent = String(retention.loginStreak || 0);
+  if (castleEl) castleEl.textContent = retention.bestTimeMs > 0 ? formatDurationShort(retention.bestTimeMs) : "-";
   const lvl = document.getElementById("acct-stat-level");
   const stars = document.getElementById("acct-stat-stars");
   const wallet = document.getElementById("acct-stat-wallet");
@@ -13243,12 +13138,20 @@ function renderZpLevelsAndTeam() {
   const curLvl = (progress.highestLevel || 0) + 1;
   const fill = document.getElementById("zp-team-progress-fill");
   const label = document.getElementById("zp-team-progress-label");
+  const lockedEl = document.getElementById("zp-team-locked");
+  const unlockedEl = document.getElementById("zp-team-unlocked");
+  const isUnlockedTeam = curLvl >= 10;
   if (fill) {
-    const pct = Math.min(100, Math.max(4, Math.round((curLvl / 21) * 100)));
+    const pct = Math.min(100, Math.max(4, Math.round((curLvl / 10) * 100)));
     fill.style.width = `${pct}%`;
   }
   if (label) {
-    label.textContent = curLvl >= 21 ? "Teams Unlocked!" : `Level ${curLvl} / 21`;
+    label.textContent = isUnlockedTeam ? "Teams Unlocked!" : `Level ${curLvl} / 10`;
+  }
+  if (lockedEl) lockedEl.classList.toggle("is-hidden", isUnlockedTeam);
+  if (unlockedEl) unlockedEl.classList.toggle("is-hidden", !isUnlockedTeam);
+  if (isUnlockedTeam && typeof renderTeamHub === "function") {
+    renderTeamHub();
   }
   const grid = document.getElementById("zp-levels-grid");
   const pageLabel = document.getElementById("zp-lvl-page-label");
@@ -13316,14 +13219,14 @@ function renderDailyScreen() {
   const unlockedEl = document.getElementById("zp-daily-unlocked");
   const fill = document.getElementById("zp-daily-progress-fill");
   const label = document.getElementById("zp-daily-progress-label");
-  if (curLvl < 30) {
+  if (curLvl < 10) {
     if (lockedEl) lockedEl.classList.remove("is-hidden");
     if (unlockedEl) unlockedEl.classList.add("is-hidden");
     if (fill) {
-      const pct = Math.min(100, Math.max(4, Math.round((curLvl / 30) * 100)));
+      const pct = Math.min(100, Math.max(4, Math.round((curLvl / 10) * 100)));
       fill.style.width = `${pct}%`;
     }
-    if (label) label.textContent = `Level ${curLvl} / 30`;
+    if (label) label.textContent = `Level ${curLvl} / 10`;
     return;
   }
   if (lockedEl) lockedEl.classList.add("is-hidden");
@@ -13477,7 +13380,7 @@ if (_zpSetTermsBtn) {
     SoundFX.click();
     openSettingsInfoModal(
       "Terms of Service",
-      "Zupli Colour Puzzle is provided for personal entertainment. Virtual coins, boosters, and themes have no real-world cash value and cannot be transferred between accounts."
+      "Zupli Colour Puzzle is provided by BDA GAMES. Cash Wallet payout requests (1,000 Coins = \u20a6500.00, minimum 5,000 Coins) are logged as Pending Review and processed manually outside the app after verification. Instant automated bank transfers are not performed inside this app."
     );
   });
 }
@@ -13486,7 +13389,7 @@ if (_zpSetPrivacyBtn) {
     SoundFX.click();
     openSettingsInfoModal(
       "Privacy Policy",
-      "Game progress, settings, and daily booster counts are stored locally on your device. Optional Google sign-in syncs your nickname, avatar, and high scores so you can appear on the global leaderboard."
+      "Game progress, settings, daily booster counts, team membership, and payout request history are stored locally on your device with masked destination values. Optional email-link sign-in syncs your nickname, avatar, and high scores to the global leaderboard. Never enter bank PINs, passwords, or card CVVs."
     );
   });
 }
@@ -13504,6 +13407,363 @@ if (_zpProfileEditBtn) {
     SoundFX.click();
     const panel = document.getElementById("zp-profile-edit-panel");
     if (panel) panel.classList.toggle("is-hidden");
+  });
+}
+
+const _zpSetAccountBtn = document.getElementById("zp-set-account-btn");
+if (_zpSetAccountBtn) {
+  _zpSetAccountBtn.addEventListener("click", () => {
+    SoundFX.click();
+    openAccountModal();
+  });
+}
+
+/* ---------- RANKS PLAY CTA & LEVEL 10 TEAM HUB ---------- */
+const _zpRanksPlayBtn = document.getElementById("zp-ranks-play-btn");
+if (_zpRanksPlayBtn) {
+  _zpRanksPlayBtn.addEventListener("click", () => {
+    SoundFX.click();
+    const targetIdx = ProgressStore.getMaxUnlockedLevelIndex(progress);
+    loadLevel(targetIdx);
+    setView("PLAY");
+  });
+}
+
+const ZP_TEAM_STORAGE_KEY = "zupli_team_v1";
+const ZP_TEAM_GIFT_COINS = 150;
+const ZP_PRESET_TEAMS = [
+  { name: "Prism Masters", meta: "28 active players \u00b7 Top weekly solvers" },
+  { name: "Aqua Squad", meta: "24 active players \u00b7 Friendly daily gifts" },
+  { name: "Royal Pourers", meta: "19 active players \u00b7 Speedrun focused" }
+];
+let _zpTeamSwitching = false;
+function readTeamState() {
+  try {
+    const raw = window.localStorage.getItem(ZP_TEAM_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed.name === "string" && parsed.name.trim()) {
+      return {
+        name: parsed.name.trim().slice(0, 24),
+        joinedAt: typeof parsed.joinedAt === "string" ? parsed.joinedAt : getTodayDateKey(),
+        lastGiftDate: typeof parsed.lastGiftDate === "string" ? parsed.lastGiftDate : ""
+      };
+    }
+  } catch (_e) {}
+  return null;
+}
+function saveTeamState(team) {
+  try {
+    if (!team) window.localStorage.removeItem(ZP_TEAM_STORAGE_KEY);
+    else window.localStorage.setItem(ZP_TEAM_STORAGE_KEY, JSON.stringify(team));
+  } catch (_e) {}
+}
+function joinZpTeam(rawName) {
+  const clean = String(rawName || "").trim().replace(/\s+/g, " ").slice(0, 24);
+  if (clean.length < 2) return false;
+  const prev = readTeamState();
+  saveTeamState({
+    name: clean,
+    joinedAt: getTodayDateKey(),
+    lastGiftDate: prev && prev.lastGiftDate ? prev.lastGiftDate : ""
+  });
+  _zpTeamSwitching = false;
+  SoundFX.click();
+  renderTeamHub();
+  return true;
+}
+function renderTeamHub() {
+  const activeCard = document.getElementById("zp-team-active-card");
+  const pickerCard = document.getElementById("zp-team-picker-card");
+  const teamNameEl = document.getElementById("zp-my-team-name");
+  const teamMetaEl = document.getElementById("zp-my-team-meta");
+  const giftBtn = document.getElementById("zp-team-gift-btn");
+  const listEl = document.getElementById("zp-team-list");
+  const team = readTeamState();
+  const today = getTodayDateKey();
+  const showActive = Boolean(team && !_zpTeamSwitching);
+  if (activeCard) activeCard.classList.toggle("is-hidden", !showActive);
+  if (pickerCard) pickerCard.classList.toggle("is-hidden", showActive);
+  if (showActive && team) {
+    if (teamNameEl) teamNameEl.textContent = team.name;
+    const claimedToday = team.lastGiftDate === today;
+    if (teamMetaEl) {
+      teamMetaEl.textContent = claimedToday
+        ? `Joined ${team.joinedAt} \u00b7 Today's +${ZP_TEAM_GIFT_COINS} coin gift claimed.`
+        : `Joined ${team.joinedAt} \u00b7 Claim your free daily +${ZP_TEAM_GIFT_COINS} coins!`;
+    }
+    if (giftBtn) {
+      giftBtn.disabled = claimedToday;
+      giftBtn.textContent = claimedToday
+        ? "Daily Team Gift Claimed"
+        : `Claim Daily Team Gift (+${ZP_TEAM_GIFT_COINS} Coins)`;
+    }
+  }
+  if (listEl) {
+    const frag = document.createDocumentFragment();
+    ZP_PRESET_TEAMS.forEach((sq) => {
+      const row = document.createElement("div");
+      row.className = "zp-team-row";
+      const info = document.createElement("div");
+      info.className = "zp-team-row-info";
+      const nm = document.createElement("span");
+      nm.className = "zp-team-row-name";
+      nm.textContent = sq.name;
+      const meta = document.createElement("span");
+      meta.className = "zp-team-row-meta";
+      meta.textContent = sq.meta;
+      info.appendChild(nm);
+      info.appendChild(meta);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "zp-cta-green";
+      btn.textContent = team && team.name === sq.name ? "Current" : "Join";
+      btn.addEventListener("click", () => {
+        SoundFX.click();
+        joinZpTeam(sq.name);
+      });
+      row.appendChild(info);
+      row.appendChild(btn);
+      frag.appendChild(row);
+    });
+    listEl.replaceChildren(frag);
+  }
+}
+const _zpTeamGiftBtn = document.getElementById("zp-team-gift-btn");
+const _zpTeamLeaveBtn = document.getElementById("zp-team-leave-btn");
+const _zpTeamCreateBtn = document.getElementById("zp-team-create-btn");
+const _zpTeamCreateInput = document.getElementById("zp-team-create-input");
+const _zpTeamBrowseUnlockedBtn = document.getElementById("zp-team-browse-unlocked-btn");
+if (_zpTeamGiftBtn) {
+  _zpTeamGiftBtn.addEventListener("click", () => {
+    const team = readTeamState();
+    const today = getTodayDateKey();
+    if (!team || team.lastGiftDate === today) return;
+    team.lastGiftDate = today;
+    saveTeamState(team);
+    retention.coins = (retention.coins || 0) + ZP_TEAM_GIFT_COINS;
+    RetentionStore.save(retention);
+    SoundFX.click();
+    renderHomeScreen();
+    if (typeof renderShopScreen === "function") renderShopScreen();
+    renderTeamHub();
+    scheduleCloudSync(false);
+  });
+}
+if (_zpTeamLeaveBtn) {
+  _zpTeamLeaveBtn.addEventListener("click", () => {
+    SoundFX.click();
+    _zpTeamSwitching = true;
+    renderTeamHub();
+  });
+}
+if (_zpTeamCreateBtn && _zpTeamCreateInput) {
+  _zpTeamCreateBtn.addEventListener("click", () => {
+    const ok = joinZpTeam(_zpTeamCreateInput.value);
+    if (ok) {
+      _zpTeamCreateInput.value = "";
+    } else {
+      _zpTeamCreateInput.focus();
+    }
+  });
+}
+if (_zpTeamBrowseUnlockedBtn) {
+  _zpTeamBrowseUnlockedBtn.addEventListener("click", () => {
+    SoundFX.click();
+    setZpTeamTab("levels");
+    renderZpLevelsAndTeam();
+  });
+}
+
+/* ---------- CASH WALLET (PENDING REVIEW PAYOUT REQUESTS) ---------- */
+const ZP_PAYOUT_STORAGE_KEY = "zupli_payout_requests_v1";
+const ZP_COINS_PER_500_NGN = 1000;
+const ZP_NGN_PER_COIN = 500 / ZP_COINS_PER_500_NGN;
+const ZP_MIN_PAYOUT_COINS = 5000;
+function formatNaira(amount) {
+  const num = Number.isFinite(amount) ? Math.max(0, amount) : 0;
+  return "\u20a6" + num.toLocaleString("en-NG", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function readPayoutHistory() {
+  try {
+    const raw = window.localStorage.getItem(ZP_PAYOUT_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.slice(0, 30) : [];
+  } catch (_e) {
+    return [];
+  }
+}
+function savePayoutHistory(items) {
+  try {
+    window.localStorage.setItem(ZP_PAYOUT_STORAGE_KEY, JSON.stringify((items || []).slice(0, 30)));
+  } catch (_e) {}
+}
+function maskDestination(dest) {
+  const clean = String(dest || "").trim();
+  if (clean.includes("@")) {
+    const [u, d] = clean.split("@");
+    const keep = u.slice(0, Math.min(2, u.length));
+    return `${keep}\u2022\u2022\u2022@${d || ""}`;
+  }
+  const tail = clean.slice(-4);
+  return `\u2022\u2022\u2022\u2022${tail}`;
+}
+function updateWalletPreview() {
+  const input = document.getElementById("wallet-amount-input");
+  const preview = document.getElementById("wallet-preview-line");
+  if (!input || !preview) return;
+  const coins = Math.floor(Number(input.value) || 0);
+  const ngn = coins > 0 ? coins * ZP_NGN_PER_COIN : 0;
+  preview.textContent = `Estimated payout: ${formatNaira(ngn)}`;
+}
+function setWalletFeedback(msg, isError) {
+  const fb = document.getElementById("wallet-feedback");
+  if (!fb) return;
+  fb.textContent = msg || "";
+  fb.classList.toggle("is-error", Boolean(isError));
+}
+function renderWalletModal() {
+  const bal = Math.max(0, Math.floor(Number(retention.coins) || 0));
+  const coinsEl = document.getElementById("wallet-coins-total");
+  const cashEl = document.getElementById("wallet-cash-value");
+  const histEl = document.getElementById("wallet-history-list");
+  if (coinsEl) coinsEl.textContent = `${bal.toLocaleString("en-US")} Coins`;
+  if (cashEl) cashEl.textContent = `\u2248 ${formatNaira(bal * ZP_NGN_PER_COIN)}`;
+  updateWalletPreview();
+  if (!histEl) return;
+  const items = readPayoutHistory();
+  if (items.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "zp-auth-sub";
+    empty.textContent = "No payout requests yet. Earn at least 5,000 coins to submit a request.";
+    histEl.replaceChildren(empty);
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  items.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "zp-wallet-hist-row";
+    const left = document.createElement("div");
+    left.className = "zp-wallet-hist-left";
+    const title = document.createElement("span");
+    title.className = "zp-wallet-hist-title";
+    title.textContent = `${item.id || "ZPL"} \u00b7 ${formatNaira(Number(item.ngnAmount) || 0)}`;
+    const meta = document.createElement("span");
+    meta.className = "zp-wallet-hist-meta";
+    meta.textContent = `${Number(item.coins || 0).toLocaleString("en-US")} coins \u00b7 ${item.method || ""} (${item.destMasked || ""}) \u00b7 ${item.date || ""}`;
+    left.appendChild(title);
+    left.appendChild(meta);
+    const badge = document.createElement("span");
+    badge.className = "zp-wallet-status";
+    badge.textContent = item.status || "Pending Review";
+    row.appendChild(left);
+    row.appendChild(badge);
+    frag.appendChild(row);
+  });
+  histEl.replaceChildren(frag);
+}
+function openWalletModal() {
+  const modal = document.getElementById("wallet-modal");
+  if (!modal) return;
+  setWalletFeedback("", false);
+  renderWalletModal();
+  modal.classList.add("is-open");
+  syncModalBodyClass();
+}
+function closeWalletModal() {
+  const modal = document.getElementById("wallet-modal");
+  if (!modal) return;
+  modal.classList.remove("is-open");
+  syncModalBodyClass();
+}
+const _walletModal = document.getElementById("wallet-modal");
+const _walletCloseBtn = document.getElementById("wallet-close-btn");
+const _shopCashoutBtn = document.getElementById("shop-cashout-btn");
+const _zpSetWalletBtn = document.getElementById("zp-set-wallet-btn");
+const _zpProfileWalletBtn = document.getElementById("zp-profile-wallet-btn");
+const _walletAmountInput = document.getElementById("wallet-amount-input");
+const _walletSubmitBtn = document.getElementById("wallet-submit-btn");
+if (_shopCashoutBtn) _shopCashoutBtn.addEventListener("click", () => { SoundFX.click(); openWalletModal(); });
+if (_zpSetWalletBtn) _zpSetWalletBtn.addEventListener("click", () => { SoundFX.click(); openWalletModal(); });
+if (_zpProfileWalletBtn) {
+  _zpProfileWalletBtn.addEventListener("click", () => {
+    SoundFX.click();
+    closeAccountModal();
+    openWalletModal();
+  });
+}
+if (_walletCloseBtn) _walletCloseBtn.addEventListener("click", () => { SoundFX.click(); closeWalletModal(); });
+if (_walletModal) {
+  _walletModal.addEventListener("click", (ev) => {
+    if (ev.target === _walletModal) closeWalletModal();
+  });
+}
+if (_walletAmountInput) {
+  _walletAmountInput.addEventListener("input", updateWalletPreview);
+}
+document.querySelectorAll("[data-wallet-preset]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    if (!_walletAmountInput) return;
+    SoundFX.click();
+    const val = btn.getAttribute("data-wallet-preset");
+    const bal = Math.max(0, Math.floor(Number(retention.coins) || 0));
+    if (val === "MAX") {
+      _walletAmountInput.value = bal >= ZP_MIN_PAYOUT_COINS ? String(Math.floor(bal / 500) * 500 || bal) : String(bal);
+    } else {
+      _walletAmountInput.value = String(Number(val) || ZP_MIN_PAYOUT_COINS);
+    }
+    updateWalletPreview();
+  });
+});
+if (_walletSubmitBtn) {
+  _walletSubmitBtn.addEventListener("click", () => {
+    SoundFX.click();
+    const amountRaw = Number(_walletAmountInput ? _walletAmountInput.value : 0);
+    const coins = Math.floor(amountRaw);
+    const methodEl = document.getElementById("wallet-method-select");
+    const destEl = document.getElementById("wallet-dest-input");
+    const method = methodEl ? String(methodEl.value || "Bank Transfer") : "Bank Transfer";
+    const dest = destEl ? String(destEl.value || "").trim() : "";
+    const bal = Math.max(0, Math.floor(Number(retention.coins) || 0));
+    if (!Number.isFinite(amountRaw) || coins < ZP_MIN_PAYOUT_COINS || coins !== amountRaw) {
+      setWalletFeedback(`Enter a whole coin amount of at least ${ZP_MIN_PAYOUT_COINS.toLocaleString("en-US")} coins.`, true);
+      return;
+    }
+    if (coins > bal) {
+      setWalletFeedback("You don't have enough coins for that request.", true);
+      return;
+    }
+    if (dest.length < 6) {
+      setWalletFeedback("Enter a valid payout account number, phone number, or email.", true);
+      return;
+    }
+    if (method === "Gift Card (Email)" && !dest.includes("@")) {
+      setWalletFeedback("Please enter a valid email address for Gift Card delivery.", true);
+      return;
+    }
+    const ngnAmount = coins * ZP_NGN_PER_COIN;
+    retention.coins = bal - coins;
+    RetentionStore.save(retention);
+    const refId = `ZPL-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+    const hist = readPayoutHistory();
+    hist.unshift({
+      id: refId,
+      coins,
+      ngnAmount,
+      method,
+      destMasked: maskDestination(dest),
+      status: "Pending Review",
+      date: getTodayDateKey()
+    });
+    savePayoutHistory(hist);
+    if (_walletAmountInput) _walletAmountInput.value = "";
+    if (destEl) destEl.value = "";
+    renderHomeScreen();
+    if (typeof renderShopScreen === "function") renderShopScreen();
+    renderWalletModal();
+    setWalletFeedback(`Request ${refId} logged as Pending Review (${formatNaira(ngnAmount)}). Processed manually outside the app after verification.`, false);
+    scheduleCloudSync(false);
   });
 }
 
@@ -13580,16 +13840,94 @@ if (_acctGoogleBtn) {
     }
   });
 }
+function setEmailFeedback(message, isError = false) {
+  const authSt = window.CloudGameAPI ? window.CloudGameAPI.getAuthState() : { signedIn: false };
+  const targetId = authSt.signedIn ? "account-signedin-feedback" : "account-email-feedback";
+  const el = document.getElementById(targetId);
+  const other = document.getElementById(authSt.signedIn ? "account-email-feedback" : "account-signedin-feedback");
+  if (other) {
+    other.textContent = "";
+    other.classList.remove("is-error");
+  }
+  if (el) {
+    el.textContent = message || "";
+    el.classList.toggle("is-error", Boolean(isError));
+  }
+}
+
+const _acctEmailInput = document.getElementById("account-email-input");
+const _acctEmailSendBtn = document.getElementById("account-email-send-btn");
+async function handleEmailAccountSubmit() {
+  if (!window.CloudGameAPI) {
+    setEmailFeedback("Account service is still loading. Please try again in a moment.", true);
+    return;
+  }
+  const rawEmail = _acctEmailInput ? _acctEmailInput.value.trim().toLowerCase() : "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rawEmail)) {
+    setEmailFeedback("Please enter a valid email address.", true);
+    if (_acctEmailInput) _acctEmailInput.focus();
+    return;
+  }
+  SoundFX.click();
+  if (_acctEmailSendBtn) _acctEmailSendBtn.disabled = true;
+  const pendingLink = Boolean(window.CloudGameAPI.isPendingEmailLinkSignIn && window.CloudGameAPI.isPendingEmailLinkSignIn());
+  try {
+    if (pendingLink) {
+      setEmailFeedback("Completing sign-in...");
+      const st = await window.CloudGameAPI.completeEmailSignInLink(rawEmail);
+      if (st.email && (!retention.displayName || retention.displayName === "Alchemist")) {
+        retention.displayName = st.email.split("@")[0].slice(0, 24);
+        RetentionStore.save(retention);
+      }
+      const cloud = await window.CloudGameAPI.loadCloudProfile();
+      if (cloud) mergeCloudProfile(cloud);
+      await scheduleCloudSync(true);
+      updateAccountSummaryUI();
+      setEmailFeedback("Signed in! You'll stay logged in on this device.");
+      if (state.view === "LEADERBOARD") renderLeaderboardScreen(state.lbActiveTab);
+    } else {
+      setEmailFeedback("Sending sign-in link to your email...");
+      await window.CloudGameAPI.sendEmailSignInLink(rawEmail);
+      setEmailFeedback(`Check ${rawEmail} for your one-tap sign-in link. Once you open it, you'll stay logged in on this device.`);
+    }
+  } catch (err) {
+    const code = err && typeof err === "object" && "code" in err ? String(err.code || "") : "";
+    if (code === "auth/operation-not-allowed") {
+      setEmailFeedback("Email link sign-in needs to be enabled in Firebase Console (Authentication \u2192 Sign-in method \u2192 Email/Password \u2192 Email link).", true);
+    } else if (code === "auth/unauthorized-continue-uri" || code === "auth/invalid-continue-uri") {
+      setEmailFeedback("Add this app's domain to Firebase Console \u2192 Authentication \u2192 Settings \u2192 Authorized domains.", true);
+    } else if (code === "auth/invalid-action-code" || code === "auth/expired-action-code") {
+      setEmailFeedback("That sign-in link expired. Tap Send Link to get a fresh one.", true);
+    } else if (code === "auth/too-many-requests") {
+      setEmailFeedback("Too many attempts. Please wait a minute and try again.", true);
+    } else if (code === "auth/invalid-email") {
+      setEmailFeedback("Please enter a valid email address.", true);
+    } else {
+      setEmailFeedback("Could not send the sign-in link right now. Please try again.", true);
+    }
+  } finally {
+    if (_acctEmailSendBtn) _acctEmailSendBtn.disabled = false;
+  }
+}
+if (_acctEmailSendBtn) _acctEmailSendBtn.addEventListener("click", handleEmailAccountSubmit);
+if (_acctEmailInput) {
+  _acctEmailInput.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      handleEmailAccountSubmit();
+    }
+  });
+}
+
 if (_acctSyncBtn) {
   _acctSyncBtn.addEventListener("click", async () => {
-    const fb = document.getElementById("account-feedback");
-    if (fb) fb.textContent = "Syncing with cloud...";
+    setEmailFeedback("Syncing your progress...");
     try {
       await scheduleCloudSync(true);
       updateAccountSummaryUI();
-      if (fb) fb.textContent = "All progress synced to cloud!";
+      setEmailFeedback("All progress synced to your email account!");
     } catch (_) {
-      if (fb) fb.textContent = "Could not sync right now. Will retry later.";
+      setEmailFeedback("Could not sync right now. Will retry automatically.", true);
     }
   });
 }
@@ -13598,8 +13936,7 @@ if (_acctSignoutBtn) {
     if (!window.CloudGameAPI) return;
     await window.CloudGameAPI.signOutUser();
     updateAccountSummaryUI();
-    const fb = document.getElementById("account-feedback");
-    if (fb) fb.textContent = "Signed out. Local save kept.";
+    setEmailFeedback("Signed out. Your local progress is still saved on this device.");
   });
 }
 if (_adCancelBtn) _adCancelBtn.addEventListener("click", () => { SoundFX.click(); closeRewardedAdModal(); });
@@ -13631,6 +13968,26 @@ window.addEventListener("cloud-auth-changed", async (ev) => {
       scheduleCloudSync(false);
     } catch (_) {}
   }
+});
+window.addEventListener("cloud-email-link-complete", (ev) => {
+  openAccountModal();
+  if (ev && ev.detail && ev.detail.ok) {
+    if (ev.detail.email && (!retention.displayName || retention.displayName === "Alchemist")) {
+      retention.displayName = ev.detail.email.split("@")[0].slice(0, 24);
+      RetentionStore.save(retention);
+    }
+    updateAccountSummaryUI();
+    setEmailFeedback("Signed in! You'll stay logged in on this device.");
+    if (state.view === "LEADERBOARD") renderLeaderboardScreen(state.lbActiveTab);
+  } else {
+    updateAccountSummaryUI();
+    setEmailFeedback("That sign-in link expired or could not be verified. Enter your email to get a new link.", true);
+  }
+});
+window.addEventListener("cloud-email-link-needs-email", () => {
+  openAccountModal();
+  updateAccountSummaryUI();
+  setEmailFeedback("Confirm your email address and tap Finish Sign-In to stay logged in on this device.");
 });
 /* =======================================================================
    14. PLAYER RETENTION: XP / LEVELS, TROPHIES & WEEKLY MISSIONS

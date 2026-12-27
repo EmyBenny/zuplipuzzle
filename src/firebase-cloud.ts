@@ -1,8 +1,13 @@
 import { initializeApp } from 'firebase/app';
 import {
+  browserLocalPersistence,
   getAuth,
   GoogleAuthProvider,
+  isSignInWithEmailLink,
   onAuthStateChanged,
+  sendSignInLinkToEmail,
+  setPersistence,
+  signInWithEmailLink,
   signInWithPopup,
   signOut,
   type User,
@@ -114,8 +119,51 @@ export const db = initializeFirestore(
   firebaseConfig.firestoreDatabaseId,
 );
 export const auth = getAuth(app);
+const persistenceReady: Promise<void> = setPersistence(auth, browserLocalPersistence).catch(
+  (err) => {
+    console.warn('Could not enable local auth persistence:', err);
+  },
+);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
+const EMAIL_SIGNIN_STORAGE_KEY = 'zupli_email_for_signin_v1';
+
+function normalizeEmail(raw: unknown): string {
+  return typeof raw === 'string' ? raw.trim().toLowerCase().slice(0, 160) : '';
+}
+
+function isValidEmailFormat(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
+function getSavedSignInEmail(): string {
+  try {
+    return normalizeEmail(window.localStorage.getItem(EMAIL_SIGNIN_STORAGE_KEY) || '');
+  } catch {
+    return '';
+  }
+}
+
+function saveSignInEmail(email: string): void {
+  try {
+    if (email) {
+      window.localStorage.setItem(EMAIL_SIGNIN_STORAGE_KEY, email);
+    } else {
+      window.localStorage.removeItem(EMAIL_SIGNIN_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage quota/privacy mode errors
+  }
+}
+
+function clearEmailLinkParamsFromUrl(): void {
+  try {
+    const cleanUrl = `${window.location.origin}${window.location.pathname}`;
+    window.history.replaceState({}, document.title, cleanUrl);
+  } catch {
+    // Ignore history API restrictions
+  }
+}
 
 function handleFirestoreError(
   error: unknown,
@@ -275,6 +323,20 @@ function emitAuthState(): void {
   window.dispatchEvent(new CustomEvent<CloudAuthState>('cloud-auth-changed', { detail }));
 }
 
+let pendingEmailLink = false;
+try {
+  pendingEmailLink =
+    typeof window !== 'undefined' && isSignInWithEmailLink(auth, window.location.href);
+} catch {
+  pendingEmailLink = false;
+}
+
+function emitCustomEvent<T>(name: string, detail: T): void {
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent<T>(name, { detail }));
+  }
+}
+
 onAuthStateChanged(auth, (user) => {
   currentUser = user;
   authReady = true;
@@ -287,6 +349,38 @@ onAuthStateChanged(auth, (user) => {
   }
   emitAuthState();
 });
+
+if (pendingEmailLink) {
+  const savedEmail = getSavedSignInEmail();
+  if (savedEmail && isValidEmailFormat(savedEmail)) {
+    persistenceReady
+      .then(() => signInWithEmailLink(auth, savedEmail, window.location.href))
+      .then((result) => {
+        pendingEmailLink = false;
+        saveSignInEmail('');
+        clearEmailLinkParamsFromUrl();
+        currentUser = result.user;
+        authReady = true;
+        emitAuthState();
+        emitCustomEvent('cloud-email-link-complete', {
+          ok: true,
+          email: result.user.email ?? savedEmail,
+        });
+      })
+      .catch((err: unknown) => {
+        const code =
+          err && typeof err === 'object' && 'code' in err ? String((err as { code?: unknown }).code) : '';
+        emitCustomEvent('cloud-email-link-complete', {
+          ok: false,
+          code,
+        });
+      });
+  } else {
+    window.setTimeout(() => {
+      emitCustomEvent('cloud-email-link-needs-email', { pending: true });
+    }, 50);
+  }
+}
 
 async function flushSync(force = false): Promise<{ ok: boolean; syncedAt?: number; reason?: string }> {
   const user = auth.currentUser;
@@ -337,6 +431,10 @@ async function flushSync(force = false): Promise<{ ok: boolean; syncedAt?: numbe
 export interface CloudGameAPIType {
   getAuthState: () => CloudAuthState;
   getLastSyncAt: () => number;
+  isPendingEmailLinkSignIn: () => boolean;
+  getSavedSignInEmail: () => string;
+  sendEmailSignInLink: (email: string) => Promise<{ ok: boolean; email: string }>;
+  completeEmailSignInLink: (emailOverride?: string) => Promise<CloudAuthState>;
   signInWithGoogle: () => Promise<CloudAuthState>;
   signOutUser: () => Promise<void>;
   loadCloudProfile: () => Promise<Partial<CloudSaveSnapshot> | null>;
@@ -350,8 +448,55 @@ export interface CloudGameAPIType {
 const CloudGameAPI: CloudGameAPIType = {
   getAuthState,
   getLastSyncAt: () => lastSyncAt,
+  isPendingEmailLinkSignIn: () => pendingEmailLink,
+  getSavedSignInEmail,
+
+  async sendEmailSignInLink(rawEmail: string): Promise<{ ok: boolean; email: string }> {
+    const email = normalizeEmail(rawEmail);
+    if (!isValidEmailFormat(email)) {
+      const err = new Error('Please enter a valid email address.') as Error & { code?: string };
+      err.code = 'auth/invalid-email';
+      throw err;
+    }
+    await persistenceReady;
+    const continueUrl = `${window.location.origin}${window.location.pathname}`;
+    await sendSignInLinkToEmail(auth, email, {
+      url: continueUrl,
+      handleCodeInApp: true,
+    });
+    saveSignInEmail(email);
+    return { ok: true, email };
+  },
+
+  async completeEmailSignInLink(emailOverride?: string): Promise<CloudAuthState> {
+    const email = normalizeEmail(emailOverride || getSavedSignInEmail());
+    if (!isValidEmailFormat(email)) {
+      const err = new Error('Please enter the email address you requested the link with.') as Error & {
+        code?: string;
+      };
+      err.code = 'auth/invalid-email';
+      throw err;
+    }
+    if (!isSignInWithEmailLink(auth, window.location.href)) {
+      const err = new Error('This sign-in link has expired or is no longer active.') as Error & {
+        code?: string;
+      };
+      err.code = 'auth/invalid-action-code';
+      throw err;
+    }
+    await persistenceReady;
+    const result = await signInWithEmailLink(auth, email, window.location.href);
+    pendingEmailLink = false;
+    saveSignInEmail('');
+    clearEmailLinkParamsFromUrl();
+    currentUser = result.user;
+    authReady = true;
+    emitAuthState();
+    return getAuthState();
+  },
 
   async signInWithGoogle(): Promise<CloudAuthState> {
+    await persistenceReady;
     const result = await signInWithPopup(auth, googleProvider);
     currentUser = result.user;
     authReady = true;
