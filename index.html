@@ -1172,7 +1172,7 @@ body.is-home .app-shell { padding: 0; gap: 0; }
 .home-top-hud { left: 10px; right: 10px; gap: 6px; }
 .home-hud-pills { gap: 6px; }
 .home-avatar-btn { width: 44px; height: 44px; border-radius: 13px; }
-.home-gear-btn, .home-install-btn { width: 44px; height: 44px; }
+.home-gear-btn { width: 44px; height: 44px; }
 .hud-cream-pill { min-height: 34px; font-size: 0.84rem; padding: 0 9px 0 26px; }
 .hud-cream-pill--stars { padding-right: 22px; }
 .hud-pill-icon { width: 30px; height: 30px; left: -6px; }
@@ -1477,18 +1477,23 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
    SHOP SCREEN (Royal-Blue & Gold 3D Customisation Hub)
    ======================================================================= */
 .shop-screen, .leaderboard-screen { width: 100%; max-width: 780px; margin: 0 auto; padding: 14px 16px 36px; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 2; }
-/* Zupli 3D Shop Screen (matching reference layout & app style) */
-#shop-screen.shop-screen { width: 100%; max-width: 520px; margin: 0 auto; padding: 0; gap: 0; min-height: 100dvh; background: linear-gradient(180deg, #1b3461 0%, #16294f 52%, #132245 100%); box-shadow: 0 0 80px rgba(4, 10, 34, 0.56); position: relative; z-index: 2; overflow-x: hidden; }
+/* Zupli 3D Shop Screen (true full-viewport flex shell for smooth mobile scrolling) */
+body.is-shop { overflow: hidden; }
+body.is-shop .app-shell { max-width: none; padding: 0; gap: 0; height: 100vh; height: 100dvh; }
+body.is-shop .main-stage { height: 100%; min-height: 0; }
+#shop-screen.shop-screen { position: fixed; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 520px; height: 100vh; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; gap: 0; display: flex; flex-direction: column; background: linear-gradient(180deg, #1b3461 0%, #16294f 52%, #132245 100%); box-shadow: 0 0 80px rgba(4, 10, 34, 0.56); z-index: 18; overflow: hidden; overscroll-behavior: none; }
+#shop-screen.screen-panel:not(.is-hidden) { animation: none; }
 @media (min-width: 540px) {
   #shop-screen.shop-screen { border-left: 1px solid rgba(147, 212, 255, 0.22); border-right: 1px solid rgba(147, 212, 255, 0.22); }
 }
-.zp-shop-header { position: sticky; top: 0; z-index: 25; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: max(10px, env(safe-area-inset-top)) 14px 12px; background: linear-gradient(180deg, #1d64e0 0%, #1248ba 64%, #0f3b9c 100%); border-bottom: 3.5px solid #facc15; box-shadow: 0 6px 20px rgba(4, 12, 42, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.28); }
+.zp-shop-header { flex: 0 0 auto; position: relative; z-index: 25; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: max(10px, env(safe-area-inset-top)) 14px 12px; background: linear-gradient(180deg, #1d64e0 0%, #1248ba 64%, #0f3b9c 100%); border-bottom: 3.5px solid #facc15; box-shadow: 0 6px 20px rgba(4, 12, 42, 0.55), inset 0 2px 0 rgba(255, 255, 255, 0.28); }
 .zp-shop-header-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 .zp-shop-coin-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 4px; border-radius: 999px; background: linear-gradient(180deg, #fffdf4 0%, #f5e6c8 100%); border: 2px solid #ffffff; box-shadow: inset 0 -2px 0 rgba(180, 120, 40, 0.28), 0 4px 10px rgba(8, 22, 68, 0.36); color: #1e3a8a; font-size: 0.96rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1; white-space: nowrap; }
 .zp-shop-coin-pill svg { width: 28px; height: 28px; flex-shrink: 0; }
 .zp-shop-title { flex: 1; text-align: center; font-size: 1.56rem; font-weight: 900; letter-spacing: 0.01em; color: #ffffff; text-shadow: 0 3px 0 rgba(10, 32, 92, 0.82), 0 5px 12px rgba(4, 10, 38, 0.45); line-height: 1.05; white-space: nowrap; }
-.zp-shop-body { flex: 1; display: flex; flex-direction: column; gap: 13px; padding: 14px 12px calc(92px + env(safe-area-inset-bottom)); }
+.zp-shop-body { flex: 1 1 0%; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; touch-action: pan-y; display: flex; flex-direction: column; gap: 13px; padding: 14px 12px 28px; }
 .zp-shop-section { display: flex; flex-direction: column; gap: 12px; }
+.zp-pack-card, .zp-coin-row, .zp-remove-ads-card { flex-shrink: 0; touch-action: pan-y; }
 /* Bundle Cards */
 .zp-pack-card { position: relative; overflow: hidden; border-radius: 22px; padding: 4px; background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 4px 0 #7f1d1d, 0 10px 24px rgba(4, 10, 36, 0.48); }
 .zp-pack-card--popular { background: linear-gradient(180deg, #fef08a 0%, #f59e0b 55%, #b45309 100%); box-shadow: 0 4px 0 #78350f, 0 12px 26px rgba(4, 10, 36, 0.56), 0 0 22px rgba(250, 204, 21, 0.28); }
@@ -1533,8 +1538,8 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
 .zp-no-ads-ico { width: 52px; height: 52px; flex-shrink: 0; filter: drop-shadow(0 3px 4px rgba(127, 29, 29, 0.4)); }
 .zp-remove-ads-title { font-size: 1.24rem; font-weight: 900; color: #ffffff; line-height: 1.1; -webkit-text-stroke: 3.2px #7c2d12; paint-order: stroke fill; text-shadow: 0 2.5px 0 #7c2d12; white-space: nowrap; }
 .zp-shop-demo-note { text-align: center; font-size: 0.74rem; font-weight: 700; color: #bfdbfe; opacity: 0.88; padding: 4px 10px 2px; }
-/* Sticky Shop Bottom Dock */
-.zp-shop-dock { position: sticky; bottom: 0; left: 0; right: 0; z-index: 25; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(5, 1fr); align-items: stretch; background: linear-gradient(180deg, #1d7ff0 0%, #1055bf 48%, #0a3c92 100%); border-top: 3px solid #7dd3fc; box-shadow: 0 -8px 24px rgba(4, 10, 32, 0.52), inset 0 2px 0 rgba(255, 255, 255, 0.34); }
+/* Pinned Shop Bottom Dock */
+.zp-shop-dock { flex: 0 0 auto; position: relative; z-index: 25; height: calc(68px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(5, 1fr); align-items: stretch; background: linear-gradient(180deg, #1d7ff0 0%, #1055bf 48%, #0a3c92 100%); border-top: 3px solid #7dd3fc; box-shadow: 0 -8px 24px rgba(4, 10, 32, 0.52), inset 0 2px 0 rgba(255, 255, 255, 0.34); }
 .zp-shop-dock .dock-tab.is-active { background: linear-gradient(180deg, rgba(56, 189, 248, 0.42) 0%, rgba(14, 116, 224, 0.58) 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.38); }
 .zp-shop-dock .dock-tab.is-active .dock-tab-icon { transform: translate3d(0, -10px, 0) scale(1.18); }
 .zp-shop-dock .dock-tab.is-active .dock-tab-label { opacity: 1; color: #ffffff; }
@@ -1696,15 +1701,11 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
 .ad-stage-box.is-hidden { display: none; }
 #rewarded-ad-claim-btn.is-hidden { display: none; }
 
-/* PWA Install Button, Install Guide Modal & Offline Banner */
-.home-top-actions { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
-.home-install-btn { position: relative; width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; border: 2.5px solid #fef08a; background: linear-gradient(180deg, #facc15 0%, #f59e0b 58%, #d97706 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.58), 0 4px 0 #92400e, 0 10px 20px rgba(4, 18, 48, 0.48); color: #3b1e00; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; transition: transform 160ms var(--ease-out-expo), filter 160ms ease; }
-.home-install-btn svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45)); }
-@media (hover: hover) {
-  .home-install-btn:hover { filter: brightness(1.07); transform: translate3d(0, -1.5px, 0); }
-}
-.home-install-btn:active { transform: translate3d(0, 2px, 0) scale(0.93); }
-.home-install-btn:focus-visible { outline: 2px solid #fef08a; outline-offset: 3px; }
+/* PWA Install Guide Modal & Offline Banner */
+.pwa-actions-row { display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px; }
+.pwa-installed-btn { min-height: 46px; border-radius: 14px; border: 2px solid #86efac; background: linear-gradient(180deg, #22c55e 0%, #15803d 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 #14532d; color: #ffffff; font-family: inherit; font-size: 0.88rem; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-shadow: 0 1px 0 rgba(5, 46, 22, 0.65); }
+.pwa-installed-btn:active { transform: translate3d(0, 2px, 0) scale(0.97); }
+.pwa-installed-btn:focus-visible { outline: 2px solid #fef08a; outline-offset: 3px; }
 .pwa-hero-row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; border-radius: 16px; background: rgba(10, 28, 82, 0.68); border: 1.5px solid rgba(147, 212, 255, 0.28); margin-bottom: 12px; }
 .pwa-hero-icon { width: 54px; height: 54px; border-radius: 14px; flex-shrink: 0; border: 2px solid rgba(255, 255, 255, 0.68); box-shadow: 0 6px 14px rgba(4, 10, 32, 0.45); display: block; }
 .pwa-hero-meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -1743,11 +1744,166 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
 .win-ad-double-btn { width: 100%; min-height: 44px; margin-top: 8px; border-radius: 14px; border: 2px solid #fed7aa; background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%); color: #ffffff; font-family: inherit; font-weight: 900; font-size: 0.84rem; cursor: pointer; box-shadow: 0 4px 0 #9a3412; }
 .win-ad-double-btn:disabled { opacity: 0.55; cursor: default; }
 @media (max-width: 520px) {
-  .shop-screen, .leaderboard-screen { padding: 10px 10px 30px; }
+  #leaderboard-screen.leaderboard-screen, #level-select-screen.level-select-screen, #daily-screen.zp-screen-shell, #settings-screen.settings-screen, #shop-screen.shop-screen { padding: 0; }
   .shop-hero-swatches { gap: 5px; }
   .shop-color-dot { width: 18px; height: 18px; }
   .currency-chip { font-size: 0.78rem; padding: 4px 9px; }
 }
+
+/* =======================================================================
+   SHARED FULL-VIEWPORT SHELL (Ranks, My Team/Levels, Daily, Settings)
+   ======================================================================= */
+body.is-ranks, body.is-levels, body.is-daily, body.is-settings { overflow: hidden; }
+body.is-ranks .app-shell, body.is-levels .app-shell, body.is-daily .app-shell, body.is-settings .app-shell { max-width: none; padding: 0; gap: 0; height: 100vh; height: 100dvh; }
+body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage, body.is-settings .main-stage { height: 100%; min-height: 0; }
+
+#leaderboard-screen.leaderboard-screen,
+#level-select-screen.level-select-screen,
+#daily-screen.zp-screen-shell,
+#settings-screen.settings-screen {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #32445d 0%, #27374e 54%, #1e2d42 100%);
+  box-shadow: 0 0 80px rgba(4, 10, 34, 0.56);
+  z-index: 18;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+#leaderboard-screen.screen-panel:not(.is-hidden),
+#level-select-screen.screen-panel:not(.is-hidden),
+#daily-screen.screen-panel:not(.is-hidden),
+#settings-screen.screen-panel:not(.is-hidden) { animation: none; }
+@media (min-width: 540px) {
+  #leaderboard-screen.leaderboard-screen,
+  #level-select-screen.level-select-screen,
+  #daily-screen.zp-screen-shell,
+  #settings-screen.settings-screen { border-left: 1px solid rgba(147, 212, 255, 0.20); border-right: 1px solid rgba(147, 212, 255, 0.20); }
+}
+
+.zp-screen-body { flex: 1 1 0%; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; touch-action: pan-y; display: flex; flex-direction: column; padding: 16px 14px 28px; }
+.zp-screen-body--centered { justify-content: safe center; align-items: center; text-align: center; gap: 14px; }
+.zp-hdr-close-btn { width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; border: 3px solid #fef08a; background: linear-gradient(180deg, #ff5f57 0%, #dc2626 56%, #991b1b 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.52), 0 4px 0 #7f1d1d, 0 6px 14px rgba(0, 0, 0, 0.36); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; transition: transform 130ms var(--ease-out-expo), filter 130ms ease; }
+.zp-hdr-close-btn svg { width: 22px; height: 22px; stroke-width: 3.4; filter: drop-shadow(0 1.5px 0 rgba(127, 29, 29, 0.8)); }
+.zp-hdr-close-btn:active { transform: translate3d(0, 2px, 0) scale(0.93); }
+.zp-hdr-close-btn:focus-visible { outline: 2.5px solid #fef08a; outline-offset: 3px; }
+.zp-hdr-spacer { width: 44px; height: 44px; flex-shrink: 0; }
+.zp-hdr-title-lg { flex: 1; text-align: center; font-size: 1.58rem; font-weight: 900; color: #ffffff; letter-spacing: 0.01em; line-height: 1.05; -webkit-text-stroke: 2.4px rgba(10, 32, 92, 0.65); paint-order: stroke fill; text-shadow: 0 3px 0 rgba(10, 32, 92, 0.78), 0 6px 14px rgba(4, 10, 38, 0.45); }
+
+/* Lock Stage Artwork & Copy (Ranks L20, Teams L21, Daily L30) */
+.zp-lock-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 100%; max-width: 360px; margin: 0 auto; padding: 14px 8px; }
+.zp-lock-stage.is-hidden { display: none; }
+.zp-lock-art { width: 248px; max-width: 78vw; height: auto; filter: drop-shadow(0 14px 26px rgba(4, 12, 34, 0.50)); animation: zpFloatGentle 3.8s ease-in-out infinite; }
+@keyframes zpFloatGentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -6px, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zp-lock-art { animation: none; }
+}
+.zp-lock-headline { font-size: 1.32rem; font-weight: 900; color: #ffffff; line-height: 1.2; text-shadow: 0 2.5px 0 rgba(15, 23, 42, 0.78), 0 6px 16px rgba(0, 0, 0, 0.4); }
+.zp-lock-headline strong { color: #fde047; }
+.zp-lock-badge-row { display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.48rem; font-weight: 900; color: #ffffff; line-height: 1.15; text-shadow: 0 3px 0 rgba(15, 23, 42, 0.85), 0 6px 18px rgba(0, 0, 0, 0.45); }
+.zp-lock-padlock { width: 38px; height: 42px; flex-shrink: 0; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.45)); }
+.zp-lock-progress { width: 100%; max-width: 240px; display: flex; flex-direction: column; gap: 5px; margin-top: 2px; }
+.zp-lock-progress-track { width: 100%; height: 11px; border-radius: 999px; background: rgba(15, 23, 42, 0.65); border: 1.5px solid rgba(148, 163, 184, 0.42); overflow: hidden; }
+.zp-lock-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8 0%, #facc15 62%, #4ade80 100%); transition: width 280ms ease; }
+.zp-lock-progress-label { font-size: 0.76rem; font-weight: 800; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+.zp-team-perks { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 4px; }
+.zp-team-perks-title { font-size: 1.16rem; font-weight: 900; color: #ffffff; text-shadow: 0 2.5px 0 rgba(15, 23, 42, 0.8); }
+.zp-team-perk-row { display: inline-flex; align-items: center; gap: 10px; font-size: 1.18rem; font-weight: 900; color: #f8fbff; text-shadow: 0 2px 0 rgba(15, 23, 42, 0.8); }
+.zp-team-perk-row svg { width: 30px; height: 30px; flex-shrink: 0; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.42)); }
+
+/* Segmented Switch inside My Team / Levels screen */
+.zp-subtabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 5px; border-radius: 16px; background: rgba(15, 23, 42, 0.56); border: 1.5px solid rgba(147, 212, 255, 0.28); margin-bottom: 12px; flex-shrink: 0; }
+.zp-subtab-btn { min-height: 44px; border: 2px solid transparent; border-radius: 12px; background: transparent; color: #dbeafe; font-family: inherit; font-size: 0.9rem; font-weight: 900; cursor: pointer; touch-action: manipulation; transition: background-color 140ms ease, color 140ms ease; }
+.zp-subtab-btn.is-active { background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%); border-color: #fffbeb; color: #3b1e00; box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.6), 0 3px 0 #92400e; }
+.zp-subtab-btn:focus-visible { outline: 2px solid #fef08a; outline-offset: 2px; }
+.zp-view-pane.is-hidden { display: none; }
+
+/* Glossy Emerald Action CTA */
+.zp-cta-green { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 10px 26px; border-radius: 18px; border: 2.5px solid #d9f99d; background: linear-gradient(180deg, #65ef22 0%, #23c012 56%, #138a0c 100%); box-shadow: inset 0 2.5px 0 rgba(255, 255, 255, 0.52), inset 0 -3px 0 rgba(5, 64, 8, 0.45), 0 4px 0 #0a520b, 0 8px 18px rgba(0, 0, 0, 0.36); color: #ffffff; font-family: inherit; font-size: 1.06rem; font-weight: 900; cursor: pointer; touch-action: manipulation; -webkit-text-stroke: 2px #0b4a09; paint-order: stroke fill; text-shadow: 0 2px 0 #0b4a09; transition: transform 130ms var(--ease-out-expo), filter 130ms ease; }
+.zp-cta-green:active { transform: translate3d(0, 3px, 0) scale(0.97); }
+.zp-cta-green:focus-visible { outline: 2.5px solid #fef08a; outline-offset: 3px; }
+.zp-cta-blue { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 10px 26px; border-radius: 18px; border: 2.5px solid #bae6fd; background: linear-gradient(180deg, #4db8ff 0%, #1982e8 56%, #0c58b8 100%); box-shadow: inset 0 2.5px 0 rgba(255, 255, 255, 0.52), inset 0 -3px 0 rgba(7, 44, 118, 0.45), 0 4px 0 #0a3578, 0 8px 18px rgba(0, 0, 0, 0.36); color: #ffffff; font-family: inherit; font-size: 1.06rem; font-weight: 900; cursor: pointer; touch-action: manipulation; -webkit-text-stroke: 2px #0a3578; paint-order: stroke fill; text-shadow: 0 2px 0 #0a3578; transition: transform 130ms var(--ease-out-expo), filter 130ms ease; }
+.zp-cta-blue:active { transform: translate3d(0, 3px, 0) scale(0.97); }
+.zp-cta-blue:focus-visible { outline: 2.5px solid #fef08a; outline-offset: 3px; }
+
+/* Settings Screen (matching user Pic 4) */
+.zp-settings-stack { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%; max-width: 380px; margin: 4px auto 12px; }
+.zp-settings-tray { width: 100%; padding: 14px; border-radius: 22px; background: rgba(114, 152, 198, 0.32); border: 1.5px solid rgba(186, 230, 253, 0.24); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), 0 6px 16px rgba(4, 10, 32, 0.26); display: flex; align-items: center; justify-content: center; gap: 14px; }
+.zp-settings-tray--2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 12px; }
+.zp-sq-toggle { position: relative; width: 64px; height: 64px; border-radius: 17px; border: 2.5px solid #d9f99d; background: linear-gradient(180deg, #65ef22 0%, #23c012 56%, #138a0c 100%); box-shadow: inset 0 2.5px 0 rgba(255, 255, 255, 0.56), inset 0 -3px 0 rgba(5, 64, 8, 0.45), 0 4px 0 #0a520b, 0 8px 16px rgba(0, 0, 0, 0.34); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; transition: transform 130ms var(--ease-out-expo), filter 130ms ease; }
+.zp-sq-toggle svg { width: 32px; height: 32px; filter: drop-shadow(0 2px 0 rgba(10, 62, 10, 0.7)); }
+.zp-sq-toggle:active { transform: translate3d(0, 2.5px, 0) scale(0.94); }
+.zp-sq-toggle:focus-visible { outline: 2.5px solid #fef08a; outline-offset: 3px; }
+.zp-sq-toggle.is-off::after { content: ""; position: absolute; width: 46px; height: 6px; border-radius: 999px; background: #ef4444; border: 1.5px solid #7f1d1d; transform: rotate(45deg); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); pointer-events: none; }
+.zp-settings-list-btn { width: 100%; }
+.zp-settings-list-btn svg { width: 26px; height: 26px; flex-shrink: 0; }
+.zp-settings-version { text-align: center; font-size: 0.80rem; font-weight: 800; color: #f8fafc; line-height: 1.55; margin-top: 6px; text-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.45); opacity: 0.94; }
+
+/* Profile / Account Modal (matching user Pic 5) */
+#account-modal .zp-profile-card { width: 100%; max-width: 440px; max-height: calc(100dvh - 28px); overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 0; border-radius: 26px; border: 3px solid #facc15; background: linear-gradient(180deg, #1d5ed8 0%, #0f3b9f 55%, #09256e 100%); box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72), 0 0 0 2px rgba(124, 66, 0, 0.72); }
+.zp-profile-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: linear-gradient(180deg, #2573ef 0%, #1248ba 100%); border-bottom: 3px solid #facc15; }
+.zp-profile-body { padding: 14px 12px 18px; display: flex; flex-direction: column; gap: 22px; }
+.zp-profile-hero { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 12px; border-radius: 20px; background: linear-gradient(180deg, #8aa6c9 0%, #6f8cb2 100%); border: 2px solid #cbd5e1; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.36), 0 5px 0 #334155, 0 10px 22px rgba(0, 0, 0, 0.36); }
+.zp-profile-avatar-wrap { position: relative; width: 82px; height: 82px; flex-shrink: 0; }
+.zp-profile-avatar-box { width: 82px; height: 82px; border-radius: 18px; border: 3.5px solid #67e8f9; background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.56), 0 4px 0 #075985; display: flex; align-items: center; justify-content: center; font-size: 2.65rem; overflow: hidden; }
+.zp-profile-edit-btn { position: absolute; right: -6px; bottom: -6px; width: 34px; height: 34px; border-radius: 10px; border: 2px solid #ffffff; background: linear-gradient(180deg, #65ef22 0%, #16a34a 100%); box-shadow: 0 3px 0 #14532d; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; }
+.zp-profile-edit-btn svg { width: 17px; height: 17px; }
+.zp-profile-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.zp-profile-name { font-size: 1.24rem; font-weight: 900; color: #ffffff; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 2px 0 rgba(15, 23, 42, 0.72); }
+.zp-profile-shield { width: 22px; height: 24px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.36)); }
+.zp-profile-date { display: inline-flex; align-items: center; gap: 6px; font-size: 0.90rem; font-weight: 900; color: #ffffff; text-shadow: 0 1.5px 0 rgba(15, 23, 42, 0.7); font-variant-numeric: tabular-nums; }
+.zp-profile-date svg { width: 20px; height: 20px; }
+.zp-profile-ribbon { flex-shrink: 0; align-self: stretch; min-width: 78px; padding: 10px 8px 18px; margin: -14px 2px -10px 0; border-radius: 6px 6px 14px 14px; background: linear-gradient(180deg, #2580f6 0%, #1155c4 100%); border: 2.5px solid #facc15; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 6px 14px rgba(0, 0, 0, 0.34); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; color: #ffffff; font-size: 0.92rem; font-weight: 900; text-shadow: 0 2px 0 rgba(8, 28, 78, 0.85); white-space: nowrap; }
+.zp-profile-edit-panel { padding: 12px; border-radius: 16px; background: rgba(9, 24, 68, 0.78); border: 1.5px solid rgba(147, 212, 255, 0.36); display: flex; flex-direction: column; gap: 10px; }
+.zp-profile-edit-panel.is-hidden { display: none; }
+.zp-profile-edit-row { display: flex; gap: 8px; }
+.zp-profile-edit-row input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid #93c5fd; background: rgba(15, 34, 88, 0.9); color: #ffffff; font-family: inherit; font-size: 0.92rem; font-weight: 700; }
+.zp-stats-frame { position: relative; padding: 28px 10px 12px; border-radius: 22px; background: linear-gradient(180deg, #1b78ef 0%, #0e52c2 100%); border: 3px solid #60a5fa; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.34), 0 6px 0 #0a3478, 0 12px 24px rgba(0, 0, 0, 0.36); }
+.zp-stats-tab { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); padding: 6px 26px; border-radius: 14px 14px 10px 10px; background: linear-gradient(180deg, #3299ff 0%, #1158cf 100%); border: 2.5px solid #facc15; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0, 0, 0, 0.36); font-size: 1.08rem; font-weight: 900; color: #fef08a; white-space: nowrap; text-shadow: 0 2px 0 #0a3478; }
+.zp-stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.zp-stat-tile { display: flex; flex-direction: column; gap: 6px; padding: 9px 10px 10px; border-radius: 16px; background: linear-gradient(180deg, #fffdf8 0%, #f5e6d2 100%); border: 2.5px solid #f3d2a8; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.92), 0 4px 0 #be8e62; text-align: center; }
+.zp-stat-label { font-size: 0.78rem; font-weight: 900; color: #4a2e16; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.zp-stat-val-row { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 5px 8px; border-radius: 10px; background: rgba(196, 152, 114, 0.28); }
+.zp-stat-val-row svg { width: 28px; height: 28px; flex-shrink: 0; }
+.zp-stat-val { font-size: 1.24rem; font-weight: 900; color: #1e293b; font-variant-numeric: tabular-nums; line-height: 1; }
+
+/* Playable Levels Grid inside #level-select-screen */
+.zp-levels-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-bottom: 12px; }
+.zp-level-tile { display: flex; flex-direction: column; gap: 6px; padding: 12px; border-radius: 18px; border: 2.5px solid #93c5fd; background: linear-gradient(180deg, #1d5ed8 0%, #103ea6 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.32), 0 4px 0 #0a2a72; color: #ffffff; font-family: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+.zp-level-tile.is-completed { border-color: #86efac; background: linear-gradient(180deg, #16a34a 0%, #15803d 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.36), 0 4px 0 #14532d; }
+.zp-level-tile.is-current { border-color: #fde047; background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.48), 0 4px 0 #78350f; }
+.zp-level-tile.is-locked { opacity: 0.62; border-color: #64748b; background: linear-gradient(180deg, #334155 0%, #1e293b 100%); box-shadow: 0 3px 0 #0f172a; cursor: default; }
+.zp-level-tile-top { display: flex; align-items: center; justify-content: space-between; font-size: 1.02rem; font-weight: 900; }
+.zp-level-tile-stars { font-size: 0.92rem; color: #fef08a; letter-spacing: 1px; }
+.zp-level-tile-meta { font-size: 0.72rem; font-weight: 700; opacity: 0.9; }
+.zp-levels-pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; border-radius: 16px; background: rgba(15, 23, 42, 0.52); border: 1px solid rgba(147, 212, 255, 0.24); margin-bottom: 12px; }
+.zp-levels-pager button { min-height: 44px; min-width: 82px; border-radius: 12px; border: 2px solid #93c5fd; background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #ffffff; font-family: inherit; font-weight: 800; cursor: pointer; }
+.zp-levels-pager button:disabled { opacity: 0.45; cursor: default; }
+.zp-levels-pager span { font-size: 0.86rem; font-weight: 900; color: #fef08a; font-variant-numeric: tabular-nums; }
+
+/* Unlocked Ranks list & Daily Challenge card */
+.zp-ranks-unlocked { width: 100%; display: flex; flex-direction: column; gap: 12px; }
+.zp-ranks-unlocked.is-hidden { display: none; }
+.zp-daily-card { width: 100%; max-width: 380px; padding: 20px 18px; border-radius: 22px; background: linear-gradient(180deg, #1d5ed8 0%, #103ea6 100%); border: 3px solid #facc15; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.34), 0 6px 0 #0a2a72; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.zp-daily-card.is-hidden { display: none; }
+.zp-daily-card h3 { font-size: 1.32rem; font-weight: 900; color: #fef08a; }
+.zp-daily-card p { font-size: 0.88rem; font-weight: 700; color: #dbeafe; line-height: 1.4; }
+.zp-info-text { font-size: 0.88rem; font-weight: 600; color: #e2e8f0; line-height: 1.5; margin: 6px 0 14px; white-space: pre-line; }
 
 /* =======================================================================
    PLAYER RETENTION: XP / LEVELS, TROPHIES & WEEKLY MISSIONS
@@ -2259,21 +2415,12 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
                 </button>
               </div>
 
-              <div class="home-top-actions">
-                <button id="home-install-btn" class="home-install-btn" type="button" aria-label="Download and install app" title="Install App">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M12 3v12" />
-                    <path d="M7 10l5 5 5-5" />
-                    <path d="M5 19h14" />
-                  </svg>
-                </button>
-                <button id="home-settings-btn" class="home-gear-btn" type="button" aria-label="Settings and Menu" title="Settings &amp; Menu">
-                  <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2.2" />
-                    <path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.9a.5.5 0 0 0 .1.6l2 1.5a7.9 7.9 0 0 0 0 2l-2 1.5a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.5Z" />
-                  </svg>
-                </button>
-              </div>
+              <button id="home-settings-btn" class="home-gear-btn" type="button" aria-label="Settings and Menu" title="Settings &amp; Menu">
+                <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2.2" />
+                  <path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.9a.5.5 0 0 0 .1.6l2 1.5a7.9 7.9 0 0 0 0 2l-2 1.5a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.5Z" />
+                </svg>
+              </button>
             </header>
 
             <!-- Interactive Animated Avatar Character Showcase -->
@@ -2918,78 +3065,179 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
         </div>
       </section>
 
-      <!-- Levels Screen (Cleared for new design & rules) -->
-      <section id="level-select-screen" class="level-select-screen screen-panel is-hidden" aria-label="Levels">
-        <div class="settings-header">
-          <button id="levels-back-btn" class="settings-back-btn" type="button" aria-label="Back" title="Back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
+      <!-- My Team / Levels Screen (Pic 2 design + playable Levels tab) -->
+      <section id="level-select-screen" class="level-select-screen screen-panel is-hidden" aria-label="My Team and Levels">
+        <header class="zp-shop-header">
+          <button id="levels-back-btn" class="zp-hdr-spacer" type="button" aria-label="Back Home" title="Back" style="background:transparent;border:none;color:#dbeafe;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
           </button>
-          <div class="settings-title-group">
-            <div class="settings-heading-badge">
-              <h2 class="settings-heading">Levels</h2>
+          <h2 id="levels-hdr-title" class="zp-hdr-title-lg">My Team</h2>
+          <button id="levels-settings-btn" class="zp-hdr-spacer" type="button" aria-label="Settings" title="Settings" style="background:transparent;border:none;color:#dbeafe;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2.2" /><path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.9a.5.5 0 0 0 .1.6l2 1.5a7.9 7.9 0 0 0 0 2l-2 1.5a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.5Z" /></svg>
+          </button>
+        </header>
+        <div class="zp-screen-body">
+          <div class="zp-subtabs" role="tablist" aria-label="Team or Levels">
+            <button id="zp-tab-team" class="zp-subtab-btn is-active" type="button" role="tab" aria-selected="true">My Team</button>
+            <button id="zp-tab-levels" class="zp-subtab-btn" type="button" role="tab" aria-selected="false">Levels</button>
+          </div>
+          <div id="zp-pane-team" class="zp-view-pane">
+            <div class="zp-lock-stage">
+              <p class="zp-lock-headline">Reach <strong>Level 21</strong> to join teams!</p>
+              <svg class="zp-lock-art" viewBox="0 0 260 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Stone steps -->
+                <rect x="28" y="216" width="204" height="22" rx="10" fill="#94a3b8" stroke="#475569" stroke-width="3"/>
+                <rect x="44" y="198" width="172" height="22" rx="8" fill="#cbd5e1" stroke="#475569" stroke-width="3"/>
+                <path d="M62 200 H198 L216 238 H44 Z" fill="#a855f7" opacity="0.88"/>
+                <path d="M62 200 H198 L190 218 H70 Z" fill="#9333ea"/>
+                <!-- Outer stone archway -->
+                <path d="M48 202 V118 C48 56 86 18 130 18 C174 18 212 56 212 118 V202 Z" fill="#cbd5e1" stroke="#475569" stroke-width="4"/>
+                <path d="M64 202 V120 C64 70 94 38 130 38 C166 38 196 70 196 120 V202 Z" fill="#64748b"/>
+                <!-- Purple & Gold double doors -->
+                <path d="M74 202 V120 C74 78 99 48 130 48 C161 48 186 78 186 120 V202 Z" fill="#7e22ce" stroke="#facc15" stroke-width="5"/>
+                <line x1="130" y1="48" x2="130" y2="202" stroke="#facc15" stroke-width="5"/>
+                <rect x="86" y="114" width="32" height="58" rx="6" fill="#9333ea" stroke="#fbbf24" stroke-width="3"/>
+                <rect x="142" y="114" width="32" height="58" rx="6" fill="#9333ea" stroke="#fbbf24" stroke-width="3"/>
+                <!-- Side pillars -->
+                <rect x="52" y="96" width="22" height="106" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+                <rect x="186" y="96" width="22" height="106" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+                <rect x="46" y="192" width="34" height="12" rx="4" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>
+                <rect x="180" y="192" width="34" height="12" rx="4" fill="#facc15" stroke="#92400e" stroke-width="2.5"/>
+                <!-- Metallic chains -->
+                <path d="M36 96 Q130 144 224 96" stroke="#cbd5e1" stroke-width="11" stroke-linecap="round" stroke-dasharray="14 8"/>
+                <path d="M36 168 Q130 120 224 168" stroke="#e2e8f0" stroke-width="11" stroke-linecap="round" stroke-dasharray="14 8"/>
+                <path d="M36 96 Q130 144 224 96" stroke="#475569" stroke-width="11" stroke-linecap="round" stroke-dasharray="14 8" opacity="0.22"/>
+                <!-- Giant Golden Padlock -->
+                <path d="M108 118 V96 C108 82 118 72 130 72 C142 72 152 82 152 96 V118" stroke="#e2e8f0" stroke-width="12" stroke-linecap="round"/>
+                <path d="M108 118 V96 C108 82 118 72 130 72 C142 72 152 82 152 96 V118" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                <rect x="92" y="112" width="76" height="62" rx="16" fill="#facc15" stroke="#b45309" stroke-width="5"/>
+                <rect x="102" y="120" width="56" height="14" rx="7" fill="#fef9c3" opacity="0.65"/>
+                <circle cx="130" cy="141" r="9" fill="#451a03"/>
+                <path d="M126 146 L124 160 H136 L134 146 Z" fill="#451a03"/>
+              </svg>
+              <div class="zp-lock-progress">
+                <div class="zp-lock-progress-track"><div id="zp-team-progress-fill" class="zp-lock-progress-fill" style="width:5%;"></div></div>
+                <span id="zp-team-progress-label" class="zp-lock-progress-label">Level 1 / 21</span>
+              </div>
+              <div class="zp-team-perks">
+                <p class="zp-team-perks-title">When you join a team you will get:</p>
+                <div class="zp-team-perk-row">
+                  <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18 32 C18 32 4 23 4 12.5 C4 7.5 8 4 12.5 4 C15.4 4 17.4 5.6 18 7.5 C18.6 5.6 20.6 4 23.5 4 C28 4 32 7.5 32 12.5 C32 23 18 32 18 32 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2"/><ellipse cx="12" cy="11" rx="4" ry="2.2" transform="rotate(-24 12 11)" fill="#fecaca" opacity="0.8"/></svg>
+                  <span>FREE lives</span>
+                </div>
+                <div class="zp-team-perk-row">
+                  <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="#facc15" stroke="#b45309" stroke-width="2.5"/><circle cx="18" cy="18" r="10.8" fill="#fde047" stroke="#f59e0b" stroke-width="1.4"/><polygon points="18,9.5 20.6,14.8 26.5,15.6 22.2,19.7 23.2,25.5 18,22.6 12.8,25.5 13.8,19.7 9.5,15.6 15.4,14.8" fill="#fef9c3" stroke="#b45309" stroke-width="1"/></svg>
+                  <span>FREE Coins</span>
+                </div>
+              </div>
+              <button id="zp-team-play-levels-btn" class="zp-cta-green" type="button" style="margin-top:6px;">Browse Levels</button>
             </div>
-            <p class="settings-subheading">Zupli Colour Puzzle</p>
           </div>
-          <button id="levels-settings-btn" class="board-gear-btn" type="button" aria-label="Settings" title="Settings">
-            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2.2" />
-              <path d="M19.4 13a7.9 7.9 0 0 0 0-2l2-1.5a.5.5 0 0 0 .1-.6l-1.9-3.3a.5.5 0 0 0-.6-.2l-2.4 1a7.4 7.4 0 0 0-1.7-1l-.4-2.5a.5.5 0 0 0-.5-.4h-3.8a.5.5 0 0 0-.5.4l-.4 2.5a7.4 7.4 0 0 0-1.7 1l-2.4-1a.5.5 0 0 0-.6.2L2.5 8.9a.5.5 0 0 0 .1.6l2 1.5a7.9 7.9 0 0 0 0 2l-2 1.5a.5.5 0 0 0-.1.6l1.9 3.3c.1.2.4.3.6.2l2.4-1c.5.4 1.1.7 1.7 1l.4 2.5c0 .2.2.4.5.4h3.8c.3 0 .5-.2.5-.4l.4-2.5c.6-.3 1.2-.6 1.7-1l2.4 1c.2.1.5 0 .6-.2l1.9-3.3a.5.5 0 0 0-.1-.6l-2-1.5Z" />
-            </svg>
-          </button>
+          <div id="zp-pane-levels" class="zp-view-pane is-hidden">
+            <div class="zp-levels-pager">
+              <button id="zp-lvl-prev-btn" type="button">Prev</button>
+              <span id="zp-lvl-page-label">Levels 1 – 10</span>
+              <button id="zp-lvl-next-btn" type="button">Next</button>
+            </div>
+            <div id="zp-levels-grid" class="zp-levels-grid"></div>
+          </div>
         </div>
-        <div class="fresh-canvas-card">
-          <div class="fresh-canvas-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
+        <nav class="zp-shop-dock" aria-label="Main navigation">
+          <button class="dock-tab" type="button" data-zp-nav="SHOP"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="20" rx="3" fill="#a855f7" stroke="#581c87" stroke-width="2"/><rect x="15" y="26" width="18" height="15" rx="2" fill="#4c1d95"/><path d="M6 19 L11 8 H37 L42 19 Z" fill="#9333ea" stroke="#581c87" stroke-width="2" stroke-linejoin="round"/><path d="M14 8 L11 19 H18 L20 8 Z" fill="#fef9c3"/><path d="M28 8 L30 19 H37 L34 8 Z" fill="#fef9c3"/><path d="M6 19 Q10.5 25 15 19 Q19.5 25 24 19 Q28.5 25 33 19 Q37.5 25 42 19 Z" fill="#facc15" stroke="#92400e" stroke-width="1.5"/></svg></span><span class="dock-tab-label">Shop</span></button>
+          <button class="dock-tab" type="button" data-zp-nav="LEADERBOARD"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 11 H8 C8 20 12 24 16 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M35 11 H40 C40 20 36 24 32 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M13 7 H35 V21 C35 28 30 32 24 32 C18 32 13 28 13 21 Z" fill="#facc15" stroke="#92400e" stroke-width="2.2"/><rect x="20" y="31" width="8" height="7" fill="#d97706"/><rect x="14" y="37" width="20" height="6" rx="2.5" fill="#fbbf24" stroke="#92400e" stroke-width="2"/></svg></span><span class="dock-tab-label">Ranks</span></button>
+          <button class="dock-tab" type="button" data-zp-nav="HOME"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="16" y="4" width="16" height="9" rx="3" fill="#fbbf24" stroke="#92400e" stroke-width="2"/><circle cx="24" cy="29" r="15" fill="#c084fc" stroke="#ffffff" stroke-width="2.4"/><path d="M11 27 C15 23 20 29 24 26 C28 23 33 28 37 27 A13 13 0 1 1 11 27 Z" fill="#9333ea"/></svg></span><span class="dock-tab-label">Home</span></button>
+          <button class="dock-tab is-active" type="button" data-zp-nav="LEVEL_SELECT" aria-current="page"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 9 H39 V28 C39 36 24 42 24 42 C24 42 9 36 9 28 Z" fill="#a855f7" stroke="#facc15" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="21" r="5" fill="#fde047"/><path d="M16 32 Q24 26 32 32" stroke="#fef9c3" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span><span class="dock-tab-label">Teams</span></button>
+          <button class="dock-tab" type="button" data-zp-nav="DAILY"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="5" fill="#fffbeb" stroke="#7e22ce" stroke-width="2.6"/><rect x="8" y="10" width="32" height="10" rx="4" fill="#9333ea"/><rect x="14" y="25" width="6" height="6" rx="1.5" fill="#a855f7"/><rect x="23" y="25" width="6" height="6" rx="1.5" fill="#a855f7"/><rect x="31" y="25" width="5" height="6" rx="1.5" fill="#f59e0b"/></svg></span><span class="dock-tab-label">Daily</span></button>
+        </nav>
+      </section>
+
+      <!-- Settings Screen (Pic 4 design in Zupli 3D style) -->
+      <section id="settings-screen" class="settings-screen screen-panel is-hidden" aria-label="Settings">
+        <header class="zp-shop-header">
+          <span class="zp-hdr-spacer" aria-hidden="true"></span>
+          <h2 class="zp-hdr-title-lg">Settings</h2>
+          <button id="settings-back-btn" class="zp-hdr-close-btn" type="button" aria-label="Close Settings" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </header>
+        <div class="zp-screen-body">
+          <div class="zp-settings-stack">
+            <div class="zp-settings-tray" role="group" aria-label="Audio and haptics">
+              <button id="zp-set-sound-btn" class="zp-sq-toggle" type="button" aria-label="Toggle sound effects" title="Sound">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 5L6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l5 4a1 1 0 0 0 1.6-.8V5.8A1 1 0 0 0 11 5z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19.3 5.7a9 9 0 0 1 0 12.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </button>
+              <button id="zp-set-music-btn" class="zp-sq-toggle" type="button" aria-label="Toggle music" title="Music">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8"/><circle cx="18.5" cy="16" r="2.8"/></svg>
+              </button>
+              <button id="zp-set-haptics-btn" class="zp-sq-toggle" type="button" aria-label="Toggle vibration" title="Vibration">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="10" height="16" rx="2" fill="currentColor" fill-opacity="0.22"/><path d="M4 8l-1.5 2L4 12l-1.5 2L4 16M20 8l1.5 2L20 12l1.5 2L20 16"/></svg>
+              </button>
+            </div>
+            <button id="zp-set-orders-btn" class="zp-cta-green zp-settings-list-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+              <span>Orders</span>
+            </button>
+            <button id="zp-set-restore-btn" class="zp-cta-green zp-settings-list-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>
+              <span>Restore</span>
+            </button>
+            <button id="zp-set-support-btn" class="zp-cta-blue zp-settings-list-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9.8 9.4a2.2 2.2 0 1 1 3.1 2c-.6.3-.9.7-.9 1.4"/><circle cx="12" cy="16" r="0.6" fill="currentColor"/></svg>
+              <span>Support</span>
+            </button>
+            <button id="zp-set-ach-btn" class="zp-cta-green zp-settings-list-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="6"/><path d="M8.5 8.5L7 3h10l-1.5 5.5"/><polygon points="12 10.2 12.9 12 14.9 12.3 13.4 13.7 13.8 15.6 12 14.7 10.2 15.6 10.6 13.7 9.1 12.3 11.1 12" fill="currentColor" stroke="none"/></svg>
+              <span>Achievements</span>
+            </button>
+            <div class="zp-settings-tray zp-settings-tray--2">
+              <button id="zp-set-terms-btn" class="zp-cta-green" type="button" style="width:100%;padding:10px 12px;">Terms</button>
+              <button id="zp-set-privacy-btn" class="zp-cta-green" type="button" style="width:100%;padding:10px 12px;">Privacy</button>
+            </div>
+            <div class="zp-settings-version">
+              <div>Version: 1.832.267</div>
+              <div>Zupli Colour Puzzle &middot; BDA GAMES</div>
+            </div>
           </div>
-          <h3 class="fresh-canvas-title">Levels Space Ready</h3>
-          <p class="fresh-canvas-note">Cleared and ready for your new level map, progression, and mode designs.</p>
-          <button class="action-btn action-btn--primary fresh-canvas-btn" type="button" data-fresh-home>Return Home</button>
         </div>
       </section>
 
-      <!-- Settings Screen (Cleared for new design & rules) -->
-      <section id="settings-screen" class="settings-screen screen-panel is-hidden" aria-label="Settings">
-        <div class="settings-header">
-          <button id="settings-back-btn" class="settings-back-btn" type="button" aria-label="Back" title="Back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
-          </button>
-          <div class="settings-title-group">
-            <div class="settings-heading-badge">
-              <h2 class="settings-heading">Settings</h2>
+      <!-- Daily Challenge Screen (Pic 3 design in Zupli 3D style) -->
+      <section id="daily-screen" class="zp-screen-shell screen-panel is-hidden" aria-label="Daily Challenge">
+        <header class="zp-shop-header">
+          <span class="zp-hdr-spacer" aria-hidden="true"></span>
+          <h2 class="zp-hdr-title-lg">Daily Challenge</h2>
+          <span class="zp-hdr-spacer" aria-hidden="true"></span>
+        </header>
+        <div class="zp-screen-body zp-screen-body--centered">
+          <div id="zp-daily-locked" class="zp-lock-stage">
+            <div class="zp-lock-badge-row">
+              <svg class="zp-lock-padlock" viewBox="0 0 44 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M11 21 V13 C11 7 15.8 3 22 3 C28.2 3 33 7 33 13 V21" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+                <rect x="4" y="19" width="36" height="26" rx="8" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+                <circle cx="22" cy="30" r="4" fill="#451a03"/>
+                <path d="M20 32 L19 39 H25 L24 32 Z" fill="#451a03"/>
+              </svg>
+              <span>Unlocks at Level 30</span>
             </div>
-            <p class="settings-subheading">Zupli Colour Puzzle</p>
+            <div class="zp-lock-progress">
+              <div class="zp-lock-progress-track"><div id="zp-daily-progress-fill" class="zp-lock-progress-fill" style="width:5%;"></div></div>
+              <span id="zp-daily-progress-label" class="zp-lock-progress-label">Level 1 / 30</span>
+            </div>
+            <button id="zp-daily-play-current-btn" class="zp-cta-green" type="button" style="margin-top:8px;">Keep Playing</button>
           </div>
-          <div class="settings-header-spacer" aria-hidden="true"></div>
-        </div>
-        <div class="fresh-canvas-card">
-          <div class="fresh-canvas-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
-            </svg>
+          <div id="zp-daily-unlocked" class="zp-daily-card is-hidden">
+            <h3>Today&rsquo;s Daily Puzzle</h3>
+            <p id="zp-daily-date-label">Daily colour challenge ready!</p>
+            <button id="zp-daily-start-btn" class="zp-cta-green" type="button" style="width:100%;">Play Daily Challenge</button>
           </div>
-          <h3 class="fresh-canvas-title">Settings Space Ready</h3>
-          <p class="fresh-canvas-note">Cleared and ready for your new preferences, controls, and app rules.</p>
-          <button class="action-btn action-btn--primary fresh-canvas-btn" type="button" data-fresh-home>Return Home</button>
         </div>
-        <div class="ng-settings-credit">
-          <div class="ng-settings-credit-top">
-            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="3" y="3" width="30" height="30" rx="9" fill="#2563eb" stroke="#fde047" stroke-width="2.4" />
-              <path d="M18 8 C18 8 25 16.5 25 21 C25 24.9 21.9 28 18 28 C14.1 28 11 24.9 11 21 C11 16.5 18 8 18 8 Z" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.4" />
-              <circle cx="24" cy="24" r="3.6" fill="#facc15" />
-              <circle cx="12" cy="24" r="3.6" fill="#fb7185" />
-            </svg>
-            <span>Zupli Colour Puzzle</span>
-          </div>
-          <span class="ng-settings-credit-sub">Pour. Play. Repeat. &middot; Published by BDA GAMES</span>
-        </div>
+        <nav class="zp-shop-dock" aria-label="Main navigation">
+          <button class="dock-tab" type="button" data-zp-nav="SHOP"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="20" rx="3" fill="#a855f7" stroke="#581c87" stroke-width="2"/><rect x="15" y="26" width="18" height="15" rx="2" fill="#4c1d95"/><path d="M6 19 L11 8 H37 L42 19 Z" fill="#9333ea" stroke="#581c87" stroke-width="2" stroke-linejoin="round"/><path d="M14 8 L11 19 H18 L20 8 Z" fill="#fef9c3"/><path d="M28 8 L30 19 H37 L34 8 Z" fill="#fef9c3"/><path d="M6 19 Q10.5 25 15 19 Q19.5 25 24 19 Q28.5 25 33 19 Q37.5 25 42 19 Z" fill="#facc15" stroke="#92400e" stroke-width="1.5"/></svg></span><span class="dock-tab-label">Shop</span></button>
+          <button class="dock-tab" type="button" data-zp-nav="LEADERBOARD"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 11 H8 C8 20 12 24 16 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M35 11 H40 C40 20 36 24 32 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M13 7 H35 V21 C35 28 30 32 24 32 C18 32 13 28 13 21 Z" fill="#facc15" stroke="#92400e" stroke-width="2.2"/><rect x="20" y="31" width="8" height="7" fill="#d97706"/><rect x="14" y="37" width="20" height="6" rx="2.5" fill="#fbbf24" stroke="#92400e" stroke-width="2"/></svg></span><span class="dock-tab-label">Ranks</span></button>
+          <button class="dock-tab" type="button" data-zp-nav="HOME"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="16" y="4" width="16" height="9" rx="3" fill="#fbbf24" stroke="#92400e" stroke-width="2"/><circle cx="24" cy="29" r="15" fill="#c084fc" stroke="#ffffff" stroke-width="2.4"/><path d="M11 27 C15 23 20 29 24 26 C28 23 33 28 37 27 A13 13 0 1 1 11 27 Z" fill="#9333ea"/></svg></span><span class="dock-tab-label">Home</span></button>
+          <button class="dock-tab" type="button" data-zp-nav="LEVEL_SELECT"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 9 H39 V28 C39 36 24 42 24 42 C24 42 9 36 9 28 Z" fill="#a855f7" stroke="#facc15" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="21" r="5" fill="#fde047"/><path d="M16 32 Q24 26 32 32" stroke="#fef9c3" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span><span class="dock-tab-label">Teams</span></button>
+          <button class="dock-tab is-active" type="button" data-zp-nav="DAILY" aria-current="page"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="5" fill="#fffbeb" stroke="#7e22ce" stroke-width="2.6"/><rect x="8" y="10" width="32" height="10" rx="4" fill="#9333ea"/><rect x="14" y="25" width="6" height="6" rx="1.5" fill="#a855f7"/><rect x="23" y="25" width="6" height="6" rx="1.5" fill="#a855f7"/><rect x="31" y="25" width="5" height="6" rx="1.5" fill="#f59e0b"/></svg></span><span class="dock-tab-label">Daily</span></button>
+        </nav>
       </section>
 
       <!-- Achievements Screen (Royal-Blue & Gold 3D Redesign) -->
@@ -3157,42 +3405,103 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
         </nav>
       </section>
 
-      <!-- Ranks Screen (Cleared for new design & rules) -->
-      <section id="leaderboard-screen" class="leaderboard-screen screen-panel is-hidden" aria-label="Ranks">
-        <div class="settings-header">
-          <button id="lb-back-btn" class="settings-back-btn" type="button" aria-label="Back" title="Back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
+      <!-- Ranks / Leaderboard Screen (Pic 1 design in Zupli 3D style) -->
+      <section id="leaderboard-screen" class="leaderboard-screen screen-panel is-hidden" aria-label="Leaderboard">
+        <header class="zp-shop-header">
+          <button id="lb-back-btn" class="zp-hdr-spacer" type="button" aria-label="Back Home" title="Back" style="background:transparent;border:none;color:#dbeafe;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg>
           </button>
-          <div class="settings-title-group">
-            <div class="settings-heading-badge">
-              <h2 class="settings-heading">Ranks</h2>
+          <h2 class="zp-hdr-title-lg">Leaderboard</h2>
+          <button id="lb-account-btn" class="zp-hdr-spacer" type="button" aria-label="Profile" title="Profile" style="background:transparent;border:none;color:#dbeafe;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+        </header>
+        <div class="zp-screen-body zp-screen-body--centered">
+          <div id="zp-ranks-locked" class="zp-lock-stage">
+            <svg class="zp-lock-art" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Soft radial glow -->
+              <circle cx="132" cy="112" r="88" fill="#38bdf8" opacity="0.16"/>
+              <!-- Red victory ribbon -->
+              <path d="M36 168 Q94 128 148 164 T236 138" stroke="#ef4444" stroke-width="14" stroke-linecap="round" fill="none"/>
+              <path d="M36 168 Q94 128 148 164 T236 138" stroke="#fca5a5" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
+              <!-- Cute buddy mascot on left -->
+              <g transform="translate(22 76)">
+                <ellipse cx="42" cy="54" rx="26" ry="28" fill="#7c3aed"/>
+                <circle cx="20" cy="40" r="14" fill="#f9a8d4" stroke="#ec4899" stroke-width="2.5"/>
+                <circle cx="64" cy="40" r="14" fill="#f9a8d4" stroke="#ec4899" stroke-width="2.5"/>
+                <circle cx="42" cy="40" r="22" fill="#f9a8d4"/>
+                <path d="M22 28 C28 10 56 10 62 28 Z" fill="#9333ea" stroke="#facc15" stroke-width="2.5"/>
+                <circle cx="42" cy="18" r="5" fill="#fde047"/>
+                <circle cx="35" cy="39" r="3.4" fill="#0f172a"/>
+                <circle cx="49" cy="39" r="3.4" fill="#0f172a"/>
+                <path d="M36 47 Q42 53 48 47" stroke="#be123c" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              </g>
+              <!-- Cheerful emerald dragon champion raising trophy -->
+              <g transform="translate(88 26)">
+                <!-- Cape -->
+                <path d="M18 96 Q-6 112 2 146 Q46 136 68 118 Z" fill="#9333ea" stroke="#581c87" stroke-width="2.5"/>
+                <!-- Body -->
+                <ellipse cx="66" cy="126" rx="34" ry="42" fill="#22c55e" stroke="#15803d" stroke-width="3"/>
+                <ellipse cx="68" cy="132" rx="20" ry="28" fill="#dcfce7"/>
+                <!-- Head -->
+                <ellipse cx="78" cy="68" rx="34" ry="27" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
+                <ellipse cx="102" cy="70" rx="24" ry="16" fill="#4ade80" stroke="#15803d" stroke-width="3"/>
+                <!-- Joyful smile -->
+                <path d="M68 78 Q94 94 114 76" stroke="#14532d" stroke-width="4" stroke-linecap="round" fill="#7f1d1d"/>
+                <circle cx="76" cy="60" r="7" fill="#ffffff"/>
+                <circle cx="78" cy="60" r="4" fill="#0f172a"/>
+                <circle cx="94" cy="58" r="6" fill="#ffffff"/>
+                <circle cx="96" cy="58" r="3.5" fill="#0f172a"/>
+                <!-- Wizard hat -->
+                <path d="M30 48 Q74 34 118 46 Q92 22 72 8 Q54 22 30 48 Z" fill="#7e22ce" stroke="#4c1d95" stroke-width="3"/>
+                <ellipse cx="74" cy="46" rx="44" ry="10" fill="#9333ea" stroke="#4c1d95" stroke-width="2.5"/>
+                <!-- Bow tie -->
+                <polygon points="56,100 68,106 56,112" fill="#a855f7"/>
+                <polygon points="80,100 68,106 80,112" fill="#a855f7"/>
+                <circle cx="68" cy="106" r="4" fill="#fde047"/>
+                <!-- Raised golden trophy -->
+                <g transform="translate(-14 6)">
+                  <path d="M8 22 H-2 C-2 38 6 44 12 44" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M46 22 H56 C56 38 48 44 42 44" fill="none" stroke="#f59e0b" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M8 12 H46 V34 C46 48 36 56 27 56 C18 56 8 48 8 34 Z" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+                  <rect x="22" y="54" width="10" height="14" fill="#d97706"/>
+                  <rect x="12" y="66" width="30" height="10" rx="4" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/>
+                  <polygon points="27,22 30,29 37,30 32,35 33,42 27,38 21,42 22,35 17,30 24,29" fill="#fef08a" stroke="#b45309" stroke-width="1.2"/>
+                </g>
+              </g>
+              <!-- Sparkles -->
+              <path d="M220 34 L224 44 L234 48 L224 52 L220 62 L216 52 L206 48 L216 44 Z" fill="#fde047"/>
+              <path d="M56 30 L59 38 L67 41 L59 44 L56 52 L53 44 L45 41 L53 38 Z" fill="#bae6fd"/>
+            </svg>
+            <div class="zp-lock-badge-row">
+              <svg class="zp-lock-padlock" viewBox="0 0 44 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M11 21 V13 C11 7 15.8 3 22 3 C28.2 3 33 7 33 13 V21" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+                <rect x="4" y="19" width="36" height="26" rx="8" fill="#facc15" stroke="#b45309" stroke-width="3"/>
+                <circle cx="22" cy="30" r="4" fill="#451a03"/>
+                <path d="M20 32 L19 39 H25 L24 32 Z" fill="#451a03"/>
+              </svg>
+              <span>Unlocks at level 20</span>
             </div>
-            <p class="settings-subheading">Zupli Colour Puzzle</p>
+            <div class="zp-lock-progress">
+              <div class="zp-lock-progress-track"><div id="zp-ranks-progress-fill" class="zp-lock-progress-fill" style="width:5%;"></div></div>
+              <span id="zp-ranks-progress-label" class="zp-lock-progress-label">Level 1 / 20</span>
+            </div>
           </div>
-          <button id="lb-account-btn" class="home-gear-btn" type="button" aria-label="Account" title="Account">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-              <circle cx="12" cy="7" r="4" />
-            </svg>
-          </button>
-        </div>
-        <div class="fresh-canvas-card">
-          <div class="fresh-canvas-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
-              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
-              <path d="M4 22h16" />
-              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
-              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
-              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
-            </svg>
+          <div id="zp-ranks-unlocked" class="zp-ranks-unlocked is-hidden">
+            <div class="zp-subtabs" role="tablist" aria-label="Leaderboard categories">
+              <button class="zp-subtab-btn lb-tab-btn is-active" type="button" data-lb-tab="levels">Levels</button>
+              <button class="zp-subtab-btn lb-tab-btn" type="button" data-lb-tab="stars">Stars</button>
+            </div>
+            <div id="lb-list" class="lb-list"></div>
           </div>
-          <h3 class="fresh-canvas-title">Ranks Space Ready</h3>
-          <p class="fresh-canvas-note">Cleared and ready for your new leaderboards, leagues, and ranking rules.</p>
-          <button class="action-btn action-btn--primary fresh-canvas-btn" type="button" data-fresh-home>Return Home</button>
         </div>
+        <nav class="zp-shop-dock" aria-label="Main navigation">
+          <button class="dock-tab" type="button" data-zp-nav="SHOP"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="21" width="28" height="20" rx="3" fill="#a855f7" stroke="#581c87" stroke-width="2"/><rect x="15" y="26" width="18" height="15" rx="2" fill="#4c1d95"/><path d="M6 19 L11 8 H37 L42 19 Z" fill="#9333ea" stroke="#581c87" stroke-width="2" stroke-linejoin="round"/><path d="M14 8 L11 19 H18 L20 8 Z" fill="#fef9c3"/><path d="M28 8 L30 19 H37 L34 8 Z" fill="#fef9c3"/><path d="M6 19 Q10.5 25 15 19 Q19.5 25 24 19 Q28.5 25 33 19 Q37.5 25 42 19 Z" fill="#facc15" stroke="#92400e" stroke-width="1.5"/></svg></span><span class="dock-tab-label">Shop</span></button>
+          <button class="dock-tab is-active" type="button" data-zp-nav="LEADERBOARD" aria-current="page"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 11 H8 C8 20 12 24 16 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M35 11 H40 C40 20 36 24 32 24" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/><path d="M13 7 H35 V21 C35 28 30 32 24 32 C18 32 13 28 13 21 Z" fill="#facc15" stroke="#92400e" stroke-width="2.2"/><rect x="20" y="31" width="8" height="7" fill="#d97706"/><rect x="14" y="37" width="20" height="6" rx="2.5" fill="#fbbf24" stroke="#92400e" stroke-width="2"/></svg></span><span class="dock-tab-label">Leaderboard</span></button>
+          <button class="dock-tab" type="button" data-zp-nav="HOME"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="16" y="4" width="16" height="9" rx="3" fill="#fbbf24" stroke="#92400e" stroke-width="2"/><circle cx="24" cy="29" r="15" fill="#c084fc" stroke="#ffffff" stroke-width="2.4"/><path d="M11 27 C15 23 20 29 24 26 C28 23 33 28 37 27 A13 13 0 1 1 11 27 Z" fill="#9333ea"/></svg></span><span class="dock-tab-label">Home</span></button>
+          <button class="dock-tab" type="button" data-zp-nav="LEVEL_SELECT"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M9 9 H39 V28 C39 36 24 42 24 42 C24 42 9 36 9 28 Z" fill="#a855f7" stroke="#facc15" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="21" r="5" fill="#fde047"/><path d="M16 32 Q24 26 32 32" stroke="#fef9c3" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span><span class="dock-tab-label">Teams</span></button>
+          <button class="dock-tab" type="button" data-zp-nav="DAILY"><span class="dock-tab-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="30" rx="5" fill="#fffbeb" stroke="#7e22ce" stroke-width="2.6"/><rect x="8" y="10" width="32" height="10" rx="4" fill="#9333ea"/><rect x="14" y="25" width="6" height="6" rx="1.5" fill="#a855f7"/><rect x="23" y="25" width="6" height="6" rx="1.5" fill="#a855f7"/><rect x="31" y="25" width="5" height="6" rx="1.5" fill="#f59e0b"/></svg></span><span class="dock-tab-label">Daily</span></button>
+        </nav>
       </section>
     </main>
 
@@ -3477,30 +3786,115 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
     </div>
   </div>
 
-  <!-- Account Modal (Cleared for new design & rules) -->
+  <!-- Profile / Account Modal (Pic 5 design in Zupli 3D style) -->
   <div id="account-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="account-title">
+    <div class="zp-profile-card">
+      <div class="zp-profile-hdr">
+        <span class="zp-hdr-spacer" aria-hidden="true"></span>
+        <h2 id="account-title" class="zp-hdr-title-lg">Profile</h2>
+        <button id="account-close-btn" class="zp-hdr-close-btn" type="button" aria-label="Close Profile" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="zp-profile-body">
+        <div class="zp-profile-hero">
+          <div class="zp-profile-avatar-wrap">
+            <div id="account-avatar-lg" class="zp-profile-avatar-box">&#129497;</div>
+            <button id="zp-profile-edit-btn" class="zp-profile-edit-btn" type="button" aria-label="Edit name and avatar" title="Edit Profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </button>
+          </div>
+          <div class="zp-profile-info">
+            <div id="account-status-name" class="zp-profile-name">Player175121</div>
+            <svg class="zp-profile-shield" viewBox="0 0 28 32" aria-hidden="true">
+              <path d="M3 3 H25 V18 C25 24 14 29 14 29 C14 29 3 24 3 18 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M7 7 H21 V17 C21 21 14 24.5 14 24.5 C14 24.5 7 21 7 17 Z" fill="#d97706"/>
+            </svg>
+            <div class="zp-profile-date">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3" fill="#fffbeb" stroke="#92400e" stroke-width="1.8"/><rect x="3" y="5" width="18" height="5" rx="2" fill="#f59e0b"/><rect x="7" y="13" width="3" height="3" rx="0.6" fill="#9333ea"/><rect x="11" y="13" width="3" height="3" rx="0.6" fill="#9333ea"/><rect x="15" y="13" width="3" height="3" rx="0.6" fill="#f59e0b"/></svg>
+              <span id="zp-profile-joined">12/2026</span>
+            </div>
+          </div>
+          <div class="zp-profile-ribbon">
+            <span id="zp-profile-level-badge">Level 1</span>
+          </div>
+        </div>
+
+        <div id="zp-profile-edit-panel" class="zp-profile-edit-panel is-hidden">
+          <div class="zp-profile-edit-row">
+            <input id="account-name-input" type="text" maxlength="24" placeholder="Enter player name" aria-label="Player name" />
+            <button id="account-save-name-btn" class="zp-cta-green" type="button" style="min-height:44px;padding:6px 16px;font-size:0.9rem;">Save</button>
+          </div>
+          <div id="account-avatar-grid" class="account-avatar-grid" style="margin-bottom:0;"></div>
+          <div id="account-feedback" style="font-size:0.78rem;font-weight:800;color:#86efac;min-height:1em;text-align:center;"></div>
+          <button id="account-google-btn" class="account-google-btn" type="button">Sign in with Google to Sync</button>
+        </div>
+
+        <div class="zp-stats-frame">
+          <div class="zp-stats-tab">General Stats</div>
+          <div class="zp-stats-grid">
+            <div class="zp-stat-tile">
+              <span class="zp-stat-label">First Try Wins</span>
+              <div class="zp-stat-val-row">
+                <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M12 4 H24 L20 15 H16 Z" fill="#9333ea"/><circle cx="18" cy="22" r="9.5" fill="#facc15" stroke="#b45309" stroke-width="2"/><text x="18" y="26.5" text-anchor="middle" font-size="12" font-weight="900" fill="#7c2d12">1</text></svg>
+                <span id="zp-stat-first-try" class="zp-stat-val">0</span>
+              </div>
+            </div>
+            <div class="zp-stat-tile">
+              <span class="zp-stat-label">Weekly Contest Wins</span>
+              <div class="zp-stat-val-row">
+                <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="7" y="25" width="22" height="6" rx="2" fill="#f59e0b" stroke="#b45309" stroke-width="1.6"/><path d="M11 8 H25 V19 C25 23 22 25 18 25 C14 25 11 23 11 19 Z" fill="#facc15" stroke="#b45309" stroke-width="1.8"/><text x="18" y="20" text-anchor="middle" font-size="10" font-weight="900" fill="#7c2d12">1</text></svg>
+                <span id="zp-stat-weekly" class="zp-stat-val">-</span>
+              </div>
+            </div>
+            <div class="zp-stat-tile">
+              <span class="zp-stat-label">Treasure Hunt Wins</span>
+              <div class="zp-stat-val-row">
+                <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="13" y="5" width="10" height="6" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.6"/><rect x="9" y="11" width="18" height="20" rx="6" fill="#e0f2fe" stroke="#64748b" stroke-width="1.8"/><rect x="11" y="17" width="14" height="12" rx="4" fill="#ef4444"/></svg>
+                <span id="zp-stat-treasure" class="zp-stat-val">-</span>
+              </div>
+            </div>
+            <div class="zp-stat-tile">
+              <span class="zp-stat-label">World Tree Cure Wins</span>
+              <div class="zp-stat-val-row">
+                <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 6 L22 14 L30 14 L23.5 19.5 L26 28 L18 23 L10 28 L12.5 19.5 L6 14 L14 14 Z" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.6"/><circle cx="18" cy="18" r="4.2" fill="#fde047"/></svg>
+                <span id="zp-stat-tree" class="zp-stat-val">-</span>
+              </div>
+            </div>
+            <div class="zp-stat-tile">
+              <span class="zp-stat-label">Kite Derby Wins</span>
+              <div class="zp-stat-val-row">
+                <svg viewBox="0 0 36 36" aria-hidden="true"><polygon points="18,4 29,15 18,26 7,15" fill="#ec4899" stroke="#9d174d" stroke-width="1.6"/><polygon points="18,4 29,15 18,15" fill="#fde047"/><path d="M18 26 Q22 30 16 34" stroke="#64748b" stroke-width="2" fill="none"/></svg>
+                <span id="zp-stat-kite" class="zp-stat-val">-</span>
+              </div>
+            </div>
+            <div class="zp-stat-tile">
+              <span class="zp-stat-label">Castle Adventure Wins</span>
+              <div class="zp-stat-val-row">
+                <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="12" r="7" fill="#cbd5e1" stroke="#475569" stroke-width="1.8"/><rect x="11" y="18" width="14" height="12" rx="4" fill="#94a3b8" stroke="#475569" stroke-width="1.8"/><path d="M19 19 L28 20 V26 C28 29 23.5 31 23.5 31 C23.5 31 19 29 19 26 Z" fill="#facc15" stroke="#b45309" stroke-width="1.5"/></svg>
+                <span id="zp-stat-castle" class="zp-stat-val">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Info Modal (Orders / Restore / Support / Terms / Privacy) -->
+  <div id="settings-info-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-info-title">
     <div class="modal-card game-modal-card">
       <div class="game-modal-header">
-        <button id="account-close-btn" class="settings-back-btn" type="button" aria-label="Close" title="Close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
+        <span class="zp-hdr-spacer" aria-hidden="true"></span>
         <div class="game-modal-badge">
-          <h2 id="account-title" class="modal-title">Account</h2>
+          <h2 id="settings-info-title" class="modal-title">Info</h2>
         </div>
-        <span class="settings-header-spacer" aria-hidden="true"></span>
+        <button id="settings-info-close-btn" class="zp-hdr-close-btn" type="button" aria-label="Close" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
-      <div class="fresh-canvas-card fresh-canvas-card--compact">
-        <div class="fresh-canvas-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
-          </svg>
-        </div>
-        <h3 class="fresh-canvas-title">Account Space Ready</h3>
-        <p class="fresh-canvas-note">Cleared and ready for your new player profile, sign-in flow, and account rules.</p>
-      </div>
+      <div id="settings-info-body" class="zp-info-text"></div>
+      <button id="settings-info-ok-btn" class="zp-cta-green" type="button" style="width:100%;">OK</button>
     </div>
   </div>
 
@@ -3620,7 +4014,10 @@ body[data-stage-bg="royal_hall"] .play-aurora--pink { background: radial-gradien
           <li class="pwa-step"><span class="pwa-step-num">4</span><span>Tap <strong>Add</strong> in the top-right corner to finish installing.</span></li>
         </ol>
       </div>
-      <button id="install-guide-done-btn" class="action-btn" type="button" style="width:100%;justify-content:center;min-height:46px;">Done</button>
+      <div class="pwa-actions-row">
+        <button id="install-guide-later-btn" class="action-btn" type="button" style="width:100%;justify-content:center;min-height:46px;">Maybe Later</button>
+        <button id="install-guide-installed-btn" class="pwa-installed-btn" type="button">I Installed It</button>
+      </div>
     </div>
   </div>
 
@@ -7181,6 +7578,7 @@ function isAnyModalOpen() {
   const ad = document.getElementById("rewarded-ad-modal");
   const shopConfirm = document.getElementById("shop-confirm-modal");
   const installGuide = document.getElementById("install-guide-modal");
+  const infoModal = document.getElementById("settings-info-modal");
   return (
     dom.winModal.classList.contains("is-open") ||
     dom.failModal.classList.contains("is-open") ||
@@ -7189,7 +7587,8 @@ function isAnyModalOpen() {
     Boolean(acct && acct.classList.contains("is-open")) ||
     Boolean(ad && ad.classList.contains("is-open")) ||
     Boolean(shopConfirm && shopConfirm.classList.contains("is-open")) ||
-    Boolean(installGuide && installGuide.classList.contains("is-open"))
+    Boolean(installGuide && installGuide.classList.contains("is-open")) ||
+    Boolean(infoModal && infoModal.classList.contains("is-open"))
   );
 }
 function syncModalBodyClass() {
@@ -7392,15 +7791,29 @@ function finishLoadingSequence() {
     dom.splashScreen.classList.add("is-hidden");
     dom.splashScreen.classList.remove("is-leaving");
   }
-  if (!dom.loadingScreen) return;
+  const triggerReturningInstall = () => {
+    if (typeof window.__zupliMaybePromptInstall === "function") {
+      window.setTimeout(() => {
+        if (state.view === "HOME" && !isAnyModalOpen()) {
+          window.__zupliMaybePromptInstall("RETURNING");
+        }
+      }, 900);
+    }
+  };
+  if (!dom.loadingScreen) {
+    triggerReturningInstall();
+    return;
+  }
   if (ParticlesFX.prefersReducedMotion()) {
     dom.loadingScreen.classList.add("is-hidden");
+    triggerReturningInstall();
     return;
   }
   dom.loadingScreen.classList.add("is-leaving");
   window.setTimeout(() => {
     dom.loadingScreen.classList.add("is-hidden");
     dom.loadingScreen.classList.remove("is-leaving");
+    triggerReturningInstall();
   }, 420);
 }
 function startLoadingSequence() {
@@ -8005,6 +8418,7 @@ function hasAnySavedProgress() {
 function renderSettingsScreen() {
   updateSoundButtonUI();
   updateHintsSettingUI();
+  if (typeof syncZpSettingsToggles === "function") syncZpSettingsToggles();
   if (!dom.settingsThemeGrid) {
     updateControlsDisabled();
     return;
@@ -8058,9 +8472,10 @@ function openSettingsScreen(fromView = "HOME") {
   state.settingsBackView = fromView;
   setView("SETTINGS");
 }
-function openLevelSelectScreen(fromView = "HOME") {
+function openLevelSelectScreen(fromView = "HOME", startTab = "team") {
   if (state.isBusy) return;
   state.levelsBackView = fromView;
+  if (typeof setZpTeamTab === "function") setZpTeamTab(startTab);
   setView("LEVEL_SELECT");
 }
 function setView(viewName) {
@@ -8072,6 +8487,7 @@ function setView(viewName) {
   closeFailModal();
   closeThemeModal();
   closeDailyRewardsModal();
+  if (typeof closeSettingsInfoModal === "function") closeSettingsInfoModal();
   setHomeSheet(null);
   if (prevView === "PLAY" && viewName !== "PLAY") {
     clearActiveTimers();
@@ -8089,8 +8505,9 @@ function setView(viewName) {
   const isAchievements = viewName === "ACHIEVEMENTS";
   const isShop = viewName === "SHOP";
   const isLeaderboard = viewName === "LEADERBOARD";
-  const isMenu = isSelect || isSettings || isAchievements || isShop || isLeaderboard;
-  const showFooter = isPlay || isSelect;
+  const isDaily = viewName === "DAILY";
+  const isMenu = isSelect || isSettings || isAchievements || isShop || isLeaderboard || isDaily;
+  const showFooter = isPlay;
   dom.hudFooter.classList.toggle("is-hidden", !showFooter);
   dom.homeScreen.classList.toggle("is-hidden", !isHome);
   dom.gameView.classList.toggle("is-hidden", !isPlay);
@@ -8099,12 +8516,18 @@ function setView(viewName) {
   dom.achievementsScreen.classList.toggle("is-hidden", !isAchievements);
   const shopEl = document.getElementById("shop-screen");
   const lbEl = document.getElementById("leaderboard-screen");
+  const dailyEl = document.getElementById("daily-screen");
   if (shopEl) shopEl.classList.toggle("is-hidden", !isShop);
   if (lbEl) lbEl.classList.toggle("is-hidden", !isLeaderboard);
+  if (dailyEl) dailyEl.classList.toggle("is-hidden", !isDaily);
   document.body.classList.toggle("is-non-play", !isPlay);
   document.body.classList.toggle("is-home", isHome);
   document.body.classList.toggle("is-play", isPlay);
   document.body.classList.toggle("is-settings", isSettings);
+  document.body.classList.toggle("is-shop", isShop);
+  document.body.classList.toggle("is-ranks", isLeaderboard);
+  document.body.classList.toggle("is-levels", isSelect);
+  document.body.classList.toggle("is-daily", isDaily);
   document.body.classList.toggle("is-menu", isMenu);
   if (isPlay && state.mode === "TIME_ATTACK" && !state.isWon && !state.isFailed) {
     state.timeAttackLastTickAt = performance.now();
@@ -8113,20 +8536,33 @@ function setView(viewName) {
     renderHomeScreen();
   } else if (isSelect) {
     renderLevelSelect();
+    const selBody = dom.levelSelectScreen ? dom.levelSelectScreen.querySelector(".zp-screen-body") : null;
+    if (selBody) selBody.scrollTop = 0;
   } else if (isSettings) {
     renderSettingsScreen();
     if (typeof updateAccountSummaryUI === "function") updateAccountSummaryUI();
+    const setBody = dom.settingsScreen ? dom.settingsScreen.querySelector(".zp-screen-body") : null;
+    if (setBody) setBody.scrollTop = 0;
   } else if (isAchievements) {
     renderAchievementsScreen();
   } else if (isShop) {
     if (typeof renderShopScreen === "function") renderShopScreen();
+    const shopBody = shopEl ? shopEl.querySelector(".zp-shop-body") : null;
+    if (shopBody) shopBody.scrollTop = 0;
   } else if (isLeaderboard) {
     if (typeof renderLeaderboardScreen === "function") renderLeaderboardScreen(state.lbActiveTab);
+    const lbBody = lbEl ? lbEl.querySelector(".zp-screen-body") : null;
+    if (lbBody) lbBody.scrollTop = 0;
+  } else if (isDaily) {
+    if (typeof renderDailyScreen === "function") renderDailyScreen();
+    const dailyBody = dailyEl ? dailyEl.querySelector(".zp-screen-body") : null;
+    if (dailyBody) dailyBody.scrollTop = 0;
   }
   updateControlsDisabled();
 }
 const LEVELS_PER_PAGE = 10;
 function renderLevelSelect() {
+  if (typeof renderZpLevelsAndTeam === "function") renderZpLevelsAndTeam();
   if (!dom.levelGrid) return;
   const completedCount = Object.keys(progress.completed).length;
   const totalStars = ProgressStore.getTotalStars(progress);
@@ -9657,9 +10093,12 @@ function closeThemeModal() {
   dom.themeModal.classList.remove("is-open");
   syncModalBodyClass();
 }
+const ZP_MUSIC_KEY = "zupli_music_enabled_v1";
+const ZP_HAPTICS_KEY = "zupli_haptics_enabled_v1";
 function updateSoundButtonUI() {
   const isMuted = SoundFX.muted;
   if (dom.settingsSoundToggle) dom.settingsSoundToggle.setAttribute("aria-checked", isMuted ? "false" : "true");
+  if (typeof syncZpSettingsToggles === "function") syncZpSettingsToggles();
 }
 function toggleMute() {
   SoundFX.setMuted(!SoundFX.muted);
@@ -10313,7 +10752,8 @@ if (dom.dockDailyBtn) {
   dom.dockDailyBtn.addEventListener("click", () => {
     if (state.isBusy) return;
     SoundFX.click();
-    setHomeSheet(state.openHomeSheet === "daily" ? null : "daily");
+    state.dailyBackView = "HOME";
+    setView("DAILY");
   });
 }
 if (dom.dockHomeBtn) {
@@ -10812,15 +11252,20 @@ dom.themeModal.addEventListener("click", (event) => {
   }
 });
 dom.modalLevelsBtn.addEventListener("click", () => {
+  const justBeatCampaignLevel = state.mode === "CAMPAIGN" && state.levelIndex >= 1;
   SoundFX.click();
   closeWinModal();
   openLevelSelectScreen("PLAY");
+  if (justBeatCampaignLevel && typeof window.__zupliMaybePromptInstall === "function") {
+    window.setTimeout(() => window.__zupliMaybePromptInstall("LEVEL_COMPLETE"), 320);
+  }
 });
 dom.modalReplayBtn.addEventListener("click", () => {
   SoundFX.click();
   restartLevel();
 });
 dom.modalNextBtn.addEventListener("click", () => {
+  const justBeatCampaignLevel = state.mode === "CAMPAIGN" && state.levelIndex >= 1;
   SoundFX.click();
   if (state.mode === "DAILY") {
     loadLevel(state.levelIndex);
@@ -10834,6 +11279,9 @@ dom.modalNextBtn.addEventListener("click", () => {
     startZenRound(state.zenRound + 1);
   } else {
     loadLevel(state.levelIndex + 1);
+  }
+  if (justBeatCampaignLevel && typeof window.__zupliMaybePromptInstall === "function") {
+    window.setTimeout(() => window.__zupliMaybePromptInstall("LEVEL_COMPLETE"), 380);
   }
 });
 dom.failHomeBtn.addEventListener("click", () => {
@@ -10888,7 +11336,12 @@ window.addEventListener("keydown", (event) => {
     const adModal = document.getElementById("rewarded-ad-modal");
     const shopConfirmModal = document.getElementById("shop-confirm-modal");
     const installGuideModal = document.getElementById("install-guide-modal");
+    const infoModal = document.getElementById("settings-info-modal");
     const acctModal = document.getElementById("account-modal");
+    if (infoModal && infoModal.classList.contains("is-open")) {
+      if (typeof closeSettingsInfoModal === "function") closeSettingsInfoModal();
+      return;
+    }
     if (installGuideModal && installGuideModal.classList.contains("is-open")) {
       installGuideModal.classList.remove("is-open");
       syncModalBodyClass();
@@ -10936,6 +11389,10 @@ window.addEventListener("keydown", (event) => {
     }
     if (state.view === "SETTINGS") {
       setView(state.settingsBackView || "HOME");
+      return;
+    }
+    if (state.view === "DAILY") {
+      setView(state.dailyBackView || "HOME");
       return;
     }
     if (state.view === "LEVEL_SELECT") {
@@ -12224,6 +12681,21 @@ function openLeaderboardScreen(fromView = "HOME") {
 }
 async function renderLeaderboardScreen(tab = "levels") {
   state.lbActiveTab = tab;
+  const curLvl = (progress.highestLevel || 0) + 1;
+  const lockedEl = document.getElementById("zp-ranks-locked");
+  const unlockedEl = document.getElementById("zp-ranks-unlocked");
+  const progFill = document.getElementById("zp-ranks-progress-fill");
+  const progLabel = document.getElementById("zp-ranks-progress-label");
+  if (curLvl < 20) {
+    if (lockedEl) lockedEl.classList.remove("is-hidden");
+    if (unlockedEl) unlockedEl.classList.add("is-hidden");
+    const pct = Math.min(100, Math.max(4, Math.round((curLvl / 20) * 100)));
+    if (progFill) progFill.style.width = `${pct}%`;
+    if (progLabel) progLabel.textContent = `Level ${curLvl} / 20`;
+    return;
+  }
+  if (lockedEl) lockedEl.classList.add("is-hidden");
+  if (unlockedEl) unlockedEl.classList.remove("is-hidden");
   document.querySelectorAll(".lb-tab-btn").forEach((btn) => {
     const active = btn.dataset.lbTab === tab;
     btn.classList.toggle("is-active", active);
@@ -12323,18 +12795,52 @@ function updateAccountSummaryUI() {
   const googleBtn = document.getElementById("account-google-btn");
   const syncBtn = document.getElementById("account-sync-btn");
   const signoutBtn = document.getElementById("account-signout-btn");
-  if (statusName) statusName.textContent = retention.displayName || (authSt.displayName || "Guest Player");
+  if (statusName) statusName.textContent = retention.displayName || (authSt.displayName || "Player175121");
   if (statusSub) statusSub.textContent = authSt.signedIn ? (authSt.email || "Cloud Sync Enabled") : "Local device only \u00b7 Sign in to sync globally";
   if (avatarLg) avatarLg.textContent = getAvatarEmoji(retention.avatarId);
   if (nameInput && document.activeElement !== nameInput) nameInput.value = retention.displayName || "";
   if (googleBtn) googleBtn.classList.toggle("is-hidden", authSt.signedIn);
   if (syncBtn) syncBtn.disabled = !authSt.signedIn;
   if (signoutBtn) signoutBtn.classList.toggle("is-hidden", !authSt.signedIn);
+  const curLvl = (progress.highestLevel || 0) + 1;
+  const zpLevelBadge = document.getElementById("zp-profile-level-badge");
+  if (zpLevelBadge) zpLevelBadge.textContent = `Level ${curLvl}`;
+  const zpJoined = document.getElementById("zp-profile-joined");
+  if (zpJoined) {
+    let joined = "";
+    try {
+      joined = localStorage.getItem("zupli_joined_month_v1") || "";
+      if (!joined) {
+        const now = new Date();
+        joined = `${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
+        localStorage.setItem("zupli_joined_month_v1", joined);
+      }
+    } catch (_e) {
+      joined = "12/2026";
+    }
+    zpJoined.textContent = joined;
+  }
+  const stObj = retention.stats || {};
+  const firstTryEl = document.getElementById("zp-stat-first-try");
+  const weeklyEl = document.getElementById("zp-stat-weekly");
+  const treasureEl = document.getElementById("zp-stat-treasure");
+  const treeEl = document.getElementById("zp-stat-tree");
+  const kiteEl = document.getElementById("zp-stat-kite");
+  const castleEl = document.getElementById("zp-stat-castle");
+  const firstTryCount = typeof stObj.noUndoWins === "number" && stObj.noUndoWins > 0
+    ? stObj.noUndoWins
+    : Object.keys(progress.completed || {}).length;
+  if (firstTryEl) firstTryEl.textContent = String(firstTryCount);
+  if (weeklyEl) weeklyEl.textContent = stObj.weeklyWins > 0 ? String(stObj.weeklyWins) : "-";
+  if (treasureEl) treasureEl.textContent = stObj.treasureWins > 0 ? String(stObj.treasureWins) : "-";
+  if (treeEl) treeEl.textContent = stObj.treeWins > 0 ? String(stObj.treeWins) : "-";
+  if (kiteEl) kiteEl.textContent = stObj.kiteWins > 0 ? String(stObj.kiteWins) : "-";
+  if (castleEl) castleEl.textContent = stObj.castleWins > 0 ? String(stObj.castleWins) : "-";
   const lvl = document.getElementById("acct-stat-level");
   const stars = document.getElementById("acct-stat-stars");
   const wallet = document.getElementById("acct-stat-wallet");
   const tm = document.getElementById("acct-stat-time");
-  if (lvl) lvl.textContent = String((progress.highestLevel || 0) + 1);
+  if (lvl) lvl.textContent = String(curLvl);
   if (stars) stars.textContent = String(ProgressStore.getTotalStars(progress));
   if (wallet) wallet.textContent = `${retention.coins || 0} \u2605 / ${retention.gems || 0} \uD83D\uDC8E`;
   if (tm) tm.textContent = formatDurationShort(retention.bestTimeMs || 0);
@@ -12371,6 +12877,8 @@ function openAccountModal() {
 function closeAccountModal() {
   const modal = document.getElementById("account-modal");
   if (!modal) return;
+  const editPanel = document.getElementById("zp-profile-edit-panel");
+  if (editPanel) editPanel.classList.add("is-hidden");
   modal.classList.remove("is-open");
   syncModalBodyClass();
 }
@@ -12653,13 +13161,353 @@ document.querySelectorAll("[data-shop-nav]").forEach((btn) => {
     } else if (dest === "LEVEL_SELECT") {
       openLevelSelectScreen("SHOP");
     } else if (dest === "DAILY") {
-      setView("HOME");
-      if (typeof setHomeSheet === "function") setHomeSheet("daily");
+      state.dailyBackView = "SHOP";
+      setView("DAILY");
     } else {
       setView("HOME");
     }
   });
 });
+
+/* ---------- ZUPLI REDESIGNED SCREENS: RANKS, TEAM/LEVELS, DAILY, SETTINGS, ACCOUNT ---------- */
+function zpReadPref(key, fallback = true) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    return raw === "1";
+  } catch (_e) {
+    return fallback;
+  }
+}
+function zpWritePref(key, val) {
+  try {
+    localStorage.setItem(key, val ? "1" : "0");
+  } catch (_e) {}
+}
+function syncZpSettingsToggles() {
+  const soundBtn = document.getElementById("zp-set-sound-btn");
+  const musicBtn = document.getElementById("zp-set-music-btn");
+  const hapticsBtn = document.getElementById("zp-set-haptics-btn");
+  const soundOn = !SoundFX.muted;
+  const musicOn = zpReadPref(ZP_MUSIC_KEY, true);
+  const hapticsOn = zpReadPref(ZP_HAPTICS_KEY, true);
+  if (soundBtn) {
+    soundBtn.classList.toggle("is-off", !soundOn);
+    soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  }
+  if (musicBtn) {
+    musicBtn.classList.toggle("is-off", !musicOn);
+    musicBtn.setAttribute("aria-pressed", musicOn ? "true" : "false");
+  }
+  if (hapticsBtn) {
+    hapticsBtn.classList.toggle("is-off", !hapticsOn);
+    hapticsBtn.setAttribute("aria-pressed", hapticsOn ? "true" : "false");
+  }
+}
+function openSettingsInfoModal(title, message) {
+  const modal = document.getElementById("settings-info-modal");
+  const titleEl = document.getElementById("settings-info-title");
+  const bodyEl = document.getElementById("settings-info-body");
+  if (!modal) return;
+  if (titleEl) titleEl.textContent = title || "Info";
+  if (bodyEl) bodyEl.textContent = message || "";
+  modal.classList.add("is-open");
+  syncModalBodyClass();
+}
+function closeSettingsInfoModal() {
+  const modal = document.getElementById("settings-info-modal");
+  if (!modal) return;
+  modal.classList.remove("is-open");
+  syncModalBodyClass();
+}
+function setZpTeamTab(tabName) {
+  const isLevels = tabName === "levels";
+  const tabTeam = document.getElementById("zp-tab-team");
+  const tabLevels = document.getElementById("zp-tab-levels");
+  const paneTeam = document.getElementById("zp-pane-team");
+  const paneLevels = document.getElementById("zp-pane-levels");
+  const hdrTitle = document.getElementById("levels-hdr-title");
+  if (tabTeam) {
+    tabTeam.classList.toggle("is-active", !isLevels);
+    tabTeam.setAttribute("aria-selected", !isLevels ? "true" : "false");
+  }
+  if (tabLevels) {
+    tabLevels.classList.toggle("is-active", isLevels);
+    tabLevels.setAttribute("aria-selected", isLevels ? "true" : "false");
+  }
+  if (paneTeam) paneTeam.classList.toggle("is-hidden", isLevels);
+  if (paneLevels) paneLevels.classList.toggle("is-hidden", !isLevels);
+  if (hdrTitle) hdrTitle.textContent = isLevels ? "Levels" : "My Team";
+}
+function renderZpLevelsAndTeam() {
+  const curLvl = (progress.highestLevel || 0) + 1;
+  const fill = document.getElementById("zp-team-progress-fill");
+  const label = document.getElementById("zp-team-progress-label");
+  if (fill) {
+    const pct = Math.min(100, Math.max(4, Math.round((curLvl / 21) * 100)));
+    fill.style.width = `${pct}%`;
+  }
+  if (label) {
+    label.textContent = curLvl >= 21 ? "Teams Unlocked!" : `Level ${curLvl} / 21`;
+  }
+  const grid = document.getElementById("zp-levels-grid");
+  const pageLabel = document.getElementById("zp-lvl-page-label");
+  const prevBtn = document.getElementById("zp-lvl-prev-btn");
+  if (!grid) return;
+  const page = Math.max(0, state.levelSelectPage || 0);
+  state.levelSelectPage = page;
+  const startIdx = page * LEVELS_PER_PAGE;
+  const endIdx = startIdx + LEVELS_PER_PAGE;
+  if (pageLabel) pageLabel.textContent = `Levels ${startIdx + 1} \u2013 ${endIdx}`;
+  if (prevBtn) prevBtn.disabled = page === 0;
+  const frag = document.createDocumentFragment();
+  for (let idx = startIdx; idx < endIdx; idx++) {
+    const spec = getCampaignLevelSpec(idx);
+    const record = progress.completed[String(idx)];
+    const isCompleted = Boolean(record);
+    const isUnlocked = ProgressStore.isLevelUnlocked(progress, idx);
+    const bestStars = isCompleted ? (typeof record.bestStars === "number" ? record.bestStars : 1) : 0;
+    const isCurrent = state.mode === "CAMPAIGN" && idx === state.levelIndex;
+    const tile = document.createElement("button");
+    tile.type = "button";
+    tile.className = "zp-level-tile"
+      + (isCompleted ? " is-completed" : "")
+      + (isCurrent ? " is-current" : "")
+      + (!isUnlocked ? " is-locked" : "");
+    const topRow = document.createElement("div");
+    topRow.className = "zp-level-tile-top";
+    const numEl = document.createElement("span");
+    numEl.textContent = `Lv. ${spec.levelNumber}`;
+    const starEl = document.createElement("span");
+    starEl.className = "zp-level-tile-stars";
+    starEl.textContent = isCompleted
+      ? `${"\u2605".repeat(Math.min(3, Math.max(1, bestStars)))}${"\u2606".repeat(Math.max(0, 3 - bestStars))}`
+      : isUnlocked
+        ? (isCurrent ? "\u25B6" : "")
+        : "\uD83D\uDD12";
+    topRow.appendChild(numEl);
+    topRow.appendChild(starEl);
+    const metaEl = document.createElement("span");
+    metaEl.className = "zp-level-tile-meta";
+    metaEl.textContent = isCompleted
+      ? `Best: ${record.bestMoves} moves`
+      : isUnlocked
+        ? `${spec.numColors} Colors \u00b7 ${spec.totalTubes} Tubes`
+        : `Solve Lv. ${spec.levelNumber - 1}`;
+    tile.appendChild(topRow);
+    tile.appendChild(metaEl);
+    tile.setAttribute("aria-label", `Level ${spec.levelNumber}${isCompleted ? ", completed" : isUnlocked ? ", unlocked" : ", locked"}`);
+    tile.addEventListener("click", () => {
+      if (!isUnlocked) {
+        SoundFX.click();
+        return;
+      }
+      SoundFX.click();
+      loadLevel(idx);
+      setView("PLAY");
+    });
+    frag.appendChild(tile);
+  }
+  grid.replaceChildren(frag);
+}
+function renderDailyScreen() {
+  const curLvl = (progress.highestLevel || 0) + 1;
+  const lockedEl = document.getElementById("zp-daily-locked");
+  const unlockedEl = document.getElementById("zp-daily-unlocked");
+  const fill = document.getElementById("zp-daily-progress-fill");
+  const label = document.getElementById("zp-daily-progress-label");
+  if (curLvl < 30) {
+    if (lockedEl) lockedEl.classList.remove("is-hidden");
+    if (unlockedEl) unlockedEl.classList.add("is-hidden");
+    if (fill) {
+      const pct = Math.min(100, Math.max(4, Math.round((curLvl / 30) * 100)));
+      fill.style.width = `${pct}%`;
+    }
+    if (label) label.textContent = `Level ${curLvl} / 30`;
+    return;
+  }
+  if (lockedEl) lockedEl.classList.add("is-hidden");
+  if (unlockedEl) unlockedEl.classList.remove("is-hidden");
+  const todayKey = getTodayDateKey();
+  const done = DailyStore.isCompleted(dailyProgress, todayKey);
+  const dateLabel = document.getElementById("zp-daily-date-label");
+  const startBtn = document.getElementById("zp-daily-start-btn");
+  if (dateLabel) {
+    dateLabel.textContent = done
+      ? `${formatDailyDate(todayKey, true)} \u00b7 Completed! Replay anytime.`
+      : `${formatDailyDate(todayKey, true)} \u00b7 Daily colour puzzle ready!`;
+  }
+  if (startBtn) {
+    startBtn.textContent = done ? "Replay Daily Challenge" : "Play Daily Challenge";
+  }
+}
+
+document.querySelectorAll("[data-zp-nav]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const dest = btn.getAttribute("data-zp-nav");
+    if (!dest || dest === state.view) return;
+    SoundFX.click();
+    if (dest === "SHOP") {
+      openShopScreen(state.view);
+    } else if (dest === "LEADERBOARD") {
+      openLeaderboardScreen(state.view);
+    } else if (dest === "LEVEL_SELECT") {
+      openLevelSelectScreen(state.view, "team");
+    } else if (dest === "DAILY") {
+      state.dailyBackView = state.view;
+      setView("DAILY");
+    } else {
+      setView("HOME");
+    }
+  });
+});
+
+const _zpTabTeam = document.getElementById("zp-tab-team");
+const _zpTabLevels = document.getElementById("zp-tab-levels");
+const _zpTeamPlayLevelsBtn = document.getElementById("zp-team-play-levels-btn");
+const _zpLvlPrevBtn = document.getElementById("zp-lvl-prev-btn");
+const _zpLvlNextBtn = document.getElementById("zp-lvl-next-btn");
+if (_zpTabTeam) _zpTabTeam.addEventListener("click", () => { SoundFX.click(); setZpTeamTab("team"); });
+if (_zpTabLevels) _zpTabLevels.addEventListener("click", () => { SoundFX.click(); setZpTeamTab("levels"); renderZpLevelsAndTeam(); });
+if (_zpTeamPlayLevelsBtn) _zpTeamPlayLevelsBtn.addEventListener("click", () => { SoundFX.click(); setZpTeamTab("levels"); renderZpLevelsAndTeam(); });
+if (_zpLvlPrevBtn) {
+  _zpLvlPrevBtn.addEventListener("click", () => {
+    if ((state.levelSelectPage || 0) <= 0) return;
+    SoundFX.click();
+    state.levelSelectPage = Math.max(0, (state.levelSelectPage || 0) - 1);
+    renderZpLevelsAndTeam();
+  });
+}
+if (_zpLvlNextBtn) {
+  _zpLvlNextBtn.addEventListener("click", () => {
+    SoundFX.click();
+    state.levelSelectPage = (state.levelSelectPage || 0) + 1;
+    renderZpLevelsAndTeam();
+  });
+}
+
+const _zpDailyPlayCurBtn = document.getElementById("zp-daily-play-current-btn");
+const _zpDailyStartBtn = document.getElementById("zp-daily-start-btn");
+if (_zpDailyPlayCurBtn) {
+  _zpDailyPlayCurBtn.addEventListener("click", () => {
+    SoundFX.click();
+    const targetIdx = ProgressStore.getMaxUnlockedLevelIndex(progress);
+    loadLevel(targetIdx);
+    setView("PLAY");
+  });
+}
+if (_zpDailyStartBtn) {
+  _zpDailyStartBtn.addEventListener("click", () => {
+    SoundFX.click();
+    startDailyChallenge();
+  });
+}
+
+const _zpSetSoundBtn = document.getElementById("zp-set-sound-btn");
+const _zpSetMusicBtn = document.getElementById("zp-set-music-btn");
+const _zpSetHapticsBtn = document.getElementById("zp-set-haptics-btn");
+const _zpSetOrdersBtn = document.getElementById("zp-set-orders-btn");
+const _zpSetRestoreBtn = document.getElementById("zp-set-restore-btn");
+const _zpSetSupportBtn = document.getElementById("zp-set-support-btn");
+const _zpSetAchBtn = document.getElementById("zp-set-ach-btn");
+const _zpSetTermsBtn = document.getElementById("zp-set-terms-btn");
+const _zpSetPrivacyBtn = document.getElementById("zp-set-privacy-btn");
+const _zpInfoCloseBtn = document.getElementById("settings-info-close-btn");
+const _zpInfoOkBtn = document.getElementById("settings-info-ok-btn");
+const _zpInfoModal = document.getElementById("settings-info-modal");
+
+if (_zpSetSoundBtn) _zpSetSoundBtn.addEventListener("click", () => { toggleMute(); });
+if (_zpSetMusicBtn) {
+  _zpSetMusicBtn.addEventListener("click", () => {
+    const next = !zpReadPref(ZP_MUSIC_KEY, true);
+    zpWritePref(ZP_MUSIC_KEY, next);
+    SoundFX.click();
+    syncZpSettingsToggles();
+  });
+}
+if (_zpSetHapticsBtn) {
+  _zpSetHapticsBtn.addEventListener("click", () => {
+    const next = !zpReadPref(ZP_HAPTICS_KEY, true);
+    zpWritePref(ZP_HAPTICS_KEY, next);
+    SoundFX.click();
+    if (next && typeof navigator.vibrate === "function") {
+      try { navigator.vibrate(18); } catch (_e) {}
+    }
+    syncZpSettingsToggles();
+  });
+}
+if (_zpSetOrdersBtn) {
+  _zpSetOrdersBtn.addEventListener("click", () => {
+    SoundFX.click();
+    const adStatus = retention.adsRemoved ? "Active (Ads Removed)" : "Not purchased";
+    openSettingsInfoModal(
+      "Orders",
+      `Coins Balance: ${retention.coins || 0}\nGems Balance: ${retention.gems || 0}\nRemove Ads: ${adStatus}\n\nAll in-app shop bundles and coin packs are saved automatically to your device profile.`
+    );
+  });
+}
+if (_zpSetRestoreBtn) {
+  _zpSetRestoreBtn.addEventListener("click", () => {
+    SoundFX.click();
+    if (typeof scheduleCloudSync === "function") scheduleCloudSync(true);
+    openSettingsInfoModal(
+      "Restore",
+      "Your local progress, coins, unlocked themes, and Remove Ads status have been refreshed and synced."
+    );
+  });
+}
+if (_zpSetSupportBtn) {
+  _zpSetSupportBtn.addEventListener("click", () => {
+    SoundFX.click();
+    openSettingsInfoModal(
+      "Support",
+      "Zupli Colour Puzzle \u00b7 BDA GAMES\n\nNeed help with your progress, daily boosters, or leaderboards? Keep your player ID handy from the Profile screen and reach out to BDA GAMES support anytime."
+    );
+  });
+}
+if (_zpSetAchBtn) {
+  _zpSetAchBtn.addEventListener("click", () => {
+    SoundFX.click();
+    state.achievementsBackView = "SETTINGS";
+    setView("ACHIEVEMENTS");
+  });
+}
+if (_zpSetTermsBtn) {
+  _zpSetTermsBtn.addEventListener("click", () => {
+    SoundFX.click();
+    openSettingsInfoModal(
+      "Terms of Service",
+      "Zupli Colour Puzzle is provided for personal entertainment. Virtual coins, boosters, and themes have no real-world cash value and cannot be transferred between accounts."
+    );
+  });
+}
+if (_zpSetPrivacyBtn) {
+  _zpSetPrivacyBtn.addEventListener("click", () => {
+    SoundFX.click();
+    openSettingsInfoModal(
+      "Privacy Policy",
+      "Game progress, settings, and daily booster counts are stored locally on your device. Optional Google sign-in syncs your nickname, avatar, and high scores so you can appear on the global leaderboard."
+    );
+  });
+}
+if (_zpInfoCloseBtn) _zpInfoCloseBtn.addEventListener("click", () => { SoundFX.click(); closeSettingsInfoModal(); });
+if (_zpInfoOkBtn) _zpInfoOkBtn.addEventListener("click", () => { SoundFX.click(); closeSettingsInfoModal(); });
+if (_zpInfoModal) {
+  _zpInfoModal.addEventListener("click", (ev) => {
+    if (ev.target === _zpInfoModal) closeSettingsInfoModal();
+  });
+}
+
+const _zpProfileEditBtn = document.getElementById("zp-profile-edit-btn");
+if (_zpProfileEditBtn) {
+  _zpProfileEditBtn.addEventListener("click", () => {
+    SoundFX.click();
+    const panel = document.getElementById("zp-profile-edit-panel");
+    if (panel) panel.classList.toggle("is-hidden");
+  });
+}
+
+syncZpSettingsToggles();
 /* ---------- WIRE COMMERCIAL UI CONTROLS ---------- */
 const _dockShopBtn = document.getElementById("dock-shop-btn");
 const _dockRanksBtn = document.getElementById("dock-ranks-btn");
@@ -13081,10 +13929,12 @@ ensureWeeklyState();
 applyCosmetics();
 updateAccountSummaryUI();
 (function initPWAInstallAndOffline() {
-  const installBtn = document.getElementById("home-install-btn");
+  const INSTALLED_STORAGE_KEY = "zupli_pwa_installed_device_v1";
+  const SESSION_PROMPTED_KEY = "zupli_pwa_prompted_session_v1";
   const modal = document.getElementById("install-guide-modal");
   const closeBtn = document.getElementById("install-guide-close-btn");
-  const doneBtn = document.getElementById("install-guide-done-btn");
+  const laterBtn = document.getElementById("install-guide-later-btn");
+  const installedBtn = document.getElementById("install-guide-installed-btn");
   const tabAndroid = document.getElementById("pwa-tab-android");
   const tabIos = document.getElementById("pwa-tab-ios");
   const panelAndroid = document.getElementById("pwa-panel-android");
@@ -13100,12 +13950,35 @@ updateAccountSummaryUI();
     (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
     navigator.standalone === true;
 
-  let isInstalled = checkStandalone();
+  function readInstalledFlag() {
+    try {
+      return window.localStorage.getItem(INSTALLED_STORAGE_KEY) === "1";
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function markInstalledOnDevice() {
+    isInstalled = true;
+    deferredPrompt = null;
+    try {
+      window.localStorage.setItem(INSTALLED_STORAGE_KEY, "1");
+    } catch (_err) {}
+    syncInstallVisibility();
+  }
+
+  let isInstalled = checkStandalone() || readInstalledFlag();
+  if (checkStandalone()) {
+    markInstalledOnDevice();
+  }
+
+  function hasPassedLevelTwo() {
+    const completed = (progress && progress.completed) || {};
+    const keys = Object.keys(completed);
+    return Boolean(completed["1"] || keys.length >= 2 || (progress && (progress.highestLevel || 0) >= 2));
+  }
 
   function syncInstallVisibility() {
-    if (installBtn) {
-      installBtn.classList.toggle("is-hidden", isInstalled);
-    }
     if (nativeBtn) {
       nativeBtn.classList.toggle("is-hidden", !deferredPrompt || isInstalled);
     }
@@ -13126,7 +13999,7 @@ updateAccountSummaryUI();
   }
 
   function openInstallModal() {
-    if (!modal) return;
+    if (!modal || isInstalled) return;
     if (statusNote) {
       statusNote.textContent = "";
       statusNote.classList.add("is-hidden");
@@ -13143,22 +14016,43 @@ updateAccountSummaryUI();
     syncModalBodyClass();
   }
 
+  function maybePromptInstall(reason) {
+    if (isInstalled || checkStandalone() || readInstalledFlag()) return;
+    if (!hasPassedLevelTwo()) return;
+    if (isAnyModalOpen()) return;
+    // Prevent repeated nagging inside the same browser session on returning home loads
+    if (reason === "RETURNING") {
+      try {
+        if (window.sessionStorage.getItem(SESSION_PROMPTED_KEY) === "1") return;
+        window.sessionStorage.setItem(SESSION_PROMPTED_KEY, "1");
+      } catch (_err) {}
+    } else if (reason === "LEVEL_COMPLETE") {
+      // Only popup once per session after beating Level 2+ (and if they beat Level 2 for the first time)
+      try {
+        if (window.sessionStorage.getItem(SESSION_PROMPTED_KEY) === "1") return;
+        window.sessionStorage.setItem(SESSION_PROMPTED_KEY, "1");
+      } catch (_err) {}
+    }
+    openInstallModal();
+  }
+  window.__zupliMaybePromptInstall = maybePromptInstall;
+
   async function triggerNativeInstall() {
     if (!deferredPrompt) return;
     try {
       await deferredPrompt.prompt();
       const choice = await deferredPrompt.userChoice;
       if (choice && choice.outcome === "accepted") {
-        isInstalled = true;
-        deferredPrompt = null;
+        markInstalledOnDevice();
         if (statusNote) {
           statusNote.textContent = "Zupli Colour Puzzle is installed on your device.";
           statusNote.classList.remove("is-hidden");
         }
+        window.setTimeout(closeInstallModal, 900);
       } else {
         deferredPrompt = null;
+        syncInstallVisibility();
       }
-      syncInstallVisibility();
     } catch (_err) {
       deferredPrompt = null;
       syncInstallVisibility();
@@ -13172,27 +14066,23 @@ updateAccountSummaryUI();
   });
 
   window.addEventListener("appinstalled", () => {
-    isInstalled = true;
-    deferredPrompt = null;
-    syncInstallVisibility();
+    markInstalledOnDevice();
     if (statusNote) {
       statusNote.textContent = "Installed! You can now launch Zupli from your home screen.";
       statusNote.classList.remove("is-hidden");
     }
+    window.setTimeout(closeInstallModal, 900);
   });
 
-  if (installBtn) {
-    installBtn.addEventListener("click", () => {
-      if (deferredPrompt && !isIOS) {
-        triggerNativeInstall();
-      } else {
-        openInstallModal();
-      }
-    });
-  }
   if (nativeBtn) nativeBtn.addEventListener("click", triggerNativeInstall);
   if (closeBtn) closeBtn.addEventListener("click", closeInstallModal);
-  if (doneBtn) doneBtn.addEventListener("click", closeInstallModal);
+  if (laterBtn) laterBtn.addEventListener("click", closeInstallModal);
+  if (installedBtn) {
+    installedBtn.addEventListener("click", () => {
+      markInstalledOnDevice();
+      closeInstallModal();
+    });
+  }
   if (tabAndroid) tabAndroid.addEventListener("click", () => setPlatformTab("android"));
   if (tabIos) tabIos.addEventListener("click", () => setPlatformTab("ios"));
   if (modal) {
