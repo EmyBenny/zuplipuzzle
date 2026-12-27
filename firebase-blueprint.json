@@ -1,0 +1,277 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private owner-only Water Sort Puzzle cloud save and progression state.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player chosen display nickname.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "avatarId": {
+          "type": "string",
+          "description": "Selected avatar preset key.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "highestLevel": {
+          "type": "integer",
+          "description": "Highest unlocked campaign level."
+        },
+        "completedCount": {
+          "type": "integer",
+          "description": "Total completed unique campaign levels."
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Total campaign stars earned."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Coin balance (★)."
+        },
+        "gems": {
+          "type": "integer",
+          "description": "Premium gem balance (💎)."
+        },
+        "hints": {
+          "type": "integer",
+          "description": "Owned Hint booster charges."
+        },
+        "undos": {
+          "type": "integer",
+          "description": "Owned Undo booster charges."
+        },
+        "shuffles": {
+          "type": "integer",
+          "description": "Owned Shuffle booster charges."
+        },
+        "extraTubes": {
+          "type": "integer",
+          "description": "Owned Extra Tube booster charges."
+        },
+        "equippedTheme": {
+          "type": "string",
+          "description": "Equipped liquid color theme key.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_-]+$"
+        },
+        "equippedTube": {
+          "type": "string",
+          "description": "Equipped bottle design key.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_-]+$"
+        },
+        "equippedBackground": {
+          "type": "string",
+          "description": "Equipped stage background key.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9_-]+$"
+        },
+        "ownedThemes": {
+          "type": "array",
+          "description": "Unlocked theme keys (bounded <= 30)."
+        },
+        "ownedTubes": {
+          "type": "array",
+          "description": "Unlocked tube design keys (bounded <= 20)."
+        },
+        "ownedBackgrounds": {
+          "type": "array",
+          "description": "Unlocked stage background keys (bounded <= 20)."
+        },
+        "unlockedAchievements": {
+          "type": "array",
+          "description": "Unlocked achievement IDs (bounded <= 60)."
+        },
+        "loginStreak": {
+          "type": "integer",
+          "description": "Consecutive daily login streak."
+        },
+        "lastLoginClaimDate": {
+          "type": "string",
+          "description": "Last daily reward claim date key (YYYY-MM-DD).",
+          "maxLength": 16,
+          "pattern": "^[0-9-]{0,16}$"
+        },
+        "dailyAdDateKey": {
+          "type": "string",
+          "description": "Date key for rewarded ad daily cap.",
+          "maxLength": 16,
+          "pattern": "^[0-9-]{0,16}$"
+        },
+        "dailyAdCount": {
+          "type": "integer",
+          "description": "Rewarded ads watched today."
+        },
+        "bestTimeMs": {
+          "type": "integer",
+          "description": "Fastest completed level duration in milliseconds (0 if none)."
+        },
+        "dailyDateKey": {
+          "type": "string",
+          "description": "Date key for latest daily score.",
+          "maxLength": 16,
+          "pattern": "^[0-9-]{0,16}$"
+        },
+        "dailyScore": {
+          "type": "integer",
+          "description": "Score for dailyDateKey."
+        },
+        "dailyCompletedCount": {
+          "type": "integer",
+          "description": "Total daily challenges completed."
+        },
+        "totalWins": {
+          "type": "integer",
+          "description": "Total level wins."
+        },
+        "totalPours": {
+          "type": "integer",
+          "description": "Total liquid pours performed."
+        },
+        "levelStarsJson": {
+          "type": "string",
+          "description": "Compact JSON map of level numbers to star counts.",
+          "maxLength": 32000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last save."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "avatarId",
+        "highestLevel",
+        "completedCount",
+        "totalStars",
+        "coins",
+        "gems",
+        "hints",
+        "undos",
+        "shuffles",
+        "extraTubes",
+        "equippedTheme",
+        "equippedTube",
+        "equippedBackground",
+        "ownedThemes",
+        "ownedTubes",
+        "ownedBackgrounds",
+        "unlockedAchievements",
+        "loginStreak",
+        "lastLoginClaimDate",
+        "dailyAdDateKey",
+        "dailyAdCount",
+        "bestTimeMs",
+        "dailyDateKey",
+        "dailyScore",
+        "dailyCompletedCount",
+        "totalWins",
+        "totalPours",
+        "levelStarsJson",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII global leaderboard ranking record.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Public player nickname.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "avatarId": {
+          "type": "string",
+          "description": "Avatar preset key.",
+          "minLength": 1,
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "highestLevel": {
+          "type": "integer",
+          "description": "Highest unlocked campaign level."
+        },
+        "completedCount": {
+          "type": "integer",
+          "description": "Total completed campaign levels."
+        },
+        "totalStars": {
+          "type": "integer",
+          "description": "Total campaign stars."
+        },
+        "bestTimeMs": {
+          "type": "integer",
+          "description": "Fastest completed level duration in milliseconds (0 if unset)."
+        },
+        "dailyDateKey": {
+          "type": "string",
+          "description": "Date key for daily score (YYYY-MM-DD).",
+          "maxLength": 16,
+          "pattern": "^[0-9-]{0,16}$"
+        },
+        "dailyScore": {
+          "type": "integer",
+          "description": "Best daily score for dailyDateKey."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last ranking update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "avatarId",
+        "highestLevel",
+        "completedCount",
+        "totalStars",
+        "bestTimeMs",
+        "dailyDateKey",
+        "dailyScore",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserAccount"
+      },
+      "description": "Owner-only private player profile, cosmetics, wallet, and cloud save."
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Public non-PII global leaderboard entries keyed by user ID."
+    }
+  }
+}
