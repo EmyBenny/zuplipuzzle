@@ -1,0 +1,5 @@
+# Google AdSense ads.txt for Zupli Colour Puzzle
+# Replace the commented example below with the exact line provided in your Google AdSense dashboard,
+# then redeploy to Vercel so it is live at https://yourdomain.com/ads.txt
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

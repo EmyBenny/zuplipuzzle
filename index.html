@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Zupli Colour Puzzle</title>
   <meta name="description" content="Zupli Colour Puzzle by BDA GAMES — Pour. Play. Repeat. A colourful, relaxing, playful, and addictive casual puzzle game with smooth liquid pours." />
   <meta property="og:title" content="Zupli Colour Puzzle" />
@@ -15,6 +15,12 @@
   <meta name="apple-mobile-web-app-title" content="Zupli" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MH24CVQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <style>
 /* 1. DESIGN TOKENS & BASE RESET */
 :root { --bg-primary: #1a4ea8; --bg-body: radial-gradient(ellipse 92% 58% at 50% -8%, rgba(125, 211, 252, 0.56) 0%, rgba(56, 152, 255, 0.24) 44%, transparent 72%), radial-gradient(ellipse 68% 42% at 86% 26%, rgba(244, 174, 240, 0.26) 0%, transparent 62%), radial-gradient(ellipse 62% 38% at 14% 28%, rgba(254, 240, 138, 0.16) 0%, transparent 60%), linear-gradient(180deg, #2b82ec 0%, #1d5bc4 42%, #362778 78%, #211552 100%); --bg-surface: rgba(16, 48, 122, 0.80); --bg-surface-solid: #133b96; --bg-elevated: rgba(24, 66, 152, 0.88); --bg-glass-card: linear-gradient(180deg, rgba(165, 224, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 36%, rgba(8, 22, 68, 0.20) 100%); --card-highlight-top: inset 0 2px 0 rgba(208, 238, 255, 0.44), inset 0 -2px 0 rgba(8, 20, 62, 0.34); --card-shadow: 0 18px 42px -12px rgba(8, 16, 48, 0.58), 0 6px 16px -4px rgba(8, 16, 48, 0.36); --card-shadow-hover: 0 24px 48px -12px rgba(8, 16, 48, 0.68), 0 8px 22px -4px rgba(14, 34, 92, 0.46); --border-subtle: rgba(147, 212, 255, 0.30); --border-strong: rgba(253, 224, 71, 0.58); --text-primary: #f8fbff; --text-secondary: #dbeafe; --text-muted: #b6d3fc; --accent: #fde047; --accent-hover: #fef08a; --accent-ink: #3b1e00; --accent-soft-bg: rgba(253, 224, 71, 0.16); --accent-soft-border: rgba(253, 224, 71, 0.68); --accent-card-bg: rgba(92, 184, 255, 0.16); --accent-glow: rgba(250, 204, 21, 0.38); --accent-ring: rgba(253, 224, 71, 0.52); --success: #22c55e; --success-soft: #86efac; --danger: #fb7185; --modal-backdrop: rgba(12, 20, 56, 0.68); --tube-glass-bg: linear-gradient(90deg, rgba(224, 242, 255, 0.28) 0%, rgba(255, 255, 255, 0.09) 24%, rgba(255, 255, 255, 0.03) 56%, rgba(196, 232, 255, 0.10) 84%, rgba(224, 242, 255, 0.24) 100%); --tube-glass-border: rgba(235, 248, 255, 0.56); --tube-glass-border-hover: rgba(254, 240, 138, 0.86); --tube-rim-border: rgba(255, 255, 255, 0.72); --tube-rim-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(186, 230, 253, 0.18) 100%); --tube-glare-left: linear-gradient(180deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.20) 45%, rgba(255, 255, 255, 0.06) 76%, rgba(255, 255, 255, 0.36) 100%); --tube-glare-right: linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 70%, rgba(255, 255, 255, 0.28) 100%); --tube-shadow: inset 0 -10px 18px rgba(10, 18, 56, 0.36), inset 4px 0 12px rgba(255, 255, 255, 0.20), inset -4px 0 10px rgba(165, 224, 255, 0.14), 0 18px 34px -8px rgba(12, 16, 52, 0.54); --tube-width: 60px; --tube-height: 196px; --tube-radius: 30px; --layer-height: 40px; --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1); --ease-spring: cubic-bezier(0.34, 1.42, 0.64, 1); --font-sans: "Plus Jakarta Sans", "Outfit", "Avenir Next", "SF Pro Display", "Segoe UI", system-ui, -apple-system, sans-serif; }
@@ -2136,9 +2142,31 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
     padding: 26px 16px;
   }
 }
+/* Smooth repaint performance on iOS Safari & Android touch browsers */
+@media (hover: none), (pointer: coarse) {
+  body { background-attachment: scroll; }
+}
+/* Responsive Landscape Support for Phones & Short Desktop Windows */
+@media (orientation: landscape) and (max-height: 580px) {
+  .board-header { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 4px; }
+  .board-play-center { padding: 4px 0; gap: 6px; }
+  .tubes-grid { gap: 28px 14px; padding-top: 22px; max-width: 96vw; }
+  .booster-dock { padding: 2px 8px max(6px, env(safe-area-inset-bottom)); gap: 10px; }
+  .booster-btn { transform: scale(0.88); }
+  .board-feedback-slot { min-height: 18px; }
+  .home-stage { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  .home-mascot-wrap, .home-mascot-btn { max-height: 136px; }
+  .win-celebration-stage { min-height: auto; max-height: 94dvh; overflow-y: auto; padding: 10px 12px max(14px, env(safe-area-inset-bottom)); gap: 6px; }
+  .win-coin-showcase { height: 148px; min-height: 136px; width: 190px; }
+  .win-trophy-wrap { width: 122px; height: 122px; }
+  .win-hero-svg { width: min(240px, 52vw); }
+  .zp-shop-body, .zp-screen-body { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
+  .modal-card { max-height: 92dvh; overflow-y: auto; }
+}
 </style>
 </head>
 <body>
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5MH24CVQ" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- Lightweight GPU-only ambient aquatic background motes -->
   <div class="ambient-bg" aria-hidden="true">
     <span class="ambient-orb ambient-orb--1"></span>
@@ -2541,30 +2569,30 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
                 <button id="home-mascot-btn" class="home-mascot-btn" type="button" aria-label="Tap character to play animation">
                   <div class="home-mascot-character is-active" data-char="pip">
                     <div class="zp-mascot-portrait">
-                      <img src="/src/assets/images/zupli_avatar_pip_1798403057956.jpg" alt="Pip, the sapphire colour-drop wizard" referrerpolicy="no-referrer" />
+                      <img src="/src/assets/images/zupli_avatar_pip_1798403057956.jpg" alt="Pip, the sapphire colour-drop wizard" decoding="async" referrerpolicy="no-referrer" />
                     </div>
                   </div>
                   <div class="home-mascot-character" data-char="kiko">
                     <div class="zp-mascot-portrait">
-                      <img src="/src/assets/images/zupli_avatar_kiko_1798403057717.jpg" alt="Kiko, the owl scholar alchemist" referrerpolicy="no-referrer" />
+                      <img src="/src/assets/images/zupli_avatar_kiko_1798403057717.jpg" alt="Kiko, the owl scholar alchemist" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
                     </div>
                   </div>
                   <div class="home-mascot-character" data-char="lumi">
                     <div class="zp-mascot-portrait">
-                      <img src="/src/assets/images/zupli_avatar_lumi_1798403058464.jpg" alt="Lumi, the playful aqua fox" referrerpolicy="no-referrer" />
+                      <img src="/src/assets/images/zupli_avatar_lumi_1798403058464.jpg" alt="Lumi, the playful aqua fox" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
                     </div>
                   </div>
                 </button>
               </div>
               <div class="home-avatar-picker" role="group" aria-label="Choose home character">
                 <button class="home-avatar-choice is-selected" type="button" data-home-avatar="pip" aria-label="Pip character" aria-pressed="true" title="Pip">
-                  <img src="/src/assets/images/zupli_avatar_pip_1798403057956.jpg" alt="Pip" referrerpolicy="no-referrer" />
+                  <img src="/src/assets/images/zupli_avatar_pip_1798403057956.jpg" alt="Pip" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
                 </button>
                 <button class="home-avatar-choice" type="button" data-home-avatar="kiko" aria-label="Kiko character" aria-pressed="false" title="Kiko">
-                  <img src="/src/assets/images/zupli_avatar_kiko_1798403057717.jpg" alt="Kiko" referrerpolicy="no-referrer" />
+                  <img src="/src/assets/images/zupli_avatar_kiko_1798403057717.jpg" alt="Kiko" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
                 </button>
                 <button class="home-avatar-choice" type="button" data-home-avatar="lumi" aria-label="Lumi character" aria-pressed="false" title="Lumi">
-                  <img src="/src/assets/images/zupli_avatar_lumi_1798403058464.jpg" alt="Lumi" referrerpolicy="no-referrer" />
+                  <img src="/src/assets/images/zupli_avatar_lumi_1798403058464.jpg" alt="Lumi" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
                 </button>
               </div>
             </div>
@@ -2886,7 +2914,7 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
           <div id="zp-pane-team" class="zp-view-pane">
             <div id="zp-team-locked" class="zp-lock-stage">
               <p class="zp-lock-headline">Reach <strong>Level 10</strong> to unlock teams &amp; all features!</p>
-              <img class="zp-lock-art-img" src="/src/assets/images/zupli_team_archway_1798403057526.jpg" alt="Locked purple and gold team doors wrapped in chains" referrerpolicy="no-referrer" />
+              <img class="zp-lock-art-img" src="/src/assets/images/zupli_team_archway_1798403057526.jpg" alt="Locked purple and gold team doors wrapped in chains" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
               <div class="zp-lock-progress">
                 <div class="zp-lock-progress-track"><div id="zp-team-progress-fill" class="zp-lock-progress-fill" style="width:10%;"></div></div>
                 <span id="zp-team-progress-label" class="zp-lock-progress-label">Level 1 / 10</span>
@@ -3224,7 +3252,7 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
         </header>
         <div class="zp-screen-body zp-screen-body--centered">
           <div id="zp-ranks-locked" class="zp-lock-stage">
-            <img class="zp-lock-art-img" src="/src/assets/images/zupli_ranks_dragon_1798403055999.jpg" alt="Zupli dragon champion lifting golden star trophy with elephant buddy" referrerpolicy="no-referrer" />
+            <img class="zp-lock-art-img" src="/src/assets/images/zupli_ranks_dragon_1798403055999.jpg" alt="Zupli dragon champion lifting golden star trophy with elephant buddy" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
             <div class="zp-lock-badge-row">
               <svg class="zp-lock-padlock" viewBox="0 0 44 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M11 21 V13 C11 7 15.8 3 22 3 C28.2 3 33 7 33 13 V21" fill="none" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
@@ -3387,6 +3415,8 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
             src="/assets/aistudio/WhatsApp_Image_2026-12-21_at_12.50.48_PM_2d4de86c.jpeg"
             alt=""
             class="win-mascot-img"
+            loading="lazy"
+            decoding="async"
             draggable="false"
           />
         </div>
@@ -3799,7 +3829,7 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
         <span class="settings-header-spacer" aria-hidden="true"></span>
       </div>
       <div class="pwa-hero-row">
-        <img class="pwa-hero-icon" src="/pwa-192x192.png" alt="Zupli Colour Puzzle app icon" width="54" height="54" />
+        <img class="pwa-hero-icon" src="/pwa-192x192.png" alt="Zupli Colour Puzzle app icon" width="54" height="54" loading="lazy" decoding="async" />
         <div class="pwa-hero-meta">
           <span class="pwa-hero-name">Zupli Colour Puzzle</span>
           <span class="pwa-hero-desc">Play full-screen, offline, and launch right from your home screen.</span>
@@ -3864,7 +3894,7 @@ const MAX_UNDO_HISTORY = 100; // Supports undoing at least 20+ moves cleanly
 const MAX_FREE_HINTS = 2;
 const DAILY_FREE_BOOSTER_LIMIT = 2;
 const DAILY_BOOSTERS_STORAGE_KEY = "zupli_daily_boosters_v1";
-const SPLASH_DURATION_MS = 2200;
+const SPLASH_DURATION_MS = 1350;
 const STORAGE_KEY = "water_sort_progress_v1";
 const DAILY_STORAGE_KEY = "water_sort_daily_v1";
 const ADAPTIVE_STORAGE_KEY = "water_sort_adaptive_v1";
@@ -8929,6 +8959,13 @@ function triggerChallengeFail(reason) {
   state.activeHint = null;
   hideComboToast();
   SoundFX.fail();
+  if (window.ZupliAnalytics) {
+    window.ZupliAnalytics.track("level_fail", {
+      mode: state.mode,
+      reason: String(reason || "UNKNOWN"),
+      moves: state.moves || 0
+    });
+  }
   let sealedCount = 0;
   let totalColoredTubes = 0;
   for (let i = 0; i < state.tubes.length; i++) {
@@ -9034,6 +9071,13 @@ function loadLevel(index) {
   setStatus("Tap a tube to select its top color, then tap a matching or empty tube to pour.");
   render();
   triggerBoardTransition();
+  if (window.ZupliAnalytics) {
+    window.ZupliAnalytics.track("level_start", {
+      mode: "CAMPAIGN",
+      level: safeIndex + 1,
+      difficulty: state.currentDifficulty || "Medium"
+    });
+  }
 }
 function startEndlessRound(roundNumber, customColorCount) {
   const round = Math.max(1, roundNumber);
@@ -9563,6 +9607,12 @@ function finishPourCommit(toIndex, destWasEmpty = true) {
     }
     SoundFX.tubeComplete(completedCount);
     Haptics.tubeSeal();
+    if (window.ZupliAnalytics) {
+      window.ZupliAnalytics.track("tube_sealed", {
+        mode: state.mode,
+        completed_count: completedCount
+      });
+    }
     const destRec = state.tubeSlots[toIndex];
     if (destRec) {
       const rect = destRec.btn.getBoundingClientRect();
@@ -9887,6 +9937,12 @@ function requestHint() {
 function restartLevel() {
   if (state.view !== "PLAY" || state.isBusy) return;
   SoundFX.click();
+  if (window.ZupliAnalytics) {
+    window.ZupliAnalytics.track("level_restart", {
+      mode: state.mode,
+      level: (state.levelIndex || 0) + 1
+    });
+  }
   if (state.mode === "DAILY") {
     resetPlayState(state.dailyInitialTubes);
     setStatus(`Restarted Daily Challenge (${formatDailyDate(state.dailyDateKey, true)}).`);
@@ -9951,6 +10007,16 @@ function onLevelComplete() {
     stars: state.lastEarnedStars || 1,
     perfect: (state.undosUsed || 0) === 0 && (state.hintsUsedThisRound || 0) === 0
   });
+  if (window.ZupliAnalytics) {
+    window.ZupliAnalytics.track("level_complete", {
+      mode: state.mode,
+      level: victoryLevelNum,
+      stars: state.lastEarnedStars || 1,
+      moves: state.moves || 0,
+      undos: state.undosUsed || 0,
+      hints: state.hintsUsedThisRound || 0
+    });
+  }
   Haptics.win();
   dom.gameView.classList.add("is-won");
   ParticlesFX.startConfetti();
@@ -13347,6 +13413,12 @@ function fulfillRewardedAd() {
   }
   closeRewardedAdModal();
   SoundFX.rewardClaim();
+  if (window.ZupliAnalytics) {
+    window.ZupliAnalytics.track("ad_completed", {
+      placement: String(ctx),
+      amount: ctx === "booster" ? boosterAmount : 1
+    });
+  }
   if (ctx === "booster" && boosterKey && DAILY_BOOSTER_LABELS[boosterKey]) {
     const meta = DAILY_BOOSTER_LABELS[boosterKey];
     DailyBoosterStore.add(boosterKey, boosterAmount);
@@ -14910,6 +14982,7 @@ updateAccountSummaryUI();
 startSplashSequence();
 })();
 </script>
+<script type="module" src="/src/analytics.ts"></script>
 <script type="module" src="/src/firebase-cloud.ts"></script>
 <script type="module" src="/src/ads-manager.ts"></script>
 <script type="module" src="/src/pwa.ts"></script>
