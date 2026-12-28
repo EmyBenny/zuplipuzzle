@@ -3840,7 +3840,8 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
 /* =======================================================================
    1. CONFIGURATION, THEMES & LIQUID PALETTES
    ======================================================================= */
-const TUBE_CAPACITY = 4;
+const TUBE_CAPACITY = 5;
+const TUBE_UNIT_H = 308 / TUBE_CAPACITY;
 const MAX_UNDO_HISTORY = 100; // Supports undoing at least 20+ moves cleanly
 const MAX_FREE_HINTS = 2;
 const DAILY_FREE_BOOSTER_LIMIT = 2;
@@ -4745,8 +4746,8 @@ const LEVELS = [
     colors: 2,
     difficulty: "Easy",
     tubes: [
-      ["blue", "blue", "red", "red"],
-      ["red", "red", "blue", "blue"],
+      ["blue", "blue", "blue", "red", "red"],
+      ["red", "red", "red", "blue", "blue"],
       []
     ]
   },
@@ -4755,9 +4756,9 @@ const LEVELS = [
     colors: 3,
     difficulty: "Easy",
     tubes: [
-      ["red", "red", "blue", "blue"],
-      ["blue", "blue", "yellow", "yellow"],
-      ["yellow", "yellow", "red", "red"],
+      ["red", "red", "red", "blue", "blue"],
+      ["blue", "blue", "blue", "yellow", "yellow"],
+      ["yellow", "yellow", "yellow", "red", "red"],
       [],
       []
     ]
@@ -4767,9 +4768,9 @@ const LEVELS = [
     colors: 3,
     difficulty: "Easy",
     tubes: [
-      ["yellow", "red", "red", "blue"],
-      ["blue", "yellow", "blue", "red"],
-      ["red", "blue", "yellow", "yellow"],
+      ["yellow", "yellow", "red", "red", "blue"],
+      ["blue", "blue", "yellow", "blue", "red"],
+      ["red", "red", "blue", "yellow", "yellow"],
       [],
       []
     ]
@@ -4779,9 +4780,9 @@ const LEVELS = [
     colors: 3,
     difficulty: "Easy",
     tubes: [
-      ["red", "blue", "yellow", "red"],
-      ["blue", "yellow", "red", "blue"],
-      ["yellow", "red", "blue", "yellow"],
+      ["red", "red", "blue", "yellow", "red"],
+      ["blue", "blue", "yellow", "red", "blue"],
+      ["yellow", "yellow", "red", "blue", "yellow"],
       [],
       []
     ]
@@ -4791,10 +4792,10 @@ const LEVELS = [
     colors: 4,
     difficulty: "Easy",
     tubes: [
-      ["red", "red", "blue", "blue"],
-      ["green", "green", "yellow", "yellow"],
-      ["blue", "blue", "red", "red"],
-      ["yellow", "yellow", "green", "green"],
+      ["red", "red", "red", "blue", "blue"],
+      ["green", "green", "green", "yellow", "yellow"],
+      ["blue", "blue", "blue", "red", "red"],
+      ["yellow", "yellow", "yellow", "green", "green"],
       [],
       []
     ]
@@ -5456,6 +5457,10 @@ const SoundFX = {
   ctx: null,
   muted: AudioStore.loadMuted(),
   noiseBuffer: null,
+  _victoryNodes: [],
+  _victoryBus: null,
+  _victoryStopTimer: null,
+  _isVictoryPlaying: false,
   ensureContext() {
     if (this.muted) return null;
     if (!this.ctx) {
@@ -5471,6 +5476,9 @@ const SoundFX = {
   },
   setMuted(isMuted) {
     this.muted = Boolean(isMuted);
+    if (this.muted) {
+      this.stopVictorySong();
+    }
     AudioStore.saveMuted(this.muted);
   },
   getNoiseBuffer(ctx) {
@@ -5565,10 +5573,28 @@ const SoundFX = {
     this.playTone(175, 0.09, "sawtooth", 0.042, 0, 125);
     this.playTone(145, 0.10, "sawtooth", 0.035, 0.07, 110);
   },
-  tubeComplete() {
-    this.playTone(587.33, 0.14, "sine", 0.065, 0);
-    this.playTone(880, 0.22, "sine", 0.075, 0.07);
-    this.playTone(1174.66, 0.26, "sine", 0.045, 0.14);
+  tubeComplete(completedIndex = 0) {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    // Gentle ascending pitch lift as more bottles on the board get filled (capped cleanly)
+    const step = Math.max(0, Math.min(6, Math.floor(completedIndex) || 0));
+    const semitoneLift = [0, 0, 2, 4, 5, 7, 9][step] || 0;
+    const ratio = Math.pow(2, semitoneLift / 12);
+    // 1. Tactile cork / crystal-cover seal pop
+    this.playTone(340 * ratio, 0.055, "sine", 0.075, 0, 720 * ratio);
+    this.playNoiseStream(0.06, 2200 * ratio, 0.022, 0);
+    // 2. Sparkling rising harp-bell major-9th victory arpeggio
+    const chord = [587.33, 739.99, 880.0, 1174.66, 1318.51]; // D5 F#5 A5 D6 E6
+    chord.forEach((baseFreq, i) => {
+      const f = baseFreq * ratio;
+      const delay = 0.045 + i * 0.052;
+      this.playTone(f, 0.28 + i * 0.045, i < 3 ? "triangle" : "sine", 0.072 - i * 0.006, delay);
+      // Shimmering crystal harmonic overtone
+      this.playTone(f * 2, 0.19, "sine", 0.022, delay + 0.012);
+    });
+    // 3. Soft resonant triumph sparkle ring on top
+    this.playTone(1760 * ratio, 0.42, "sine", 0.024, 0.28);
+    this.playNoiseStream(0.16, 4800, 0.012, 0.24);
   },
   combo(comboCount) {
     const base = comboCount >= 4 ? 783.99 : comboCount === 3 ? 659.25 : 587.33;
@@ -5577,20 +5603,312 @@ const SoundFX = {
   },
   starPop(starIdx) {
     const freqs = [659.25, 880, 1174.66];
-    this.playTone(freqs[starIdx] || 880, 0.16, "triangle", 0.055, 0);
+    const vol = this._isVictoryPlaying ? 0.036 : 0.055;
+    this.playTone(freqs[starIdx] || 880, 0.16, "triangle", vol, 0);
   },
-  win() {
+  stopVictorySong() {
+    if (this._victoryStopTimer) {
+      clearTimeout(this._victoryStopTimer);
+      this._victoryStopTimer = null;
+    }
+    this._isVictoryPlaying = false;
+    const nodes = this._victoryNodes;
+    this._victoryNodes = [];
+    const bus = this._victoryBus;
+    this._victoryBus = null;
+    if (bus && this.ctx) {
+      try {
+        const now = this.ctx.currentTime;
+        bus.gain.cancelScheduledValues(now);
+        bus.gain.setValueAtTime(Math.max(0.0001, bus.gain.value || 0.001), now);
+        bus.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+      } catch (_e) {
+        // Ignore fade-out edge cases
+      }
+    }
+    const tearDown = () => {
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        try {
+          if (typeof n.stop === "function") n.stop();
+        } catch (_e) {}
+        try {
+          if (typeof n.disconnect === "function") n.disconnect();
+        } catch (_e) {}
+      }
+      if (bus) {
+        try { bus.disconnect(); } catch (_e) {}
+      }
+    };
+    if (bus && this.ctx && this.ctx.state === "running") {
+      setTimeout(tearDown, 95);
+    } else {
+      tearDown();
+    }
+  },
+  levelVictorySong(opts = {}) {
+    if (this.muted) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    this.stopVictorySong();
+
+    const levelNum = Math.max(1, Number(opts.levelNumber) || 1);
+    const stars = Math.max(1, Math.min(3, Number(opts.stars) || 3));
+    const isPerfect = Boolean(opts.perfect);
+    const modeOffset = opts.mode === "DAILY" ? 1 : opts.mode === "ENDLESS" ? 2 : opts.mode === "TIME_ATTACK" ? 3 : opts.mode === "LIMITED_MOVES" ? 1 : opts.mode === "ZEN" ? 2 : 0;
+    const songIdx = (levelNum - 1 + modeOffset) % 4;
+
+    // 4 original joyful major-key victory arrangements (semitone offsets from C4 = 261.63Hz)
+    const songs = [
+      {
+        // "Sunny Carnival" (C major, bouncy upbeat pop fanfare)
+        bpm: 138,
+        rootMidi: 60,
+        lead: [
+          [0, 0.5, 12], [0.5, 0.5, 14], [1, 0.5, 16], [1.5, 0.5, 19],
+          [2, 1.0, 24], [3, 0.5, 21], [3.5, 0.5, 19],
+          [4, 0.75, 17], [4.75, 0.25, 19], [5, 0.5, 21], [5.5, 0.5, 24],
+          [6, 1.0, 23], [7, 0.5, 19], [7.5, 0.5, 23],
+          [8, 2.2, 24]
+        ],
+        chords: [
+          [0, 2, [0, 4, 7]], [2, 2, [0, 4, 7]],
+          [4, 2, [5, 9, 12]], [6, 2, [7, 11, 14]],
+          [8, 2.4, [0, 4, 7, 11, 14]]
+        ],
+        bass: [
+          [0, 0.8, -12], [1, 0.8, -5], [2, 0.8, -12], [3, 0.8, -8],
+          [4, 0.8, -7], [5, 0.8, -12], [6, 0.8, -5], [7, 0.8, -10],
+          [8, 2.2, -12]
+        ]
+      },
+      {
+        // "Royal Crown March" (F major, proud regal sparkle)
+        bpm: 132,
+        rootMidi: 65,
+        lead: [
+          [0, 0.5, 7], [0.5, 0.5, 12], [1, 0.5, 16], [1.5, 0.5, 19],
+          [2, 1.0, 21], [3, 0.5, 19], [3.5, 0.5, 16],
+          [4, 0.5, 14], [4.5, 0.5, 17], [5, 0.5, 19], [5.5, 0.5, 21],
+          [6, 1.0, 23], [7, 0.5, 21], [7.5, 0.5, 19],
+          [8, 2.2, 24]
+        ],
+        chords: [
+          [0, 2, [0, 4, 7]], [2, 2, [-3, 0, 4]],
+          [4, 2, [5, 9, 12]], [6, 2, [7, 11, 14]],
+          [8, 2.4, [0, 4, 7, 11, 14]]
+        ],
+        bass: [
+          [0, 0.9, -12], [1, 0.9, -5], [2, 0.9, -15], [3, 0.9, -10],
+          [4, 0.9, -7], [5, 0.9, -12], [6, 0.9, -5], [7, 0.9, -10],
+          [8, 2.2, -12]
+        ]
+      },
+      {
+        // "Crystal Sparkle Jig" (G major, bright playful bells)
+        bpm: 142,
+        rootMidi: 67,
+        lead: [
+          [0, 0.5, 12], [0.5, 0.5, 16], [1, 0.5, 19], [1.5, 0.5, 16],
+          [2, 0.5, 21], [2.5, 0.5, 19], [3, 0.5, 16], [3.5, 0.5, 14],
+          [4, 0.5, 12], [4.5, 0.5, 14], [5, 0.5, 16], [5.5, 0.5, 19],
+          [6, 0.75, 23], [6.75, 0.25, 21], [7, 1.0, 19],
+          [8, 2.2, 24]
+        ],
+        chords: [
+          [0, 2, [0, 4, 7]], [2, 2, [5, 9, 12]],
+          [4, 2, [0, 4, 7]], [6, 2, [7, 11, 14]],
+          [8, 2.4, [0, 4, 7, 14, 16]]
+        ],
+        bass: [
+          [0, 0.7, -12], [1, 0.7, -5], [2, 0.7, -7], [3, 0.7, -12],
+          [4, 0.7, -12], [5, 0.7, -8], [6, 0.7, -5], [7, 0.7, -10],
+          [8, 2.2, -12]
+        ]
+      },
+      {
+        // "Golden Horizon" (D major, uplifting anthem)
+        bpm: 136,
+        rootMidi: 62,
+        lead: [
+          [0, 0.5, 12], [0.5, 0.5, 12], [1, 0.5, 16], [1.5, 0.5, 19],
+          [2, 1.25, 24], [3.25, 0.25, 23], [3.5, 0.5, 21],
+          [4, 0.5, 19], [4.5, 0.5, 21], [5, 0.5, 23], [5.5, 0.5, 24],
+          [6, 0.5, 26], [6.5, 0.5, 24], [7, 0.5, 23], [7.5, 0.5, 19],
+          [8, 2.3, 24]
+        ],
+        chords: [
+          [0, 2, [0, 4, 7]], [2, 2, [5, 9, 12]],
+          [4, 2, [-3, 0, 4]], [6, 2, [7, 11, 14]],
+          [8, 2.5, [0, 4, 7, 11, 14]]
+        ],
+        bass: [
+          [0, 0.85, -12], [1, 0.85, -5], [2, 0.85, -7], [3, 0.85, -12],
+          [4, 0.85, -15], [5, 0.85, -8], [6, 0.85, -5], [7, 0.85, -10],
+          [8, 2.3, -12]
+        ]
+      }
+    ];
+
+    const song = songs[songIdx] || songs[0];
+    const beat = 60 / song.bpm;
+    const midiToHz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+    // Slight 180ms lead-in so the final bottle's seal pop transitions cleanly into the song
+    const baseTime = ctx.currentTime + 0.18;
+
+    // Master bus with gentle compression so chords + starPop never clip
+    const bus = ctx.createGain();
+    bus.gain.setValueAtTime(0.88, ctx.currentTime);
+    let outNode = bus;
+    if (typeof ctx.createDynamicsCompressor === "function") {
+      try {
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-16, ctx.currentTime);
+        comp.knee.setValueAtTime(18, ctx.currentTime);
+        comp.ratio.setValueAtTime(4, ctx.currentTime);
+        comp.attack.setValueAtTime(0.01, ctx.currentTime);
+        comp.release.setValueAtTime(0.18, ctx.currentTime);
+        bus.connect(comp);
+        comp.connect(ctx.destination);
+        outNode = comp;
+      } catch (_e) {
+        bus.connect(ctx.destination);
+      }
+    } else {
+      bus.connect(ctx.destination);
+    }
+
+    const activeNodes = [];
+    this._victoryBus = bus;
+    this._victoryNodes = activeNodes;
+    this._isVictoryPlaying = true;
+    if (outNode !== bus) activeNodes.push(outNode);
+
+    const scheduleVoice = (freq, startSec, durSec, type, peakVol, attack = 0.014, filterHz = null) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, startSec);
+      gain.gain.setValueAtTime(0.0001, startSec);
+      gain.gain.linearRampToValueAtTime(peakVol, startSec + attack);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startSec + Math.max(0.06, durSec));
+      if (filterHz) {
+        const filt = ctx.createBiquadFilter();
+        filt.type = "lowpass";
+        filt.frequency.setValueAtTime(filterHz, startSec);
+        osc.connect(filt);
+        filt.connect(gain);
+        activeNodes.push(filt);
+      } else {
+        osc.connect(gain);
+      }
+      gain.connect(bus);
+      osc.start(startSec);
+      osc.stop(startSec + Math.max(0.08, durSec) + 0.04);
+      activeNodes.push(osc, gain);
+    };
+
+    const schedulePerc = (startSec, durSec, filterHz, q, peakVol) => {
+      const src = ctx.createBufferSource();
+      src.buffer = this.getNoiseBuffer(ctx);
+      const filt = ctx.createBiquadFilter();
+      filt.type = "bandpass";
+      filt.frequency.setValueAtTime(filterHz, startSec);
+      filt.Q.setValueAtTime(q, startSec);
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, startSec);
+      gain.gain.linearRampToValueAtTime(peakVol, startSec + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startSec + durSec);
+      src.connect(filt);
+      filt.connect(gain);
+      gain.connect(bus);
+      src.start(startSec);
+      src.stop(startSec + durSec + 0.02);
+      activeNodes.push(src, filt, gain);
+    };
+
+    // 1. Lead melody (warm marimba + sparkling bell harmonic)
+    song.lead.forEach(([bOff, bLen, semi], i) => {
+      const t = baseTime + bOff * beat;
+      const d = bLen * beat * 1.12;
+      const hz = midiToHz(song.rootMidi + semi);
+      const isFinale = i === song.lead.length - 1;
+      scheduleVoice(hz, t, isFinale ? d * 1.25 : d, "triangle", isFinale ? 0.115 : 0.105, 0.012, 3400);
+      scheduleVoice(hz * 2, t, d * 0.72, "sine", 0.032, 0.008);
+      // 3-star or Zen runs get a sweet shimmering upper-third harmony on the main peaks
+      if ((stars >= 3 || opts.mode === "ZEN") && (bOff === 2 || bOff === 6 || isFinale)) {
+        scheduleVoice(midiToHz(song.rootMidi + semi + (isFinale ? 12 : 4)), t + 0.008, d * 1.05, "sine", 0.044, 0.012);
+      }
+    });
+
+    // 2. Lush warm backing chords
+    song.chords.forEach(([bOff, bLen, semis], idx) => {
+      const t = baseTime + bOff * beat;
+      const isLast = idx === song.chords.length - 1;
+      const d = bLen * beat * (isLast ? 1.18 : 0.96);
+      semis.forEach((semi, ci) => {
+        const hz = midiToHz(song.rootMidi - 12 + semi);
+        scheduleVoice(hz, t + (isLast ? ci * 0.028 : 0), d, "sine", isLast ? 0.038 : 0.028, 0.04);
+      });
+    });
+
+    // 3. Bouncy triangle bass groove
+    song.bass.forEach(([bOff, bLen, semi]) => {
+      const t = baseTime + bOff * beat;
+      const d = bLen * beat * 0.95;
+      scheduleVoice(midiToHz(song.rootMidi + semi), t, d, "triangle", 0.088, 0.016, 620);
+    });
+
+    // 4. Playful upbeat shaker & soft clap sparkle
+    for (let b = 0; b < 8; b++) {
+      const t = baseTime + b * beat;
+      const isBackbeat = b % 2 === 1;
+      schedulePerc(t, isBackbeat ? 0.09 : 0.045, isBackbeat ? 2600 : 5200, isBackbeat ? 1.1 : 2.2, isBackbeat ? 0.034 : 0.016);
+      schedulePerc(t + beat * 0.5, 0.032, 6400, 2.5, 0.012);
+    }
+    // Crisp celebratory final cymbal-shimmer puff
+    schedulePerc(baseTime + 8 * beat, 0.36, 5600, 0.9, 0.028);
+
+    // 5. Extra sparkling harp cascade on 3-star / perfect wins!
+    if (stars >= 3 || isPerfect) {
+      const sparkleSemis = isPerfect
+        ? [12, 16, 19, 23, 24, 28, 31]
+        : [12, 16, 19, 24, 28];
+      const cascadeStart = baseTime + (isPerfect ? 7.65 : 8.05) * beat;
+      sparkleSemis.forEach((semi, k) => {
+        const st = cascadeStart + k * 0.055;
+        scheduleVoice(midiToHz(song.rootMidi + semi), st, 0.52, "sine", 0.032 - k * 0.002, 0.006);
+      });
+    }
+
+    const totalMs = Math.ceil((0.25 + 11.4 * beat) * 1000);
+    this._victoryStopTimer = setTimeout(() => {
+      if (this._victoryBus === bus) {
+        this.stopVictorySong();
+      }
+    }, totalMs);
+  },
+  win(opts = {}) {
+    const musicOn = (typeof zpReadPref === "function" && typeof ZP_MUSIC_KEY !== "undefined")
+      ? zpReadPref(ZP_MUSIC_KEY, true)
+      : true;
+    if (musicOn) {
+      this.levelVictorySong(opts);
+      return;
+    }
+    // If background music is toggled off, still play a crisp short SFX win chime
     const notes = [523.25, 659.25, 783.99, 1046.5];
     notes.forEach((freq, idx) => {
-      this.playTone(freq, 0.34, "triangle", 0.085, idx * 0.085);
-      this.playTone(freq * 2, 0.26, "sine", 0.028, idx * 0.085 + 0.02);
+      this.playTone(freq, 0.34, "triangle", 0.085, 0.1 + idx * 0.085);
+      this.playTone(freq * 2, 0.26, "sine", 0.028, 0.1 + idx * 0.085 + 0.02);
     });
   },
   rewardClaim() {
+    const volScale = this._isVictoryPlaying ? 0.58 : 1.0;
     const notes = [587.33, 739.99, 880, 1174.66, 1479.98];
     notes.forEach((freq, idx) => {
-      this.playTone(freq, 0.24, "sine", 0.068, idx * 0.06);
-      this.playTone(freq * 1.5, 0.18, "triangle", 0.024, idx * 0.06 + 0.02);
+      this.playTone(freq, 0.24, "sine", 0.068 * volScale, idx * 0.06);
+      this.playTone(freq * 1.5, 0.18, "triangle", 0.024 * volScale, idx * 0.06 + 0.02);
     });
   },
   achievement() {
@@ -6041,66 +6359,49 @@ function hasMeaningfulMove(tubes) {
   return false;
 }
 /* =======================================================================
-   7. PACKED-INTEGER SOLVER (16-BIT TUBES FOR UP TO 15 COLORS + STRICT CAPS)
-      Precomputes 16-bit tube lookup tables once at load so BFS & DFS run
-      with zero nested array cloning and strict millisecond caps.
+   7. PACKED-INTEGER SOLVER (20-BIT TUBES FOR 5-SLOT CAPACITY & UP TO 15 COLORS)
+      Uses zero-allocation inline bitwise helpers so BFS & DFS run cleanly
+      for 5-slot bottles with minimal memory overhead.
    ======================================================================= */
 const COLOR_TO_ID = Object.create(null);
 COLOR_KEYS.forEach((key, idx) => {
   COLOR_TO_ID[key] = idx + 1; // 1..10 (0 = empty slot)
 });
 const MAX_COLOR_ID = COLOR_KEYS.length;
-const TUBE_LEN = new Uint8Array(65536);
-const TUBE_TOP = new Uint8Array(65536);
-const TUBE_SEG_COUNT = new Uint8Array(65536);
-const TUBE_COMPLETE = new Uint8Array(65536);
-const TUBE_UNIFORM = new Uint8Array(65536);
-const REPEAT_BITS = Array.from({ length: 16 }, () => new Uint16Array(5));
+const REPEAT_BITS = Array.from({ length: 16 }, () => new Uint32Array(TUBE_CAPACITY + 1));
 for (let color = 1; color <= MAX_COLOR_ID; color++) {
   let bits = 0;
-  for (let count = 1; count <= 4; count++) {
+  for (let count = 1; count <= TUBE_CAPACITY; count++) {
     bits |= color << ((count - 1) * 4);
     REPEAT_BITS[color][count] = bits;
   }
 }
-for (let code = 1; code < 65536; code++) {
-  const c0 = code & 15;
-  const c1 = (code >> 4) & 15;
-  const c2 = (code >> 8) & 15;
-  const c3 = (code >> 12) & 15;
-  const arr = [c0, c1, c2, c3];
+function packedTubeLen(code) {
   let len = 0;
-  let valid = true;
-  for (let i = 0; i < 4; i++) {
-    if (arr[i] === 0) {
-      for (let j = i + 1; j < 4; j++) {
-        if (arr[j] !== 0) {
-          valid = false;
-          break;
-        }
-      }
-      break;
-    }
-    if (arr[i] > MAX_COLOR_ID) {
-      valid = false;
-      break;
-    }
-    len++;
-  }
-  if (!valid || len === 0) continue;
-  const top = arr[len - 1];
+  while (len < TUBE_CAPACITY && ((code >>> (len * 4)) & 15) !== 0) len++;
+  return len;
+}
+function packedTubeTop(code, len) {
+  return len > 0 ? (code >>> ((len - 1) * 4)) & 15 : 0;
+}
+function packedTubeSegCount(code, len, top) {
+  if (len <= 0) return 0;
   let seg = 1;
   for (let i = len - 2; i >= 0; i--) {
-    if (arr[i] === top) seg++;
+    if (((code >>> (i * 4)) & 15) === top) seg++;
     else break;
   }
-  TUBE_LEN[code] = len;
-  TUBE_TOP[code] = top;
-  TUBE_SEG_COUNT[code] = seg;
-  TUBE_UNIFORM[code] = seg === len ? 1 : 0;
-  TUBE_COMPLETE[code] = len === 4 && seg === 4 ? 1 : 0;
+  return seg;
 }
-const SOLVER_SORT_BUF = new Uint16Array(20);
+function isPackedTubeComplete(code) {
+  if (code === 0) return false;
+  const first = code & 15;
+  for (let i = 0; i < TUBE_CAPACITY; i++) {
+    if (((code >>> (i * 4)) & 15) !== first) return false;
+  }
+  return true;
+}
+const SOLVER_SORT_BUF = new Uint32Array(20);
 function encodeTubes(tubes) {
   const packed = new Array(tubes.length);
   for (let i = 0; i < tubes.length; i++) {
@@ -6126,14 +6427,15 @@ function getPackedKey(packed) {
   }
   let key = "";
   for (let i = 0; i < n; i++) {
-    key += String.fromCharCode(SOLVER_SORT_BUF[i]);
+    const v = SOLVER_SORT_BUF[i];
+    key += String.fromCharCode(v & 0xffff, v >>> 16);
   }
   return key;
 }
 function isPackedWin(packed) {
   for (let i = 0; i < packed.length; i++) {
     const code = packed[i];
-    if (code !== 0 && !TUBE_COMPLETE[code]) return false;
+    if (code !== 0 && !isPackedTubeComplete(code)) return false;
   }
   return true;
 }
@@ -6142,25 +6444,28 @@ function collectPackedMoves(cur, bfsMode) {
   const moves = [];
   for (let i = 0; i < n; i++) {
     const src = cur[i];
-    if (src === 0 || TUBE_COMPLETE[src]) continue;
-    const segCount = TUBE_SEG_COUNT[src];
-    const topColor = TUBE_TOP[src];
-    const srcUniform = TUBE_UNIFORM[src];
+    if (src === 0 || isPackedTubeComplete(src)) continue;
+    const srcLen = packedTubeLen(src);
+    const topColor = packedTubeTop(src, srcLen);
+    const segCount = packedTubeSegCount(src, srcLen, topColor);
+    const srcUniform = segCount === srcLen;
     let usedEmpty = false;
     for (let j = 0; j < n; j++) {
       if (i === j) continue;
       const dst = cur[j];
       if (srcUniform && dst === 0) continue;
-      const dstLen = TUBE_LEN[dst];
+      const dstLen = packedTubeLen(dst);
       if (dstLen === 0) {
         if (usedEmpty) continue;
         usedEmpty = true;
-      } else if (4 - dstLen < segCount || TUBE_TOP[dst] !== topColor) {
+      } else if (TUBE_CAPACITY - dstLen < segCount || packedTubeTop(dst, dstLen) !== topColor) {
         continue;
       }
       let score = bfsMode ? 1 : 0;
       if (dstLen > 0) {
-        const completes = dstLen + segCount === 4 && TUBE_UNIFORM[dst];
+        const dstTop = packedTubeTop(dst, dstLen);
+        const dstUniform = packedTubeSegCount(dst, dstLen, dstTop) === dstLen;
+        const completes = dstLen + segCount === TUBE_CAPACITY && dstUniform;
         score = bfsMode ? (completes ? 3 : 2) : 10 + dstLen + (completes ? 20 : 0);
       }
       moves.push({ i, j, segCount, topColor, dstLen, score });
@@ -6171,7 +6476,7 @@ function collectPackedMoves(cur, bfsMode) {
 }
 function applyPackedMove(cur, mv) {
   const nxt = cur.slice();
-  const remainLen = TUBE_LEN[nxt[mv.i]] - mv.segCount;
+  const remainLen = packedTubeLen(nxt[mv.i]) - mv.segCount;
   nxt[mv.i] = remainLen === 0 ? 0 : nxt[mv.i] & ((1 << (remainLen * 4)) - 1);
   nxt[mv.j] = nxt[mv.j] | (REPEAT_BITS[mv.topColor][mv.segCount] << (mv.dstLen * 4));
   return nxt;
@@ -6321,7 +6626,7 @@ function evaluateBoardFairness(tubes, numColors, profile, skillBias = 0, emptyTu
         tubeSegs++;
       }
     }
-    if (tubeSegs === 4) bottomLockedSingles++;
+    if (tubeSegs === TUBE_CAPACITY) bottomLockedSingles++;
     const top = t[t.length - 1];
     topGroups[top] = (topGroups[top] || 0) + 1;
   }
@@ -6342,7 +6647,7 @@ function evaluateBoardFairness(tubes, numColors, profile, skillBias = 0, emptyTu
   const backtrackRatio = probe.nodesVisited / scaledMaxNodes;
   if (profile.key === "EASY" && backtrackRatio > 0.35 + h * 0.2) return null;
   if (profile.key === "MEDIUM" && backtrackRatio > Math.min(0.95, 0.65 + h * 0.25)) return null;
-  const effectiveMaxSeg = Math.min(4.0, profile.maxSegRatio + (profile.key === "EASY" ? h * 0.18 : h * 0.38));
+  const effectiveMaxSeg = Math.min(TUBE_CAPACITY, profile.maxSegRatio + (profile.key === "EASY" ? h * 0.18 : h * 0.38));
   const effectiveMinSeg = Math.min(effectiveMaxSeg, profile.minSegRatio + (profile.key === "EASY" ? h * 0.15 : h * 0.42));
   const desiredSegRatio = Math.max(
     effectiveMinSeg,
@@ -6390,7 +6695,7 @@ function scrambleCandidateBoard(chosenColors, profile, skillBias, rng, emptyTube
     const units = [];
     for (let i = 0; i < numColors; i++) {
       const c = chosenColors[i];
-      units.push(c, c, c, c);
+      for (let u = 0; u < TUBE_CAPACITY; u++) units.push(c);
     }
     const shuffled = shuffleArray(units, rng);
     const tubes = [];
@@ -6463,7 +6768,7 @@ function scrambleCandidateBoard(chosenColors, profile, skillBias, rng, emptyTube
   const tubes = [];
   for (let i = 0; i < numColors; i++) {
     const c = chosenColors[i];
-    tubes.push([c, c, c, c]);
+    tubes.push(Array.from({ length: TUBE_CAPACITY }, () => c));
   }
   for (let e = 0; e < emptyTubes; e++) {
     tubes.push([]);
@@ -6587,12 +6892,11 @@ function generateSolvableLevel(optionsOrColors, maybeRng = Math.random) {
   // Safe deterministic cyclic fallback with exact requested colors & empty tubes
   const rotBoard = [];
   for (let i = 0; i < clampedColors; i++) {
-    rotBoard.push([
-      chosenColors[i],
-      chosenColors[(i + 1) % clampedColors],
-      chosenColors[(i + 2) % clampedColors],
-      chosenColors[(i + 3) % clampedColors]
-    ]);
+    const colTube = [];
+    for (let u = 0; u < TUBE_CAPACITY; u++) {
+      colTube.push(chosenColors[(i + u) % clampedColors]);
+    }
+    rotBoard.push(colTube);
   }
   for (let e = 0; e < Math.max(2, emptyTubes); e++) rotBoard.push([]);
   return {
@@ -6726,7 +7030,7 @@ function getCampaignLevel(levelIndex) {
     CAMPAIGN_LEVEL_CACHE.set(idx, entry);
     return entry;
   }
-  const rng = createSeededRNG(`water-sort-campaign-v4:L${spec.levelNumber}:${spec.diffKey}`);
+  const rng = createSeededRNG(`water-sort-campaign-v5:L${spec.levelNumber}:${spec.diffKey}`);
   const adaptiveNudge = idx >= 5 ? Math.max(-0.2, Math.min(0.25, (adaptiveProfile.skill || 0) * 0.16)) : 0;
   const generated = generateSolvableLevel({
     difficulty: spec.diffKey,
@@ -8300,6 +8604,7 @@ function setView(viewName) {
   setHomeSheet(null);
   if (prevView === "PLAY" && viewName !== "PLAY") {
     clearActiveTimers();
+    SoundFX.stopVictorySong();
     ParticlesFX.clearAll();
     hidePourStream();
     hideComboToast();
@@ -8636,6 +8941,7 @@ function triggerChallengeFail(reason) {
 }
 function resetPlayState(nextTubes) {
   clearActiveTimers();
+  SoundFX.stopVictorySong();
   hidePourStream();
   hideComboToast();
   state.tubes = cloneTubes(nextTubes);
@@ -9118,7 +9424,7 @@ function executePour(fromIndex, toIndex) {
         const rad = (deg * Math.PI) / 180;
         const lipX = baseCenterX + tx + dir * 0.47 * w * Math.cos(rad) - (-0.45625 * h) * Math.sin(rad);
         const lipY = baseCenterY + ty + dir * 0.47 * w * Math.sin(rad) + (-0.45625 * h) * Math.cos(rad);
-        const destRestSvgY = 314 - destStartCount * 60;
+        const destRestSvgY = 314 - destStartCount * TUBE_UNIT_H;
         const destSurfScreenY = dRect.top + (destRestSvgY / 320) * dRect.height;
         const curEndY = lipY + (destSurfScreenY - lipY) * easeOutCubic(reach);
         renderPourStreamRibbon(lipX, lipY, lipX + (destCenterX - lipX) * reach, curEndY, rTop * 0.9, rBot * 0.75, t * 4, false, 0);
@@ -9155,7 +9461,7 @@ function executePour(fromIndex, toIndex) {
 
       const liveLipX = baseCenterX + tf.tx + tf.rx;
       const liveLipY = baseCenterY + tf.ty + dipY + tf.ry;
-      const destSurfSvgY = 314 - curDestUnits * 60;
+      const destSurfSvgY = 314 - curDestUnits * TUBE_UNIT_H;
       const destSurfScreenY = Math.max(dRect.top + 10, dRect.top + (destSurfSvgY / 320) * dRect.height);
       const flowOpen = p < 0.10 ? 0.55 + (p / 0.10) * 0.45 : 1;
       const taperEnd = p > 0.84 ? Math.max(0.22, 1 - (p - 0.84) / 0.16) : 1;
@@ -9185,7 +9491,7 @@ function executePour(fromIndex, toIndex) {
       const ty = retStart.ty * (1 - p) - Math.sin(p * Math.PI) * 5;
       sourceBtn.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) rotate(${deg.toFixed(2)}deg)`;
       renderTubeSvgState(sourceRec, srcDisplayTube, deg, srcRemainCount, t * 4.2, 1.8 * (1 - t) * Math.cos(t * 2.4), false);
-      const destSurfSvgY = 314 - destEndCount * 60;
+      const destSurfSvgY = 314 - destEndCount * TUBE_UNIT_H;
       const destSurfScreenY = Math.max(dRect.top + 10, dRect.top + (destSurfSvgY / 320) * dRect.height);
       const settleSlosh = 3.8 * Math.pow(1 - t * 0.72, 1.2) * (0.65 + 0.35 * Math.cos(t * Math.PI * 1.5));
       renderTubeSvgState(destRec, destDisplayTube, 0, destEndCount, elapsed * 0.026, settleSlosh, false);
@@ -9231,7 +9537,11 @@ function finishPourCommit(toIndex, destWasEmpty = true) {
   const tubeCompleted = isTubeComplete(destTube);
   const isWin = checkWin(state.tubes);
   if (tubeCompleted) {
-    SoundFX.tubeComplete();
+    let completedCount = 0;
+    for (let k = 0; k < state.tubes.length; k++) {
+      if (isTubeComplete(state.tubes[k])) completedCount++;
+    }
+    SoundFX.tubeComplete(completedCount);
     Haptics.tubeSeal();
     const destRec = state.tubeSlots[toIndex];
     if (destRec) {
@@ -9605,7 +9915,22 @@ function restartLevel() {
   loadLevel(state.levelIndex);
 }
 function onLevelComplete() {
-  SoundFX.win();
+  const victoryLevelNum =
+    state.mode === "ENDLESS"
+      ? state.endlessRound || 1
+      : state.mode === "TIME_ATTACK"
+        ? state.timeAttackRound || 1
+        : state.mode === "LIMITED_MOVES"
+          ? state.limitedRound || 1
+          : state.mode === "ZEN"
+            ? state.zenRound || 1
+            : (state.levelIndex || 0) + 1;
+  SoundFX.win({
+    levelNumber: victoryLevelNum,
+    mode: state.mode,
+    stars: state.lastEarnedStars || 1,
+    perfect: (state.undosUsed || 0) === 0 && (state.hintsUsedThisRound || 0) === 0
+  });
   Haptics.win();
   dom.gameView.classList.add("is-won");
   ParticlesFX.startConfetti();
@@ -9801,6 +10126,7 @@ function onLevelComplete() {
   }, 640);
 }
 function closeWinModal() {
+  SoundFX.stopVictorySong();
   dom.winModal.classList.remove("is-open");
   dom.winModal.classList.remove("is-trophy-phase");
   dom.winStarsRow.classList.remove("has-lit-stars");
@@ -10026,7 +10352,7 @@ function createTubeSlotRecord(tubeIdx) {
   const clipId = `tube-clip-${tubeIdx}`;
   clip.setAttribute("id", clipId);
   const clipPathShape = document.createElementNS(SVG_NS_LID, "path");
-  clipPathShape.setAttribute("d", "M 3 14 L 97 14 L 97 267 A 47 47 0 0 1 3 267 Z");
+  clipPathShape.setAttribute("d", "M 3 2 L 97 2 L 97 267 A 47 47 0 0 1 3 267 Z");
   clip.appendChild(clipPathShape);
   defs.appendChild(clip);
   liquidSvg.appendChild(defs);
@@ -10200,13 +10526,13 @@ function createTubeSlotRecord(tubeIdx) {
     lastMark: "Sorted",
     lastAriaLabel: "",
     lastPressed: "",
-    lastBandFill: ["", "", "", ""]
+    lastBandFill: Array(TUBE_CAPACITY).fill("")
   };
 }
 // Reusable pre-allocated run buffers eliminate GC allocations during 60-120fps pour loops
-const _svgRunColor = ["", "", "", ""];
-const _svgRunStart = [0, 0, 0, 0];
-const _svgRunEnd = [0, 0, 0, 0];
+const _svgRunColor = Array(TUBE_CAPACITY).fill("");
+const _svgRunStart = Array(TUBE_CAPACITY).fill(0);
+const _svgRunEnd = Array(TUBE_CAPACITY).fill(0);
 function renderTubeSvgState(rec, tube, tiltDeg = 0, fillUnits = null, wavePhase = 0, waveAmp = 0, lipLocked = false) {
   const units = fillUnits === null ? tube.length : Math.max(0, fillUnits);
   const absRad = Math.abs((tiltDeg * Math.PI) / 180);
@@ -10229,17 +10555,18 @@ function renderTubeSvgState(rec, tube, tiltDeg = 0, fillUnits = null, wavePhase 
   const cos = Math.cos(absRad);
   const sin = Math.sin(absRad);
   const gyFloor = 160 + 107 * cos + 47;
-  const gyLip = 160 + 47 * sin - 146 * cos;
+  const gyLip = 160 + 47 * sin - 154 * cos;
+  const unitH = (gyFloor - gyLip) / TUBE_CAPACITY;
   const topY = lipLocked
     ? gyLip
-    : Math.max(gyLip, gyFloor - units * 60);
+    : Math.max(gyLip, gyFloor - units * unitH);
   const totalH = Math.max(0.5, gyFloor - topY);
   const scale = totalH / units;
 
   // Group contiguous same-color units without per-frame array/object allocations
   let runCount = 0;
   let cursor = 0;
-  while (cursor < tube.length && cursor < units - 0.001 && runCount < 4) {
+  while (cursor < tube.length && cursor < units - 0.001 && runCount < TUBE_CAPACITY) {
     const c = tube[cursor];
     let end = cursor + 1;
     while (end < tube.length && tube[end] === c && end < units) end++;
@@ -13324,6 +13651,7 @@ if (_zpSetMusicBtn) {
   _zpSetMusicBtn.addEventListener("click", () => {
     const next = !zpReadPref(ZP_MUSIC_KEY, true);
     zpWritePref(ZP_MUSIC_KEY, next);
+    if (!next) SoundFX.stopVictorySong();
     SoundFX.click();
     syncZpSettingsToggles();
   });
