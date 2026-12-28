@@ -15,11 +15,32 @@
   <meta name="apple-mobile-web-app-title" content="Zupli" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/svg+xml" href="/icon.svg" />
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5MH24CVQ"></script>
+  <link rel="preload" as="image" href="/src/assets/images/home_alchemist_hero_1797868481143.jpg" fetchpriority="high" />
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
+    (function(){
+      var loaded = false;
+      function loadGTM() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5MH24CVQ';
+        document.head.appendChild(s);
+      }
+      function scheduleGTM() {
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(loadGTM, { timeout: 2000 });
+        } else {
+          window.setTimeout(loadGTM, 900);
+        }
+      }
+      if (document.readyState === 'complete') scheduleGTM();
+      else window.addEventListener('load', scheduleGTM, { once: true });
+    })();
   </script>
   <style>
 /* 1. DESIGN TOKENS & BASE RESET */
@@ -1747,6 +1768,9 @@ body.is-shop .main-stage { height: 100%; min-height: 0; }
 .ad-stage-box.is-hidden { display: none; }
 #rewarded-ad-claim-btn.is-hidden { display: none; }
 .ad-badge-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; background: rgba(250, 204, 21, 0.2); border: 1px solid rgba(253, 224, 71, 0.55); font-size: 0.68rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #fef08a; margin-bottom: 8px; }
+.ad-sponsor-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-bottom: 10px; padding: 0 18px; border-radius: 14px; border: 2px solid #fde047; background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), 0 4px 0 #9a3412; color: #ffffff; font-family: inherit; font-size: 0.94rem; font-weight: 900; text-decoration: none; cursor: pointer; }
+.ad-sponsor-btn:active { transform: translate3d(0, 2px, 0) scale(0.98); }
+.ad-sponsor-btn.is-hidden { display: none; }
 .shop-ad-feedback { margin-top: 6px; font-size: 0.78rem; font-weight: 800; color: #86efac; text-align: center; min-height: 1em; }
 
 /* PWA Install Guide Modal & Offline Banner */
@@ -3782,8 +3806,9 @@ body.is-ranks .main-stage, body.is-levels .main-stage, body.is-daily .main-stage
         <div id="rewarded-ad-brand-label" class="ad-badge-pill">&#9654; ZUPLI Rewarded Ad</div>
         <div id="rewarded-ad-countdown" class="ad-countdown-num">3</div>
         <div class="ad-progress-track"><div id="rewarded-ad-progress" class="ad-progress-fill"></div></div>
-        <div id="rewarded-ad-note" class="ad-note">AdMob &amp; Web H5 Ads ready — add publisher IDs in .env for live payouts.</div>
+        <div id="rewarded-ad-note" class="ad-note">AdMob, AdSense H5 &amp; Adsterra ready — add your ID or Smartlink in Vercel env vars for live payouts.</div>
       </div>
+      <a id="rewarded-ad-sponsor-link" class="ad-sponsor-btn is-hidden" href="https://adsterra.com" target="_blank" rel="noopener noreferrer">&#9654; Open Sponsor Page &#8599;</a>
       <button id="rewarded-ad-claim-btn" class="action-btn action-btn--primary" style="width:100%;" type="button" disabled>Wait 3s to Claim</button>
     </div>
   </div>
@@ -3894,7 +3919,7 @@ const MAX_UNDO_HISTORY = 100; // Supports undoing at least 20+ moves cleanly
 const MAX_FREE_HINTS = 2;
 const DAILY_FREE_BOOSTER_LIMIT = 2;
 const DAILY_BOOSTERS_STORAGE_KEY = "zupli_daily_boosters_v1";
-const SPLASH_DURATION_MS = 1350;
+const SPLASH_DURATION_MS = 850;
 const STORAGE_KEY = "water_sort_progress_v1";
 const DAILY_STORAGE_KEY = "water_sort_daily_v1";
 const ADAPTIVE_STORAGE_KEY = "water_sort_adaptive_v1";
@@ -13262,6 +13287,8 @@ function openBoosterAdModal(boosterKey) {
   const pick2Btn = document.getElementById("rewarded-ad-pick-2");
   const stageBox = document.getElementById("rewarded-ad-stage-box");
   const claimBtn = document.getElementById("rewarded-ad-claim-btn");
+  const sponsorLink = document.getElementById("rewarded-ad-sponsor-link");
+  if (sponsorLink) sponsorLink.classList.add("is-hidden");
   if (titleEl) titleEl.textContent = `More ${meta.plural}`;
   if (descEl) {
     descEl.textContent = `Your ${DAILY_FREE_BOOSTER_LIMIT} free daily ${meta.plural} are used up. Watch a short ad for +1 or +2 more to keep playing!`;
@@ -13296,8 +13323,34 @@ async function selectBoosterAdOption(amount) {
   const numEl = document.getElementById("rewarded-ad-countdown");
   const stageBox = document.getElementById("rewarded-ad-stage-box");
   const choiceRow = document.getElementById("rewarded-ad-choice-row");
+  const sponsorLink = document.getElementById("rewarded-ad-sponsor-link");
+  const claimBtn = document.getElementById("rewarded-ad-claim-btn");
+  const provider = window.ZupliAds ? window.ZupliAds.getProvider() : "preview";
+  const smartlink = provider === "adsterra-smartlink" && window.ZupliAds ? window.ZupliAds.getAdsterraDirectLink() : null;
   SoundFX.click();
-  if (window.ZupliAds && window.ZupliAds.isLiveConfigured()) {
+  if (window.ZupliAnalytics) {
+    window.ZupliAnalytics.track("ad_requested", { placement: "booster", provider, amount: chosen });
+  }
+  if (smartlink && sponsorLink) {
+    if (choiceRow) choiceRow.classList.add("is-hidden");
+    if (stageBox) stageBox.classList.remove("is-hidden");
+    if (numEl) numEl.textContent = "\u2197";
+    const progEl = document.getElementById("rewarded-ad-progress");
+    if (progEl) progEl.style.width = "0%";
+    if (noteEl) noteEl.textContent = "Tap Open Sponsor Page below, then return here to claim your reward!";
+    sponsorLink.href = smartlink;
+    sponsorLink.dataset.pendingMs = String(durationMs);
+    sponsorLink.dataset.readyLabel = `Claim +${chosen} ${label}!`;
+    sponsorLink.classList.remove("is-hidden");
+    if (claimBtn) {
+      claimBtn.classList.remove("is-hidden");
+      claimBtn.disabled = true;
+      claimBtn.textContent = "Open Sponsor Link First";
+    }
+    return;
+  }
+  if (sponsorLink) sponsorLink.classList.add("is-hidden");
+  if (window.ZupliAds && window.ZupliAds.isLiveConfigured() && provider !== "adsterra-smartlink") {
     state.rewardedAdLoading = true;
     if (pick1Btn) pick1Btn.disabled = true;
     if (pick2Btn) pick2Btn.disabled = true;
@@ -13328,9 +13381,8 @@ async function selectBoosterAdOption(amount) {
     }
   }
   if (noteEl) {
-    const provider = window.ZupliAds ? window.ZupliAds.getProvider() : "preview";
     noteEl.textContent = provider === "preview"
-      ? "Preview mode active — add AdMob or AdSense H5 IDs in .env for live payouts."
+      ? "Preview mode active — set VITE_ADSTERRA_DIRECT_LINK in Vercel for live sponsor ads."
       : "No live ad fill right now — complete this short backup break to claim.";
   }
   startRewardedAdCountdown(durationMs, `Claim +${chosen} ${label}!`);
@@ -13344,7 +13396,12 @@ async function openRewardedAdModal(context, desc) {
   state.rewardedAdContext = context;
   state.rewardedAdBoosterKey = null;
   state.rewardedAdAmount = 1;
-  if (window.ZupliAds && window.ZupliAds.isLiveConfigured()) {
+  const provider = window.ZupliAds ? window.ZupliAds.getProvider() : "preview";
+  const smartlink = provider === "adsterra-smartlink" && window.ZupliAds ? window.ZupliAds.getAdsterraDirectLink() : null;
+  if (window.ZupliAnalytics) {
+    window.ZupliAnalytics.track("ad_requested", { placement: String(context), provider });
+  }
+  if (window.ZupliAds && window.ZupliAds.isLiveConfigured() && provider !== "adsterra-smartlink") {
     state.rewardedAdLoading = true;
     try {
       const adRes = await window.ZupliAds.showRewarded(context, {
@@ -13371,13 +13428,36 @@ async function openRewardedAdModal(context, desc) {
   const descEl = document.getElementById("rewarded-ad-desc");
   const noteEl = document.getElementById("rewarded-ad-note");
   const choiceRow = document.getElementById("rewarded-ad-choice-row");
+  const stageBox = document.getElementById("rewarded-ad-stage-box");
+  const sponsorLink = document.getElementById("rewarded-ad-sponsor-link");
+  const numEl = document.getElementById("rewarded-ad-countdown");
+  const progEl = document.getElementById("rewarded-ad-progress");
+  const claimBtn = document.getElementById("rewarded-ad-claim-btn");
   if (choiceRow) choiceRow.classList.add("is-hidden");
-  if (titleEl) titleEl.textContent = "Rewarded Bonus";
-  if (descEl) descEl.textContent = desc || "Watch a short ad to claim your bonus reward.";
+  if (stageBox) stageBox.classList.remove("is-hidden");
+  if (titleEl) titleEl.textContent = smartlink ? "Sponsored Bonus" : "Rewarded Bonus";
+  if (descEl) descEl.textContent = desc || "Open the sponsor offer to claim your bonus reward.";
+  if (smartlink && sponsorLink) {
+    if (numEl) numEl.textContent = "\u2197";
+    if (progEl) progEl.style.width = "0%";
+    if (noteEl) noteEl.textContent = "Tap Open Sponsor Page below, then return here to claim your reward!";
+    sponsorLink.href = smartlink;
+    sponsorLink.dataset.pendingMs = "3500";
+    sponsorLink.dataset.readyLabel = "Claim Reward!";
+    sponsorLink.classList.remove("is-hidden");
+    if (claimBtn) {
+      claimBtn.classList.remove("is-hidden");
+      claimBtn.disabled = true;
+      claimBtn.textContent = "Open Sponsor Link First";
+    }
+    modal.classList.add("is-open");
+    syncModalBodyClass();
+    return;
+  }
+  if (sponsorLink) sponsorLink.classList.add("is-hidden");
   if (noteEl) {
-    const provider = window.ZupliAds ? window.ZupliAds.getProvider() : "preview";
     noteEl.textContent = provider === "preview"
-      ? "Preview mode active — add AdMob or AdSense H5 IDs in .env for live payouts."
+      ? "Preview mode active — set VITE_ADSTERRA_DIRECT_LINK in Vercel for live sponsor ads."
       : "No live ad fill right now — complete this short backup break to claim.";
   }
   modal.classList.add("is-open");
@@ -13395,8 +13475,10 @@ function closeRewardedAdModal() {
   state.rewardedAdAmount = 1;
   const pick1Btn = document.getElementById("rewarded-ad-pick-1");
   const pick2Btn = document.getElementById("rewarded-ad-pick-2");
+  const sponsorLink = document.getElementById("rewarded-ad-sponsor-link");
   if (pick1Btn) pick1Btn.disabled = false;
   if (pick2Btn) pick2Btn.disabled = false;
+  if (sponsorLink) sponsorLink.classList.add("is-hidden");
   const modal = document.getElementById("rewarded-ad-modal");
   if (modal) modal.classList.remove("is-open");
   syncModalBodyClass();
@@ -14461,6 +14543,17 @@ if (_acctSignoutBtn) {
 }
 if (_adCancelBtn) _adCancelBtn.addEventListener("click", () => { SoundFX.click(); closeRewardedAdModal(); });
 if (_adClaimBtn) _adClaimBtn.addEventListener("click", fulfillRewardedAd);
+const _adSponsorLink = document.getElementById("rewarded-ad-sponsor-link");
+if (_adSponsorLink) {
+  _adSponsorLink.addEventListener("click", () => {
+    const ms = Number(_adSponsorLink.dataset.pendingMs) || 3500;
+    const readyLabel = _adSponsorLink.dataset.readyLabel || "Claim Reward!";
+    const noteEl = document.getElementById("rewarded-ad-note");
+    if (noteEl) noteEl.textContent = "Sponsor page opened — wait for the timer to unlock your bonus!";
+    SoundFX.stopVictorySong();
+    startRewardedAdCountdown(ms, readyLabel);
+  });
+}
 const _adPick1Btn = document.getElementById("rewarded-ad-pick-1");
 const _adPick2Btn = document.getElementById("rewarded-ad-pick-2");
 if (_adPick1Btn) _adPick1Btn.addEventListener("click", () => selectBoosterAdOption(1));

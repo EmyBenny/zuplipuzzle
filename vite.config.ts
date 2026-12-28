@@ -1,5 +1,6 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import {transform as esbuildTransform} from 'esbuild';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
@@ -13,7 +14,6 @@ export default defineConfig(() => {
       VitePWA({
         registerType: 'autoUpdate',
         includeAssets: [
-          'icon.svg',
           'apple-touch-icon.png',
           'pwa-192x192.png',
           'pwa-512x512.png',
@@ -52,10 +52,28 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          globIgnores: ['assets/aistudio/**'],
-          maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+          globPatterns: ['**/*.{js,css,html,ico,svg,woff,woff2}'],
+          globIgnores: [
+            'assets/aistudio/**',
+            'assets/firebase-sdk-*.js',
+            'src/assets/**',
+          ],
+          maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
           runtimeCaching: [
+            {
+              urlPattern: /\/assets\/.*\.(?:png|jpe?g|webp|svg)$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'zupli-images-cache',
+                expiration: {
+                  maxEntries: 40,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
@@ -91,6 +109,65 @@ export default defineConfig(() => {
           type: 'module',
         },
       }),
+      // Minifies inline <style> and classic <script> blocks inside dist/index.html
+      // so production HTML stays fast to download and parse without hurting source readability.
+      {
+        name: 'minify-inline-html-assets',
+        apply: 'build',
+        transformIndexHtml: {
+          order: 'post',
+          async handler(html: string): Promise<string> {
+            const minifyBlocks = async (
+              input: string,
+              regex: RegExp,
+              loader: 'css' | 'js',
+            ): Promise<string> => {
+              const matches = [...input.matchAll(regex)];
+              if (matches.length === 0) return input;
+              let out = '';
+              let lastIndex = 0;
+              for (const m of matches) {
+                const start = m.index ?? 0;
+                const openTag = m[1];
+                const body = m[2];
+                const closeTag = m[3];
+                out += input.slice(lastIndex, start);
+                if (body.trim().length > 0) {
+                  try {
+                    const result = await esbuildTransform(body, {
+                      loader,
+                      minify: true,
+                      target: loader === 'js' ? 'es2020' : undefined,
+                      legalComments: 'none',
+                    });
+                    out += `${openTag}${result.code.trim()}${closeTag}`;
+                  } catch {
+                    out += m[0];
+                  }
+                } else {
+                  out += m[0];
+                }
+                lastIndex = start + m[0].length;
+              }
+              out += input.slice(lastIndex);
+              return out;
+            };
+
+            let optimized = await minifyBlocks(
+              html,
+              /(<style[^>]*>)([\s\S]*?)(<\/style>)/gi,
+              'css',
+            );
+            optimized = await minifyBlocks(
+              optimized,
+              /(<script(?![^>]*\bsrc=)(?![^>]*\btype=["'](?:application\/ld\+json|module)["'])[^>]*>)([\s\S]*?)(<\/script>)/gi,
+              'js',
+            );
+            // Collapse inter-tag whitespace slightly outside scripts/styles
+            return optimized;
+          },
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.

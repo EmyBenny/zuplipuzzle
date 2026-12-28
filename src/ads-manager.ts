@@ -11,7 +11,7 @@
  */
 
 export type AdPlacement = 'double' | 'shop' | 'fail' | 'hint' | 'booster' | 'level_next';
-export type AdProviderName = 'admob-capacitor' | 'admob-cordova' | 'adsense-h5' | 'preview';
+export type AdProviderName = 'admob-capacitor' | 'admob-cordova' | 'adsense-h5' | 'adsterra-smartlink' | 'preview';
 
 export interface AdResult {
   shown: boolean;
@@ -68,6 +68,7 @@ declare global {
 
 export interface ZupliAdsAPI {
   getProvider: () => AdProviderName;
+  getAdsterraDirectLink: () => string | null;
   isLiveConfigured: () => boolean;
   init: (soundMuted?: boolean) => Promise<void>;
   preloadRewarded: () => Promise<void>;
@@ -87,6 +88,7 @@ const env = (import.meta.env ?? {}) as Record<string, string | undefined>;
 
 const ADS_CONFIG = {
   adsenseClientId: (env.VITE_ADSENSE_CLIENT_ID || '').trim(),
+  adsterraDirectLink: (env.VITE_ADSTERRA_DIRECT_LINK || '').trim(),
   admobAppId: (env.VITE_ADMOB_APP_ID || '').trim(),
   admobRewardedUnitId: (env.VITE_ADMOB_REWARDED_UNIT_ID || '').trim(),
   admobInterstitialUnitId: (env.VITE_ADMOB_INTERSTITIAL_UNIT_ID || '').trim(),
@@ -124,6 +126,20 @@ function getCordovaAdMob(): CordovaAdMob | null {
   return null;
 }
 
+function getAdsterraDirectLink(): string | null {
+  const raw = ADS_CONFIG.adsterraDirectLink;
+  if (!raw) return null;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 function getProvider(): AdProviderName {
   if (getCapacitorAdMob() && ADS_CONFIG.admobRewardedUnitId) {
     return 'admob-capacitor';
@@ -133,6 +149,9 @@ function getProvider(): AdProviderName {
   }
   if (isValidAdSenseClientId(ADS_CONFIG.adsenseClientId)) {
     return 'adsense-h5';
+  }
+  if (getAdsterraDirectLink()) {
+    return 'adsterra-smartlink';
   }
   return 'preview';
 }
@@ -267,8 +286,15 @@ async function showRewarded(
   }
 
   const provider = getProvider();
-  if (provider === 'preview') {
-    return { shown: false, rewarded: false, dismissed: false, provider: 'preview', fallback: true, reason: 'preview_mode' };
+  if (provider === 'preview' || provider === 'adsterra-smartlink') {
+    return {
+      shown: false,
+      rewarded: false,
+      dismissed: false,
+      provider,
+      fallback: true,
+      reason: provider === 'adsterra-smartlink' ? 'smartlink_modal_flow' : 'preview_mode',
+    };
   }
 
   isShowingAd = true;
@@ -449,8 +475,15 @@ async function maybeShowInterstitial(opts: {
   const provider = getProvider();
   levelsSinceLastInterstitial += 1;
 
-  if (provider === 'preview' || isShowingAd) {
-    return { shown: false, rewarded: false, dismissed: false, provider, fallback: true, reason: provider === 'preview' ? 'preview_mode' : 'busy' };
+  if (provider === 'preview' || provider === 'adsterra-smartlink' || isShowingAd) {
+    return {
+      shown: false,
+      rewarded: false,
+      dismissed: false,
+      provider,
+      fallback: true,
+      reason: provider === 'preview' ? 'preview_mode' : provider === 'adsterra-smartlink' ? 'no_forced_smartlink' : 'busy',
+    };
   }
 
   const now = Date.now();
@@ -561,6 +594,7 @@ async function maybeShowInterstitial(opts: {
 
 const api: ZupliAdsAPI = {
   getProvider,
+  getAdsterraDirectLink,
   isLiveConfigured,
   init,
   preloadRewarded,
